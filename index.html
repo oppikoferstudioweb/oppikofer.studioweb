@@ -1271,9 +1271,13 @@
                             </div>
 
                             <div>
-                                <span class="text-slate-400 block text-[11px] mb-2">Recursos & Diferenciais Inclusos:</span>
+                                <span class="text-slate-400 block text-[11px] mb-2">Recursos &amp; Diferenciais Inclusos:</span>
                                 <div id="resumo-tags-adicionais" class="flex flex-wrap gap-1.5">
                                     <!-- Tags dinâmicas -->
+                                </div>
+                                <div id="resumo-kit-lancamento" class="mt-3.5 pt-3 border-t border-white/10 flex items-start gap-2 text-[11px] text-slate-300 leading-snug">
+                                    <span class="text-cyan-400 mt-0.5 shrink-0">✓</span>
+                                    <span id="resumo-kit-texto">Bônus incluso: <strong class="text-white font-medium">Kit de Lançamento</strong> (prévia WhatsApp, QR Code em alta e arte de divulgação).</span>
                                 </div>
                             </div>
                         </div>
@@ -1313,22 +1317,37 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 relative z-10" id="metodo-grid">
-                <div class="metodo-card border-t border-white/15 pt-6 text-left">
-                    <span class="text-xs font-mono text-cyan-400 block mb-4">01</span>
-                    <h3 class="font-medium text-white text-lg mb-2.5">Alinhamento &amp; Envio</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">Você nos envia suas fotos, informações do projeto (ou evento) e dados essenciais pelo nosso checklist rápido no WhatsApp — ou conta com a entrega Chave na Mão se ainda não tiver os materiais prontos.</p>
+                <div class="metodo-card border-t border-white/15 pt-6 text-left flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-mono text-cyan-400 block mb-4">01</span>
+                        <h3 class="font-medium text-white text-lg mb-2.5">Alinhamento &amp; Envio</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">Você nos envia suas fotos, informações do projeto (ou evento) e dados essenciais pelo nosso checklist rápido no WhatsApp — ou conta com a entrega Chave na Mão se ainda não tiver os materiais prontos.</p>
+                    </div>
+                    <p class="mt-5 pt-3 border-t border-white/10 text-[11px] text-slate-500 font-normal">
+                        Ponto de partida · Briefing guiado sem burocracia
+                    </p>
                 </div>
 
-                <div class="metodo-card border-t border-white/15 pt-6 text-left">
-                    <span class="text-xs font-mono text-cyan-400 block mb-4">02</span>
-                    <h3 class="font-medium text-white text-lg mb-2.5">Design &amp; Construção</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">Construímos seu projeto sob medida em até 48 horas úteis*, com código ultraleve perfeitamente adaptado para celulares e computadores.</p>
+                <div class="metodo-card border-t border-white/15 pt-6 text-left flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-mono text-cyan-400 block mb-4">02</span>
+                        <h3 class="font-medium text-white text-lg mb-2.5">Design &amp; Construção</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">Construímos seu projeto sob medida em até 48 horas úteis*, com código ultraleve perfeitamente adaptado para celulares e computadores.</p>
+                    </div>
+                    <p class="mt-5 pt-3 border-t border-white/10 text-[11px] text-slate-500 font-normal">
+                        Execução · Interface exclusiva mobile &amp; desktop
+                    </p>
                 </div>
 
-                <div class="metodo-card border-t border-white/15 pt-6 text-left">
-                    <span class="text-xs font-mono text-cyan-400 block mb-4">03</span>
-                    <h3 class="font-medium text-white text-lg mb-2.5">Publicação &amp; Lançamento</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">Colocamos seu link oficial no ar em servidor seguro, pronto para divulgar nas redes, captar clientes ou enviar aos seus convidados pelo WhatsApp.</p>
+                <div class="metodo-card border-t border-white/15 pt-6 text-left flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-mono text-cyan-400 block mb-4">03</span>
+                        <h3 class="font-medium text-white text-lg mb-2.5">Publicação &amp; Lançamento</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">Colocamos seu link oficial no ar em infraestrutura segura e entregamos seu projeto pronto para ser divulgado imediatamente no digital e no físico.</p>
+                    </div>
+                    <p class="mt-5 pt-3 border-t border-cyan-500/20 text-[11px] text-cyan-300/90 font-normal leading-relaxed">
+                        Você recebe · Link Oficial + Kit de Lançamento (Prévia WhatsApp, QR Code em alta e Arte de Anúncio)
+                    </p>
                 </div>
             </div>
         </div>
@@ -2018,11 +2037,17 @@
             const prazoEl = document.getElementById('resumo-prazo');
             const prazoObsEl = document.getElementById('resumo-prazo-obs');
             const tagsContainer = document.getElementById('resumo-tags-adicionais');
+            const kitTextoEl = document.getElementById('resumo-kit-texto');
 
             const listaArray = Array.from(adicionaisSelecionados);
             const listaPlus = Array.from(plusSelecionados);
 
             if (tituloEl) tituloEl.textContent = config.titulo;
+            if (kitTextoEl) {
+                kitTextoEl.innerHTML = solucaoAtual === 'convite'
+                    ? 'Bônus incluso: <strong class="text-white font-medium">Kit de Lançamento</strong> (prévia personalizada no WhatsApp e QR Code em alta).'
+                    : 'Bônus incluso: <strong class="text-white font-medium">Kit de Lançamento</strong> (prévia WhatsApp, QR Code em alta e arte de divulgação).';
+            }
             if (prazoEl) prazoEl.innerHTML = `<i class="fa-solid fa-bolt text-amber-400 text-sm"></i> <span>${config.prazo}</span>`;
             if (prazoObsEl) {
                 prazoObsEl.textContent = listaPlus.length > 0
