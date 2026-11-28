@@ -69,6 +69,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
+        /* Travar qualquer transbordo horizontal no mobile preservando sticky */
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
         /* Scrollbar Suave */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #050C1A; }
@@ -1010,7 +1016,7 @@
     </section>
 
     <!-- COMPARATIVO: PRESENÇA GENÉRICA VS ESTRUTURA OPPIKOFER -->
-    <section id="comparativo" class="scroll-mt-20 relative z-10 py-24 px-4 sm:px-6 lg:px-10 bg-slate-950 border-t border-b border-deep-border text-slate-200">
+    <section id="comparativo" class="scroll-mt-20 relative z-10 py-24 px-4 sm:px-6 lg:px-10 bg-slate-950 border-t border-b border-deep-border text-slate-200 overflow-x-clip">
         <div class="max-w-7xl mx-auto">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14 reveal-up text-left">
                 <div class="lg:col-span-7">
@@ -1030,7 +1036,7 @@
             <!-- Grade Comparativa Minimalista -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-stretch" id="comparativo-grid">
                 <!-- Coluna 1: Presença Genérica -->
-                <div class="comparativo-card border-t border-white/15 pt-8 flex flex-col justify-between">
+                <div class="comparativo-card min-w-0 border-t border-white/15 pt-8 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-4 mb-6">
                             <span class="text-[11px] uppercase tracking-[0.16em] text-rose-400/90 font-semibold">
@@ -1080,7 +1086,7 @@
                 </div>
 
                 <!-- Coluna 2: Estrutura Oppikofer -->
-                <div class="comparativo-card border-t-2 border-cyan-400/70 pt-8 flex flex-col justify-between">
+                <div class="comparativo-card min-w-0 border-t-2 border-cyan-400/70 pt-8 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-4 mb-6">
                             <span class="text-[11px] uppercase tracking-[0.16em] text-cyan-300 font-semibold">
@@ -1134,170 +1140,217 @@
         </div>
     </section>
 
-    <!-- 4.5 SIMULADOR DE PROJETOS INTERATIVO -->
-    <section id="simulador" class="scroll-mt-20 relative z-10 py-24 px-4 sm:px-6 lg:px-10 bg-slate-950/90 text-slate-200 border-t border-deep-border">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14 reveal-up text-left">
-                <div class="lg:col-span-7">
-                    <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-cyan-300/90 font-medium mb-3">
-                        <span class="w-5 h-px bg-cyan-400/70"></span>
-                        <span>Orçamento Dinâmico &amp; Sem Compromisso</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-4xl lg:text-[2.75rem] font-light text-white tracking-[-0.03em] leading-[1.15]">
-                        Simule seu Projeto <span class="font-editorial italic font-normal text-cyan-300">Sob Medida</span>
-                    </h2>
+    <!-- 4.5 SIMULADOR DE PROJETOS INTERATIVO (WIZARD EDITORIAL 01/03) -->
+    <section id="simulador" class="scroll-mt-20 relative z-10 py-20 sm:py-24 px-4 sm:px-6 lg:px-10 bg-slate-950/90 text-slate-200 border-t border-deep-border overflow-x-clip">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+            <!-- Coluna Editorial Esquerda (4 cols no Desktop) -->
+            <div class="min-w-0 lg:col-span-4 lg:sticky lg:top-28 reveal-up text-left">
+                <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-cyan-300/90 font-medium mb-3">
+                    <span class="w-5 h-px bg-cyan-400/70"></span>
+                    <span>Orçamento Sob Medida</span>
                 </div>
-                <p class="lg:col-span-5 text-slate-400 text-xs sm:text-sm font-normal leading-relaxed">
-                    Escolha a solução ideal para o seu negócio ou evento, selecione os recursos e adicionais Plus desejados e envie pronto para o WhatsApp.
+                <h2 class="text-2xl sm:text-4xl font-light text-white tracking-[-0.03em] leading-[1.15]">
+                    Configure seu projeto <span class="font-editorial italic font-normal text-cyan-300">em um minuto.</span>
+                </h2>
+                <p class="text-slate-400 text-xs sm:text-sm font-normal leading-relaxed mt-3.5">
+                    Escolha o formato ideal, marque apenas o que faz sentido para a sua realidade e envie o resumo pronto para o WhatsApp.
                 </p>
+
+                <!-- Guia discreto visível no Desktop -->
+                <div class="hidden lg:flex flex-col gap-3 mt-7 pt-6 border-t border-white/10 text-xs">
+                    <button type="button" onclick="irPassoSimulador(1)" id="wiz-side-1" class="text-left flex items-center gap-3 text-white font-medium transition cursor-pointer">
+                        <span class="font-mono text-[11px] text-cyan-300">01</span>
+                        <span>Escolha a categoria da solução</span>
+                    </button>
+                    <button type="button" onclick="irPassoSimulador(2)" id="wiz-side-2" class="text-left flex items-center gap-3 text-slate-500 hover:text-slate-300 transition cursor-pointer">
+                        <span class="font-mono text-[11px] text-slate-500">02</span>
+                        <span>Personalize recursos e adicionais Plus</span>
+                    </button>
+                    <button type="button" onclick="irPassoSimulador(3)" id="wiz-side-3" class="text-left flex items-center gap-3 text-slate-500 hover:text-slate-300 transition cursor-pointer">
+                        <span class="font-mono text-[11px] text-slate-500">03</span>
+                        <span>Revise o prazo e envie no WhatsApp</span>
+                    </button>
+                </div>
             </div>
 
-            <div class="bg-deep-surface/90 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal-up">
-                <!-- Coluna Esquerda: Controles (Passo 1 e Passo 2) - Col span 7 -->
-                <div class="lg:col-span-7 space-y-8">
-                    <!-- PASSO 1: ESCOLHA DA SOLUÇÃO -->
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs uppercase tracking-wider text-cyan-400 font-bold flex items-center gap-1.5">
-                                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">1</span>
-                                Selecione a Solução Desejada
-                            </span>
+            <!-- Coluna Direita: Card Único do Wizard (8 cols no Desktop) -->
+            <div id="wiz-card" class="min-w-0 w-full lg:col-span-8 bg-deep-surface/90 border border-white/10 rounded-2xl p-5 sm:p-8 shadow-2xl reveal-up">
+
+                <!-- Barra de Topo & Progresso -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span id="wiz-step-num" class="font-mono text-xs font-semibold text-cyan-300 tracking-wider shrink-0">01 / 03</span>
+                            <span class="text-white/20 shrink-0">·</span>
+                            <span id="wiz-step-title" class="text-xs sm:text-sm font-medium text-white truncate">Qual solução você busca?</span>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="simulador-solucoes">
-                            <!-- Botões de Solução (Negócios primeiro, Convites em 4º) -->
-                            <button type="button" onclick="selecionarSolucao('landing')" id="solucao-landing" class="solucao-btn text-left p-4 rounded-2xl border-2 border-cyan-400 bg-cyan-500/10 transition-all cursor-pointer">
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <span class="text-lg">🚀</span>
-                                    <i class="fa-solid fa-circle-check text-cyan-400 solucao-icon text-sm"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">Landing Pages &amp; Agendamentos</h4>
-                                <p class="text-[11px] text-slate-300 mt-0.5 leading-snug">Clínicas, salões de beleza, barbearias, cafeterias e serviços.</p>
-                            </button>
-
-                            <button type="button" onclick="selecionarSolucao('catalogo')" id="solucao-catalogo" class="solucao-btn text-left p-4 rounded-2xl border border-white/10 bg-slate-900/80 hover:border-cyan-500/30 transition-all cursor-pointer">
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <span class="text-lg">🛍️</span>
-                                    <i class="fa-regular fa-circle text-slate-500 solucao-icon text-sm"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">Catálogos &amp; Cardápios</h4>
-                                <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Lojas, semijoias, delivery e pedidos direto no WhatsApp.</p>
-                            </button>
-
-                            <button type="button" onclick="selecionarSolucao('institucional')" id="solucao-institucional" class="solucao-btn text-left p-4 rounded-2xl border border-white/10 bg-slate-900/80 hover:border-cyan-500/30 transition-all cursor-pointer">
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <span class="text-lg">🏢</span>
-                                    <i class="fa-regular fa-circle text-slate-500 solucao-icon text-sm"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">Sites Institucionais</h4>
-                                <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Portais multipáginas para escritórios, empresas e SEO.</p>
-                            </button>
-
-                            <button type="button" onclick="selecionarSolucao('convite')" id="solucao-convite" class="solucao-btn text-left p-4 rounded-2xl border border-white/10 bg-slate-900/80 hover:border-cyan-500/30 transition-all cursor-pointer">
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <span class="text-lg">💌</span>
-                                    <i class="fa-regular fa-circle text-slate-500 solucao-icon text-sm"></i>
-                                </div>
-                                <h4 class="font-bold text-white text-sm">Convites Digitais</h4>
-                                <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Casamentos, 15 anos, aniversários e celebrações.</p>
-                            </button>
+                        <div class="flex items-center gap-1.5 shrink-0" role="tablist" aria-label="Etapas do simulador">
+                            <button type="button" onclick="irPassoSimulador(1)" id="wiz-dot-1" class="w-6 h-6 rounded-full text-[11px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition cursor-pointer">1</button>
+                            <button type="button" onclick="irPassoSimulador(2)" id="wiz-dot-2" class="w-6 h-6 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 border border-white/10 hover:text-white transition cursor-pointer">2</button>
+                            <button type="button" onclick="irPassoSimulador(3)" id="wiz-dot-3" class="w-6 h-6 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 border border-white/10 hover:text-white transition cursor-pointer">3</button>
                         </div>
+                    </div>
+                    <div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
+                        <div id="wiz-progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300" style="width: 33.33%;"></div>
+                    </div>
+                </div>
 
-                        <!-- Opção compacta de largura total: Outro formato / Personalizado -->
-                        <button type="button" onclick="selecionarSolucao('outro')" id="solucao-outro" class="solucao-btn mt-3 w-full text-left px-4 py-3 rounded-2xl border border-white/10 bg-slate-900/60 hover:border-cyan-500/30 transition-all cursor-pointer flex items-center justify-between gap-3">
-                            <div class="flex items-center gap-3">
-                                <span class="text-base">✨</span>
-                                <div>
-                                    <h4 class="font-bold text-white text-xs sm:text-sm">Outro formato / Projeto Personalizado</h4>
-                                    <p class="text-[11px] text-slate-400 leading-snug">Ferramenta web, calculadora, sistema simples ou ideia específica.</p>
-                                </div>
+                <!-- ETAPA 01: ESCOLHA DA SOLUÇÃO -->
+                <div id="wiz-step-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="simulador-solucoes">
+                        <button type="button" onclick="selecionarSolucao('landing', true)" id="solucao-landing" class="solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-cyan-400/60 bg-cyan-500/10 transition-all cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-300">01 · Negócios</span>
+                                <i class="fa-solid fa-circle-check text-cyan-400 solucao-icon text-xs"></i>
                             </div>
-                            <i class="fa-regular fa-circle text-slate-500 solucao-icon text-sm shrink-0"></i>
+                            <h4 class="font-semibold text-white text-sm">Landing Pages &amp; Agendamentos</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Clínicas, salões, barbearias, cafeterias e serviços locais.</p>
+                        </button>
+
+                        <button type="button" onclick="selecionarSolucao('catalogo', true)" id="solucao-catalogo" class="solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-cyan-400/35 transition-all cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">02 · Vendas</span>
+                                <i class="fa-regular fa-circle text-slate-500 solucao-icon text-xs"></i>
+                            </div>
+                            <h4 class="font-semibold text-white text-sm">Catálogos &amp; Cardápios</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Lojas, semijoias, delivery e pedidos direto no WhatsApp.</p>
+                        </button>
+
+                        <button type="button" onclick="selecionarSolucao('institucional', true)" id="solucao-institucional" class="solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-cyan-400/35 transition-all cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">03 · Corporativo</span>
+                                <i class="fa-regular fa-circle text-slate-500 solucao-icon text-xs"></i>
+                            </div>
+                            <h4 class="font-semibold text-white text-sm">Sites Institucionais</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Portais multipáginas para escritórios, advocacia e empresas.</p>
+                        </button>
+
+                        <button type="button" onclick="selecionarSolucao('convite', true)" id="solucao-convite" class="solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-cyan-400/35 transition-all cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">04 · Eventos</span>
+                                <i class="fa-regular fa-circle text-slate-500 solucao-icon text-xs"></i>
+                            </div>
+                            <h4 class="font-semibold text-white text-sm">Convites Digitais</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Casamentos, 15 anos, aniversários infantis e celebrações.</p>
                         </button>
                     </div>
 
-                    <!-- PASSO 2: RECURSOS DINÂMICOS DO NICHO (OU CAMPO LIVRE PARA "OUTRO") -->
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs uppercase tracking-wider text-cyan-400 font-bold flex items-center gap-1.5">
-                                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">2</span>
-                                <span id="passo2-titulo">Recursos &amp; Adicionais para este Nicho</span>
-                            </span>
-                            <span id="label-nicho-ativo" class="text-[11px] text-slate-400 font-medium">Nicho: Negócios &amp; Serviços</span>
+                    <button type="button" onclick="selecionarSolucao('outro', true)" id="solucao-outro" class="solucao-btn mt-2.5 w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-slate-950/40 hover:border-cyan-400/35 transition-all cursor-pointer flex items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-semibold text-white text-xs sm:text-sm">Outro formato · Projeto Personalizado</h4>
+                            <p class="text-[11px] text-slate-400 leading-snug">Calculadora, ferramenta web, área restrita ou ideia específica.</p>
                         </div>
-                        <div id="container-adicionais-dinamicos" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <!-- Injetado dinamicamente via script -->
-                        </div>
-                        <div id="bloco-plus-dinamicos" class="mt-5 pt-5 border-t border-white/10">
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="text-[11px] uppercase tracking-[0.16em] text-cyan-300 font-medium">Adicionais Plus (Opcionais)</span>
-                                <span class="text-[11px] text-slate-500">Sem mensalidade</span>
-                            </div>
-                            <div id="container-plus-dinamicos" class="grid grid-cols-1 gap-2.5">
-                                <!-- Injetado dinamicamente via script -->
-                            </div>
-                        </div>
-                        <div id="container-outro-projeto" class="hidden">
-                            <textarea id="simulador-outro-texto" rows="4" oninput="atualizarResumoSimulador()" placeholder="Descreva em poucas palavras o que você precisa (ex: calculadora de orçamento, área restrita, integração com planilha, site com função específica)..." class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400"></textarea>
-                        </div>
+                        <i class="fa-regular fa-circle text-slate-500 solucao-icon text-xs shrink-0"></i>
+                    </button>
+
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                        <span class="text-[11px] text-slate-400">Toque em uma opção ou avance com a selecionada</span>
+                        <button type="button" onclick="irPassoSimulador(2)" class="touch-action px-5 py-2.5 rounded-full bg-deep-cobalt hover:bg-blue-600 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition cursor-pointer shrink-0">
+                            <span>Personalizar</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Coluna Direita: Resumo em Tempo Real - Col span 5 -->
-                <div class="lg:col-span-5 bg-slate-950/95 border-2 border-cyan-500/30 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between space-y-6">
-                    <div>
-                        <div class="flex items-center justify-between pb-4 border-b border-white/10">
-                            <span class="text-xs uppercase font-extrabold tracking-wider text-white">Resumo da Simulação</span>
-                            <span class="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                Configuração Ativa
-                            </span>
+                <!-- ETAPA 02: PERSONALIZAÇÃO DE RECURSOS & ADICIONAIS PLUS -->
+                <div id="wiz-step-2" class="hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/10">
+                        <div class="text-xs text-slate-300">
+                            Formato: <strong id="wiz-solucao-ativa-nome" class="text-white font-medium">Landing Pages &amp; Agendamentos</strong>
+                            <span id="label-nicho-ativo" class="hidden sm:inline text-slate-500 ml-1.5">· Clínicas, Salões &amp; Serviços</span>
                         </div>
+                        <button type="button" onclick="irPassoSimulador(1)" class="text-[11px] text-cyan-300 hover:text-white underline underline-offset-4 cursor-pointer">
+                            Trocar formato
+                        </button>
+                    </div>
 
-                        <div class="py-5 space-y-4 text-xs">
+                    <div id="wiz-bloco-chips">
+                        <span id="passo2-titulo" class="text-[11px] uppercase tracking-[0.15em] text-slate-400 font-medium block mb-2.5">
+                            Recursos inclusos (toque para ajustar)
+                        </span>
+                        <div id="container-adicionais-dinamicos" class="flex flex-wrap gap-2">
+                            <!-- Chips injetados via JS -->
+                        </div>
+                    </div>
+
+                    <div id="bloco-plus-dinamicos" class="mt-5 pt-4 border-t border-white/10">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-[11px] uppercase tracking-[0.15em] text-cyan-300 font-medium">Adicionais Plus (Opcionais)</span>
+                            <span class="text-[11px] text-slate-500">Sem mensalidade</span>
+                        </div>
+                        <div id="container-plus-dinamicos" class="grid grid-cols-1 gap-2">
+                            <!-- Plus injetados via JS -->
+                        </div>
+                    </div>
+
+                    <div id="container-outro-projeto" class="hidden">
+                        <label for="simulador-outro-texto" class="block text-xs text-slate-300 mb-2">Conte brevemente o que você precisa desenvolver:</label>
+                        <textarea id="simulador-outro-texto" rows="4" oninput="atualizarResumoSimulador()" placeholder="Ex: calculadora de orçamento, área restrita, integração com planilha ou site com função específica..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                        <button type="button" onclick="irPassoSimulador(1)" class="touch-action px-4 py-2.5 rounded-full border border-white/10 hover:border-white/25 text-slate-300 hover:text-white text-xs font-medium transition cursor-pointer">
+                            ← Voltar
+                        </button>
+                        <button type="button" onclick="irPassoSimulador(3)" class="touch-action px-6 py-2.5 rounded-full bg-deep-cobalt hover:bg-blue-600 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition shadow-lg shadow-blue-900/30 cursor-pointer">
+                            <span>Ver Resumo</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ETAPA 03: RESUMO & ENVIO DIRETO NO WHATSAPP -->
+                <div id="wiz-step-3" class="hidden">
+                    <div class="rounded-xl bg-slate-950/80 border border-white/10 p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3.5 border-b border-white/10">
                             <div>
-                                <span class="text-slate-400 block text-[11px]">Solução Selecionada:</span>
-                                <h4 id="resumo-solucao-titulo" class="text-base sm:text-lg font-bold text-white mt-0.5">Convites Digitais Interativos</h4>
+                                <span class="text-[10px] uppercase tracking-[0.16em] text-slate-400 block">Solução Selecionada</span>
+                                <h4 id="resumo-solucao-titulo" class="text-base sm:text-lg font-medium text-white mt-0.5">Landing Pages &amp; Agendamentos</h4>
                             </div>
-
-                            <div class="bg-cyan-500/10 border border-cyan-400/20 rounded-2xl p-3.5">
-                                <span class="text-cyan-300 block text-[10px] uppercase font-bold tracking-wider mb-1">Previsão de Entrega:</span>
-                                <div id="resumo-prazo" class="text-sm sm:text-base font-black text-white flex items-center gap-2">
-                                    <i class="fa-solid fa-bolt text-amber-400 text-sm"></i>
+                            <div class="sm:text-right">
+                                <span class="text-[10px] uppercase tracking-[0.16em] text-cyan-300 block">Previsão de Entrega</span>
+                                <div id="resumo-prazo" class="text-xs sm:text-sm font-semibold text-white mt-0.5 flex items-center sm:justify-end gap-1.5">
+                                    <i class="fa-solid fa-bolt text-amber-400 text-xs"></i>
                                     <span>Em até 48 horas úteis*</span>
                                 </div>
-                                <span id="resumo-prazo-obs" class="text-[10px] text-slate-400 block mt-1 leading-snug">
-                                    *Inicia após a aprovação do briefing e envio das informações do evento.
-                                </span>
-                            </div>
-
-                            <div>
-                                <span class="text-slate-400 block text-[11px] mb-2">Recursos &amp; Diferenciais Inclusos:</span>
-                                <div id="resumo-tags-adicionais" class="flex flex-wrap gap-1.5">
-                                    <!-- Tags dinâmicas -->
-                                </div>
-                                <div id="resumo-kit-lancamento" class="mt-3.5 pt-3 border-t border-white/10 flex items-start gap-2 text-[11px] text-slate-300 leading-snug">
-                                    <span class="text-cyan-400 mt-0.5 shrink-0">✓</span>
-                                    <span id="resumo-kit-texto">Bônus incluso: <strong class="text-white font-medium">Kit de Lançamento</strong> (prévia WhatsApp, QR Code em alta e arte de divulgação).</span>
-                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Botão de Ação Direta para WhatsApp -->
-                    <div class="pt-4 border-t border-white/10 space-y-3">
+                        <p id="resumo-prazo-obs" class="text-[11px] text-slate-400 leading-snug"></p>
+
                         <div>
-                            <label for="simulador-nome-cliente" class="block text-[11px] text-slate-400 mb-1">Seu nome ou empresa (opcional)</label>
-                            <input id="simulador-nome-cliente" type="text" oninput="atualizarResumoSimulador()" placeholder="Ex: Maria • Studio Bela" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                            <span class="text-[11px] text-slate-400 block mb-2">Escopo configurado:</span>
+                            <div id="resumo-tags-adicionais" class="flex flex-wrap gap-1.5">
+                                <!-- Tags dinâmicas -->
+                            </div>
                         </div>
-                        <a id="btn-enviar-simulacao-whatsapp" href="#" target="_blank" class="touch-action w-full py-4 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-slate-950 font-semibold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2.5 transition shadow-lg shadow-emerald-500/20 cursor-pointer">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                            <span>ENVIAR PROPOSTA NO WHATSAPP</span>
-                        </a>
-                        <p class="text-[10px] text-center text-slate-400 flex items-center justify-center gap-1">
-                            <i class="fa-solid fa-lock text-cyan-400"></i> Sem compromisso • Atendimento direto com Wallace Oppikofer
-                        </p>
+
+                        <div id="resumo-kit-lancamento" class="pt-3 border-t border-white/10 flex items-start gap-2 text-[11px] text-slate-300 leading-snug">
+                            <span class="text-cyan-400 mt-0.5 shrink-0">✓</span>
+                            <span id="resumo-kit-texto">Bônus incluso: <strong class="text-white font-medium">Kit de Lançamento</strong> (prévia WhatsApp, QR Code em alta e arte de divulgação).</span>
+                        </div>
                     </div>
+
+                    <div class="mt-4">
+                        <label for="simulador-nome-cliente" class="block text-[11px] text-slate-400 mb-1.5">Seu nome ou empresa (opcional)</label>
+                        <input id="simulador-nome-cliente" type="text" oninput="atualizarResumoSimulador()" placeholder="Ex: Maria • Studio Bela" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <button type="button" onclick="irPassoSimulador(2)" class="touch-action px-4 py-2.5 rounded-full border border-white/10 hover:border-white/25 text-slate-300 hover:text-white text-xs font-medium transition cursor-pointer order-2 sm:order-1">
+                            ← Ajustar Recursos
+                        </button>
+                        <a id="btn-enviar-simulacao-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="touch-action px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/20 cursor-pointer order-1 sm:order-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Enviar Proposta no WhatsApp</span>
+                        </a>
+                    </div>
+                    <p class="text-[11px] text-slate-500 text-center sm:text-right mt-2.5">
+                        Sem compromisso · Atendimento direto com Wallace Oppikofer
+                    </p>
                 </div>
+
             </div>
         </div>
     </section>
@@ -1924,10 +1977,126 @@
         };
 
         let solucaoAtual = 'landing';
+        let passoSimuladorAtual = 1;
         let adicionaisSelecionados = new Set();
         let plusSelecionados = new Set();
+        let wizAdvanceTimer = null;
 
-        function selecionarSolucao(chave) {
+        const WIZ_STEPS_META = {
+            1: { num: '01 / 03', title: 'Qual solução você busca?', pct: '33.33%' },
+            2: { num: '02 / 03', title: 'Personalize recursos e adicionais', pct: '66.66%' },
+            3: { num: '03 / 03', title: 'Resumo & envio no WhatsApp', pct: '100%' }
+        };
+
+        function irPassoSimulador(passo, scrollSuave = true) {
+            passoSimuladorAtual = passo;
+            const meta = WIZ_STEPS_META[passo] || WIZ_STEPS_META[1];
+
+            [1, 2, 3].forEach(n => {
+                const panel = document.getElementById(`wiz-step-${n}`);
+                if (panel) panel.classList.toggle('hidden', n !== passo);
+
+                const dot = document.getElementById(`wiz-dot-${n}`);
+                if (dot) {
+                    dot.className = n === passo
+                        ? 'w-6 h-6 rounded-full text-[11px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 transition cursor-pointer'
+                        : (n < passo
+                            ? 'w-6 h-6 rounded-full text-[11px] font-mono bg-blue-500/15 text-blue-200 border border-blue-400/30 transition cursor-pointer'
+                            : 'w-6 h-6 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 border border-white/10 hover:text-white transition cursor-pointer');
+                }
+
+                const side = document.getElementById(`wiz-side-${n}`);
+                if (side) {
+                    const numSpan = side.querySelector('span:first-child');
+                    side.className = n === passo
+                        ? 'text-left flex items-center gap-3 text-white font-medium transition cursor-pointer'
+                        : 'text-left flex items-center gap-3 text-slate-500 hover:text-slate-300 transition cursor-pointer';
+                    if (numSpan) {
+                        numSpan.className = n === passo ? 'font-mono text-[11px] text-cyan-300' : 'font-mono text-[11px] text-slate-500';
+                    }
+                }
+            });
+
+            const numEl = document.getElementById('wiz-step-num');
+            const titleEl = document.getElementById('wiz-step-title');
+            const barEl = document.getElementById('wiz-progress-bar');
+            if (numEl) numEl.textContent = meta.num;
+            if (titleEl) {
+                titleEl.textContent = (passo === 2 && solucaoAtual === 'outro')
+                    ? 'Descreva o seu projeto'
+                    : meta.title;
+            }
+            if (barEl) barEl.style.width = meta.pct;
+
+            if (scrollSuave) {
+                const card = document.getElementById('wiz-card');
+                if (card) {
+                    const rect = card.getBoundingClientRect();
+                    if (rect.top < 72 || rect.top > window.innerHeight * 0.7) {
+                        const topY = window.scrollY + rect.top - 88;
+                        window.scrollTo({ top: Math.max(0, topY), behavior: 'smooth' });
+                    }
+                }
+            }
+        }
+
+        function renderizarChipsSimulador() {
+            const config = SOLUCOES_CONFIG[solucaoAtual];
+            if (!config) return;
+
+            const container = document.getElementById('container-adicionais-dinamicos');
+            const containerPlus = document.getElementById('container-plus-dinamicos');
+
+            if (container && solucaoAtual !== 'outro') {
+                container.innerHTML = config.adicionais.map((add, idx) => {
+                    const ativo = adicionaisSelecionados.has(add.label);
+                    return `
+                        <button type="button"
+                                onclick="toggleAdicionalIdx(${idx})"
+                                aria-pressed="${ativo}"
+                                class="touch-action max-w-full whitespace-normal break-words inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl border text-xs text-left leading-snug transition cursor-pointer select-none ${
+                                    ativo
+                                        ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-100 font-medium'
+                                        : 'border-white/10 bg-slate-950/70 text-slate-400 hover:border-white/25 hover:text-slate-200 font-normal'
+                                }">
+                            <i class="fa-solid ${ativo ? 'fa-check text-cyan-300' : 'fa-plus text-slate-500'} text-[10px] shrink-0"></i>
+                            <span class="min-w-0 break-words">${add.label}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            if (containerPlus && solucaoAtual !== 'outro') {
+                const listaPlus = config.plus || [];
+                containerPlus.innerHTML = listaPlus.map((item, idx) => {
+                    const ativo = plusSelecionados.has(item.label);
+                    return `
+                        <button type="button"
+                                onclick="togglePlusIdx(${idx})"
+                                aria-pressed="${ativo}"
+                                class="touch-action w-full text-left flex items-start justify-between gap-3 p-3 rounded-xl border transition cursor-pointer select-none ${
+                                    ativo
+                                        ? 'border-cyan-400/55 bg-cyan-500/10'
+                                        : 'border-white/10 bg-slate-950/60 hover:border-white/25'
+                                }">
+                            <div class="min-w-0">
+                                <span class="text-xs ${ativo ? 'text-cyan-100' : 'text-white'} font-medium block leading-snug">${item.label}</span>
+                                <span class="text-[11px] text-slate-400 font-normal block mt-0.5 leading-snug">${item.desc}</span>
+                            </div>
+                            <span class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
+                                ativo
+                                    ? 'border-cyan-400 bg-cyan-400 text-slate-950'
+                                    : 'border-white/15 bg-slate-900 text-slate-400'
+                            }">
+                                <i class="fa-solid ${ativo ? 'fa-check' : 'fa-plus'} text-[10px]"></i>
+                            </span>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function selecionarSolucao(chave, avancarAuto = false) {
             solucaoAtual = chave;
             const config = SOLUCOES_CONFIG[chave];
             if (!config) return;
@@ -1935,97 +2104,84 @@
             document.querySelectorAll('.solucao-btn').forEach(btn => {
                 const isOutro = btn.id === 'solucao-outro';
                 btn.className = isOutro
-                    ? "solucao-btn mt-3 w-full text-left px-4 py-3 rounded-2xl border border-white/10 bg-slate-900/60 hover:border-cyan-500/30 transition-all cursor-pointer flex items-center justify-between gap-3"
-                    : "solucao-btn text-left p-4 rounded-2xl border border-white/10 bg-slate-900/80 hover:border-cyan-500/30 transition-all cursor-pointer";
+                    ? "solucao-btn mt-2.5 w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-slate-950/40 hover:border-cyan-400/35 transition-all cursor-pointer flex items-center justify-between gap-3"
+                    : "solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-cyan-400/35 transition-all cursor-pointer";
                 const icon = btn.querySelector('.solucao-icon');
-                if (icon) icon.className = "fa-regular fa-circle text-slate-500 solucao-icon text-sm shrink-0";
+                if (icon) icon.className = "fa-regular fa-circle text-slate-500 solucao-icon text-xs shrink-0";
             });
 
             const btnAtivo = document.getElementById(`solucao-${chave}`);
             if (btnAtivo) {
                 const isOutro = chave === 'outro';
                 btnAtivo.className = isOutro
-                    ? "solucao-btn mt-3 w-full text-left px-4 py-3 rounded-2xl border-2 border-cyan-400 bg-cyan-500/10 transition-all cursor-pointer flex items-center justify-between gap-3 shadow-lg shadow-cyan-950/40"
-                    : "solucao-btn text-left p-4 rounded-2xl border-2 border-cyan-400 bg-cyan-500/10 transition-all cursor-pointer shadow-lg shadow-cyan-950/40";
+                    ? "solucao-btn mt-2.5 w-full text-left px-4 py-3 rounded-xl border border-cyan-400/60 bg-cyan-500/10 transition-all cursor-pointer flex items-center justify-between gap-3 shadow-lg shadow-cyan-950/30"
+                    : "solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-cyan-400/60 bg-cyan-500/10 transition-all cursor-pointer shadow-lg shadow-cyan-950/30";
                 const icon = btnAtivo.querySelector('.solucao-icon');
-                if (icon) icon.className = "fa-solid fa-circle-check text-cyan-400 solucao-icon text-sm shrink-0";
+                if (icon) icon.className = "fa-solid fa-circle-check text-cyan-400 solucao-icon text-xs shrink-0";
             }
 
-            const labelNicho = document.getElementById('label-nicho-ativo');
-            if (labelNicho) labelNicho.textContent = config.nichoLabel;
+            const nomeAtivo = document.getElementById('wiz-solucao-ativa-nome');
+            if (nomeAtivo) nomeAtivo.textContent = config.titulo;
 
-            const passo2Titulo = document.getElementById('passo2-titulo');
-            const container = document.getElementById('container-adicionais-dinamicos');
+            const labelNicho = document.getElementById('label-nicho-ativo');
+            if (labelNicho) labelNicho.textContent = `· ${config.nichoLabel.replace('Nicho: ', '')}`;
+
+            const blocoChips = document.getElementById('wiz-bloco-chips');
             const blocoPlus = document.getElementById('bloco-plus-dinamicos');
-            const containerPlus = document.getElementById('container-plus-dinamicos');
             const containerOutro = document.getElementById('container-outro-projeto');
 
             adicionaisSelecionados.clear();
             plusSelecionados.clear();
+
             if (chave === 'outro') {
-                if (passo2Titulo) passo2Titulo.textContent = 'Conte o que você precisa desenvolver';
-                if (container) container.classList.add('hidden');
+                if (blocoChips) blocoChips.classList.add('hidden');
                 if (blocoPlus) blocoPlus.classList.add('hidden');
                 if (containerOutro) containerOutro.classList.remove('hidden');
             } else {
-                if (passo2Titulo) passo2Titulo.textContent = 'Recursos & Adicionais para este Nicho';
+                config.adicionais.forEach(add => {
+                    if (add.checked) adicionaisSelecionados.add(add.label);
+                });
                 if (containerOutro) containerOutro.classList.add('hidden');
-                if (container) {
-                    container.classList.remove('hidden');
-                    container.innerHTML = config.adicionais.map(add => {
-                        if (add.checked) adicionaisSelecionados.add(add.label);
-                        return `
-                            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900/90 border border-white/5 hover:border-cyan-500/30 transition cursor-pointer select-none">
-                                <input type="checkbox" 
-                                       value="${add.label}" 
-                                       ${add.checked ? 'checked' : ''} 
-                                       onchange="toggleAdicional(this)"
-                                       class="mt-0.5 rounded border-slate-700 text-cyan-500 focus:ring-0 bg-slate-800 shrink-0 cursor-pointer">
-                                <span class="text-xs text-slate-200 leading-snug font-medium">${add.label}</span>
-                            </label>
-                        `;
-                    }).join('');
+                if (blocoChips) blocoChips.classList.remove('hidden');
+                if (blocoPlus) {
+                    blocoPlus.classList.toggle('hidden', !(config.plus && config.plus.length > 0));
                 }
-                if (blocoPlus && containerPlus) {
-                    const listaPlus = config.plus || [];
-                    if (listaPlus.length > 0) {
-                        blocoPlus.classList.remove('hidden');
-                        containerPlus.innerHTML = listaPlus.map(item => `
-                            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/70 border border-white/10 hover:border-cyan-400/40 transition cursor-pointer select-none">
-                                <input type="checkbox"
-                                       value="${item.label.replace(/"/g, '&quot;')}"
-                                       onchange="togglePlus(this)"
-                                       class="mt-1 rounded border-slate-700 text-cyan-400 focus:ring-0 bg-slate-800 shrink-0 cursor-pointer">
-                                <div>
-                                    <span class="text-xs text-white font-medium block leading-snug">${item.label}</span>
-                                    <span class="text-[11px] text-slate-400 font-normal block mt-0.5 leading-snug">${item.desc}</span>
-                                </div>
-                            </label>
-                        `).join('');
-                    } else {
-                        blocoPlus.classList.add('hidden');
-                    }
-                }
+                renderizarChipsSimulador();
             }
 
             atualizarResumoSimulador();
+
+            if (avancarAuto) {
+                clearTimeout(wizAdvanceTimer);
+                wizAdvanceTimer = setTimeout(() => {
+                    irPassoSimulador(2);
+                }, 160);
+            }
         }
 
-        function toggleAdicional(checkbox) {
-            if (checkbox.checked) {
-                adicionaisSelecionados.add(checkbox.value);
+        function toggleAdicionalIdx(idx) {
+            const config = SOLUCOES_CONFIG[solucaoAtual];
+            const item = config && config.adicionais[idx];
+            if (!item) return;
+            if (adicionaisSelecionados.has(item.label)) {
+                adicionaisSelecionados.delete(item.label);
             } else {
-                adicionaisSelecionados.delete(checkbox.value);
+                adicionaisSelecionados.add(item.label);
             }
+            renderizarChipsSimulador();
             atualizarResumoSimulador();
         }
 
-        function togglePlus(checkbox) {
-            if (checkbox.checked) {
-                plusSelecionados.add(checkbox.value);
+        function togglePlusIdx(idx) {
+            const config = SOLUCOES_CONFIG[solucaoAtual];
+            const item = config && config.plus && config.plus[idx];
+            if (!item) return;
+            if (plusSelecionados.has(item.label)) {
+                plusSelecionados.delete(item.label);
             } else {
-                plusSelecionados.delete(checkbox.value);
+                plusSelecionados.add(item.label);
             }
+            renderizarChipsSimulador();
             atualizarResumoSimulador();
         }
 
@@ -2067,13 +2223,13 @@
                     tagsContainer.innerHTML = `<span class="text-[11px] text-slate-500 italic">Nenhum adicional selecionado (apenas estrutura base).</span>`;
                 } else {
                     const tagsBase = listaArray.map(item => `
-                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-400/20 text-cyan-300 text-[10px] font-medium leading-none">
-                            <i class="fa-solid fa-check text-[9px] text-cyan-400"></i> ${item}
+                        <span class="max-w-full whitespace-normal break-words inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-400/20 text-cyan-300 text-[10px] font-medium leading-snug">
+                            <i class="fa-solid fa-check text-[9px] text-cyan-400 shrink-0"></i> <span class="min-w-0 break-words">${item}</span>
                         </span>
                     `);
                     const tagsPlus = listaPlus.map(item => `
-                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-400/35 text-blue-200 text-[10px] font-medium leading-none">
-                            <i class="fa-solid fa-plus text-[9px] text-cyan-300"></i> ${item}
+                        <span class="max-w-full whitespace-normal break-words inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-400/35 text-blue-200 text-[10px] font-medium leading-snug">
+                            <i class="fa-solid fa-plus text-[9px] text-cyan-300 shrink-0"></i> <span class="min-w-0 break-words">${item}</span>
                         </span>
                     `);
                     tagsContainer.innerHTML = tagsBase.concat(tagsPlus).join('');
