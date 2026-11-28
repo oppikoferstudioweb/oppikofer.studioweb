@@ -6,6 +6,17 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Portal de Entrega & Kit de Lançamento • Oppikofer Studio Web</title>
 
+    <!-- Prévia Executiva ao Enviar no WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Oppikofer • Studio Web">
+    <meta property="og:title" content="Portal de Entrega & Kit de Lançamento • Oppikofer Studio Web">
+    <meta property="og:description" content="Acesse seu projeto oficial publicado, baixe seu QR Code vitalício em alta resolução e confira seus materiais de lançamento.">
+    <meta property="og:image" content="https://oppikoferstudioweb.vercel.app/Assets/imagens/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
     <!-- Favicon Oficial -->
     <link rel="icon" type="image/png" href="Assets/icones/favicon.png">
     <link rel="apple-touch-icon" href="Assets/icones/favicon.png">
@@ -42,8 +53,17 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        html, body { max-width: 100%; overflow-x: clip; }
         .touch-action { -webkit-tap-highlight-color: transparent; }
         .touch-action:active { transform: scale(0.98); }
+        @keyframes fadeUpEditorial {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-editorial { animation: fadeUpEditorial 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .fade-delay-1 { animation-delay: 0.08s; }
+        .fade-delay-2 { animation-delay: 0.16s; }
+        .fade-delay-3 { animation-delay: 0.24s; }
     </style>
 </head>
 <body class="bg-exec-paper text-slate-800 font-sans antialiased selection:bg-exec-cobalt selection:text-white min-h-screen flex flex-col">
@@ -93,12 +113,15 @@
                 </div>
 
                 <!-- Identificação do Projeto Entregue -->
-                <div class="pt-8 sm:pt-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="pt-8 sm:pt-10 flex flex-col md:flex-row md:items-end justify-between gap-6 fade-editorial">
                     <div>
-                        <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-emerald-300 font-medium mb-2.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span>Projeto Publicado &amp; Ativo</span>
-                        </span>
+                        <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                            <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-emerald-300 font-medium">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>Projeto Publicado &amp; Ativo</span>
+                            </span>
+                            <span id="ent-nicho-badge" class="hidden px-3 py-0.5 rounded-full bg-white/10 border border-white/10 text-[11px] text-cyan-200 font-medium"></span>
+                        </div>
                         <h1 class="text-3xl sm:text-5xl font-light text-white tracking-[-0.03em] leading-tight">
                             <span id="ent-cliente">Cliente Exemplo</span>
                         </h1>
@@ -146,6 +169,22 @@
                         <i class="fa-regular fa-copy"></i>
                         <span>Copiar Meu Link</span>
                     </button>
+                </div>
+
+                <!-- Checklist rápido de ativação (visível para negócios/catálogos) -->
+                <div id="ent-checklist-uso" class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] text-slate-500">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-brands fa-instagram text-exec-cobalt"></i>
+                        <span>Cole no campo <strong>Site</strong> da Bio do Instagram</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-exec-cobalt"></i>
+                        <span>Adicione ao perfil do <strong>WhatsApp Business</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-brands fa-google text-exec-cobalt"></i>
+                        <span>Inclua na ficha do <strong>Google Meu Negócio</strong></span>
+                    </div>
                 </div>
             </section>
 
@@ -358,18 +397,33 @@
             }, 2400);
         }
 
+        function copiarComFallback(texto, msgSucesso) {
+            if (!texto) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto).then(() => mostrarToast(msgSucesso)).catch(() => copiarViaTextarea(texto, msgSucesso));
+            } else {
+                copiarViaTextarea(texto, msgSucesso);
+            }
+        }
+
+        function copiarViaTextarea(texto, msgSucesso) {
+            const ta = document.createElement('textarea');
+            ta.value = texto;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try { document.execCommand('copy'); mostrarToast(msgSucesso); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
         function copiarLinkOficial() {
-            if (!estadoEntrega.url) return;
-            navigator.clipboard.writeText(estadoEntrega.url).then(() => {
-                mostrarToast('Link oficial copiado!');
-            });
+            copiarComFallback(estadoEntrega.url, 'Link oficial copiado!');
         }
 
         function copiarLegenda() {
-            if (!estadoEntrega.legenda) return;
-            navigator.clipboard.writeText(estadoEntrega.legenda).then(() => {
-                mostrarToast('Legenda copiada para o Instagram!');
-            });
+            copiarComFallback(estadoEntrega.legenda, 'Legenda copiada para o Instagram!');
         }
 
         (function inicializarPortalEntrega() {
@@ -412,6 +466,12 @@
             document.getElementById('ent-cliente').textContent = estadoEntrega.cliente;
             document.getElementById('ent-url-texto').textContent = estadoEntrega.url;
 
+            const nichoBadge = document.getElementById('ent-nicho-badge');
+            if (nichoBadge && estadoEntrega.nicho) {
+                nichoBadge.textContent = estadoEntrega.nicho;
+                nichoBadge.classList.remove('hidden');
+            }
+
             const btnAbrir = document.getElementById('ent-btn-abrir-site');
             btnAbrir.href = estadoEntrega.url;
 
@@ -419,6 +479,8 @@
                 document.getElementById('ent-subtitulo').textContent =
                     'Seu convite interativo está no ar! Abaixo estão o link oficial para enviar no WhatsApp dos convidados e o QR Code em alta para papelaria impressa.';
                 btnAbrir.querySelector('span').textContent = 'Abrir Convite Oficial';
+                const checklistUso = document.getElementById('ent-checklist-uso');
+                if (checklistUso) checklistUso.classList.add('hidden');
             }
 
             // Renderizar QR Code ao vivo

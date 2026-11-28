@@ -272,6 +272,21 @@
         .word-token {
             display: inline;
         }
+
+        /* Palco e micro-transições editoriais do Simulador Wizard */
+        #wiz-stage {
+            position: relative;
+            transition: height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: height;
+        }
+        .solucao-btn {
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        @media (hover: hover) {
+            .solucao-btn:hover {
+                transform: translateY(-1px);
+            }
+        }
     </style>
 </head>
 <body class="bg-deep-base text-slate-200 font-sans antialiased selection:bg-deep-cobalt selection:text-white relative min-h-screen">
@@ -1180,21 +1195,24 @@
                 <!-- Barra de Topo & Progresso -->
                 <div class="mb-6">
                     <div class="flex items-center justify-between gap-3 mb-3">
-                        <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="flex items-center gap-2 min-w-0">
                             <span id="wiz-step-num" class="font-mono text-xs font-semibold text-cyan-300 tracking-wider shrink-0">01 / 03</span>
                             <span class="text-white/20 shrink-0">·</span>
-                            <span id="wiz-step-title" class="text-xs sm:text-sm font-medium text-white truncate">Qual solução você busca?</span>
+                            <span id="wiz-step-title" class="text-xs sm:text-sm font-medium text-white truncate">Escolha o formato</span>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0" role="tablist" aria-label="Etapas do simulador">
-                            <button type="button" onclick="irPassoSimulador(1)" id="wiz-dot-1" class="w-6 h-6 rounded-full text-[11px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition cursor-pointer">1</button>
-                            <button type="button" onclick="irPassoSimulador(2)" id="wiz-dot-2" class="w-6 h-6 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 border border-white/10 hover:text-white transition cursor-pointer">2</button>
-                            <button type="button" onclick="irPassoSimulador(3)" id="wiz-dot-3" class="w-6 h-6 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 border border-white/10 hover:text-white transition cursor-pointer">3</button>
+                            <button type="button" onclick="irPassoSimulador(1)" id="wiz-dot-1" aria-label="Etapa 1" class="w-6 h-6 rounded-full text-[11px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition-all duration-300 cursor-pointer">1</button>
+                            <button type="button" onclick="irPassoSimulador(2)" id="wiz-dot-2" aria-label="Etapa 2" class="w-6 h-6 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 border border-white/10 hover:text-white transition-all duration-300 cursor-pointer">2</button>
+                            <button type="button" onclick="irPassoSimulador(3)" id="wiz-dot-3" aria-label="Etapa 3" class="w-6 h-6 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 border border-white/10 hover:text-white transition-all duration-300 cursor-pointer">3</button>
                         </div>
                     </div>
                     <div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
-                        <div id="wiz-progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300" style="width: 33.33%;"></div>
+                        <div id="wiz-progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" style="width: 33.33%;"></div>
                     </div>
                 </div>
+
+                <!-- PALCO ANIMADO DAS 3 ETAPAS -->
+                <div id="wiz-stage">
 
                 <!-- ETAPA 01: ESCOLHA DA SOLUÇÃO -->
                 <div id="wiz-step-1">
@@ -1305,7 +1323,10 @@
                     <div class="rounded-xl bg-slate-950/80 border border-white/10 p-4 sm:p-5 space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3.5 border-b border-white/10">
                             <div>
-                                <span class="text-[10px] uppercase tracking-[0.16em] text-slate-400 block">Solução Selecionada</span>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-[10px] uppercase tracking-[0.16em] text-slate-400">Solução Selecionada</span>
+                                    <button type="button" onclick="irPassoSimulador(1)" class="text-[11px] text-cyan-300 hover:text-white underline underline-offset-4 cursor-pointer">Trocar</button>
+                                </div>
                                 <h4 id="resumo-solucao-titulo" class="text-base sm:text-lg font-medium text-white mt-0.5">Landing Pages &amp; Agendamentos</h4>
                             </div>
                             <div class="sm:text-right">
@@ -1334,7 +1355,7 @@
 
                     <div class="mt-4">
                         <label for="simulador-nome-cliente" class="block text-[11px] text-slate-400 mb-1.5">Seu nome ou empresa (opcional)</label>
-                        <input id="simulador-nome-cliente" type="text" oninput="atualizarResumoSimulador()" placeholder="Ex: Maria • Studio Bela" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                        <input id="simulador-nome-cliente" type="text" oninput="atualizarResumoSimulador()" placeholder="Ex: Maria • Studio Bela" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
                     </div>
 
                     <div class="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
@@ -1350,6 +1371,8 @@
                         Sem compromisso · Atendimento direto com Wallace Oppikofer
                     </p>
                 </div>
+
+                </div><!-- /#wiz-stage -->
 
             </div>
         </div>
@@ -1977,40 +2000,38 @@
         };
 
         let solucaoAtual = 'landing';
+        let solucaoInicializada = false;
         let passoSimuladorAtual = 1;
         let adicionaisSelecionados = new Set();
         let plusSelecionados = new Set();
         let wizAdvanceTimer = null;
+        let wizAnimToken = 0;
 
         const WIZ_STEPS_META = {
-            1: { num: '01 / 03', title: 'Qual solução você busca?', pct: '33.33%' },
-            2: { num: '02 / 03', title: 'Personalize recursos e adicionais', pct: '66.66%' },
-            3: { num: '03 / 03', title: 'Resumo & envio no WhatsApp', pct: '100%' }
+            1: { num: '01 / 03', title: 'Escolha o formato', pct: '33.33%' },
+            2: { num: '02 / 03', title: 'Personalize o escopo', pct: '66.66%' },
+            3: { num: '03 / 03', title: 'Resumo & WhatsApp', pct: '100%' }
         };
 
-        function irPassoSimulador(passo, scrollSuave = true) {
-            passoSimuladorAtual = passo;
+        function atualizarCabecalhoWizard(passo) {
             const meta = WIZ_STEPS_META[passo] || WIZ_STEPS_META[1];
 
             [1, 2, 3].forEach(n => {
-                const panel = document.getElementById(`wiz-step-${n}`);
-                if (panel) panel.classList.toggle('hidden', n !== passo);
-
                 const dot = document.getElementById(`wiz-dot-${n}`);
                 if (dot) {
                     dot.className = n === passo
-                        ? 'w-6 h-6 rounded-full text-[11px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 transition cursor-pointer'
+                        ? 'w-6 h-6 rounded-full text-[11px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 transition-all duration-300 cursor-pointer scale-105'
                         : (n < passo
-                            ? 'w-6 h-6 rounded-full text-[11px] font-mono bg-blue-500/15 text-blue-200 border border-blue-400/30 transition cursor-pointer'
-                            : 'w-6 h-6 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 border border-white/10 hover:text-white transition cursor-pointer');
+                            ? 'w-6 h-6 rounded-full text-[11px] font-mono bg-blue-500/15 text-blue-200 border border-blue-400/30 transition-all duration-300 cursor-pointer'
+                            : 'w-6 h-6 rounded-full text-[11px] font-mono bg-white/5 text-slate-400 border border-white/10 hover:text-white transition-all duration-300 cursor-pointer');
                 }
 
                 const side = document.getElementById(`wiz-side-${n}`);
                 if (side) {
                     const numSpan = side.querySelector('span:first-child');
                     side.className = n === passo
-                        ? 'text-left flex items-center gap-3 text-white font-medium transition cursor-pointer'
-                        : 'text-left flex items-center gap-3 text-slate-500 hover:text-slate-300 transition cursor-pointer';
+                        ? 'text-left flex items-center gap-3 text-white font-medium transition-all duration-300 translate-x-1 cursor-pointer'
+                        : 'text-left flex items-center gap-3 text-slate-500 hover:text-slate-300 transition-all duration-300 cursor-pointer';
                     if (numSpan) {
                         numSpan.className = n === passo ? 'font-mono text-[11px] text-cyan-300' : 'font-mono text-[11px] text-slate-500';
                     }
@@ -2020,24 +2041,109 @@
             const numEl = document.getElementById('wiz-step-num');
             const titleEl = document.getElementById('wiz-step-title');
             const barEl = document.getElementById('wiz-progress-bar');
+
             if (numEl) numEl.textContent = meta.num;
             if (titleEl) {
                 titleEl.textContent = (passo === 2 && solucaoAtual === 'outro')
-                    ? 'Descreva o seu projeto'
+                    ? 'Descreva sua ideia'
                     : meta.title;
+                if (titleEl.animate) {
+                    titleEl.animate(
+                        [{ opacity: 0.25, transform: 'translateY(3px)' }, { opacity: 1, transform: 'translateY(0)' }],
+                        { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                    );
+                }
             }
             if (barEl) barEl.style.width = meta.pct;
+        }
 
-            if (scrollSuave) {
+        function irPassoSimulador(passo, scrollSuave = true) {
+            if (passo === passoSimuladorAtual) return;
+
+            const passoAnterior = passoSimuladorAtual;
+            const direcao = passo > passoAnterior ? 1 : -1;
+            passoSimuladorAtual = passo;
+            const token = ++wizAnimToken;
+
+            atualizarCabecalhoWizard(passo);
+
+            const stage = document.getElementById('wiz-stage');
+            const oldPanel = document.getElementById(`wiz-step-${passoAnterior}`);
+            const newPanel = document.getElementById(`wiz-step-${passo}`);
+
+            const finalizarRolagem = () => {
+                if (!scrollSuave) return;
                 const card = document.getElementById('wiz-card');
                 if (card) {
                     const rect = card.getBoundingClientRect();
-                    if (rect.top < 72 || rect.top > window.innerHeight * 0.7) {
+                    if (rect.top < 72 || rect.top > window.innerHeight * 0.72) {
                         const topY = window.scrollY + rect.top - 88;
                         window.scrollTo({ top: Math.max(0, topY), behavior: 'smooth' });
                     }
                 }
+            };
+
+            if (!stage || !oldPanel || !newPanel || !oldPanel.animate) {
+                [1, 2, 3].forEach(n => {
+                    const p = document.getElementById(`wiz-step-${n}`);
+                    if (p) p.classList.toggle('hidden', n !== passo);
+                });
+                finalizarRolagem();
+                return;
             }
+
+            // 1. Congelar altura atual do palco para transição sedosa sem salto de layout
+            const startH = stage.offsetHeight;
+            stage.style.height = `${startH}px`;
+
+            // 2. Saída delicada do painel atual
+            const outAnim = oldPanel.animate(
+                [
+                    { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                    { opacity: 0, transform: `translate3d(${direcao * -14}px, 0, 0)` }
+                ],
+                { duration: 150, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
+            );
+
+            outAnim.onfinish = () => {
+                outAnim.cancel();
+                if (token !== wizAnimToken) return;
+
+                [1, 2, 3].forEach(n => {
+                    const p = document.getElementById(`wiz-step-${n}`);
+                    if (p) p.classList.toggle('hidden', n !== passo);
+                });
+
+                // 3. Interpolar suavemente para a nova altura do painel
+                const endH = newPanel.offsetHeight;
+                requestAnimationFrame(() => {
+                    if (token !== wizAnimToken) return;
+                    stage.style.height = `${endH}px`;
+                });
+
+                // 4. Entrada editorial suave do novo painel
+                const inAnim = newPanel.animate(
+                    [
+                        { opacity: 0, transform: `translate3d(${direcao * 16}px, 4px, 0)` },
+                        { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+                    ],
+                    { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                );
+
+                inAnim.onfinish = () => {
+                    if (token === wizAnimToken) {
+                        stage.style.height = '';
+                    }
+                };
+
+                setTimeout(() => {
+                    if (token === wizAnimToken) {
+                        stage.style.height = '';
+                    }
+                }, 400);
+
+                finalizarRolagem();
+            };
         }
 
         function renderizarChipsSimulador() {
@@ -2052,14 +2158,15 @@
                     const ativo = adicionaisSelecionados.has(add.label);
                     return `
                         <button type="button"
+                                data-chip-idx="${idx}"
                                 onclick="toggleAdicionalIdx(${idx})"
                                 aria-pressed="${ativo}"
-                                class="touch-action max-w-full whitespace-normal break-words inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl border text-xs text-left leading-snug transition cursor-pointer select-none ${
+                                class="touch-action max-w-full whitespace-normal break-words inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl border text-xs text-left leading-snug transition-all duration-200 ease-out cursor-pointer select-none ${
                                     ativo
                                         ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-100 font-medium'
                                         : 'border-white/10 bg-slate-950/70 text-slate-400 hover:border-white/25 hover:text-slate-200 font-normal'
                                 }">
-                            <i class="fa-solid ${ativo ? 'fa-check text-cyan-300' : 'fa-plus text-slate-500'} text-[10px] shrink-0"></i>
+                            <i class="chip-icon fa-solid ${ativo ? 'fa-check text-cyan-300' : 'fa-plus text-slate-500'} text-[10px] shrink-0 transition-transform duration-200"></i>
                             <span class="min-w-0 break-words">${add.label}</span>
                         </button>
                     `;
@@ -2072,23 +2179,24 @@
                     const ativo = plusSelecionados.has(item.label);
                     return `
                         <button type="button"
+                                data-plus-idx="${idx}"
                                 onclick="togglePlusIdx(${idx})"
                                 aria-pressed="${ativo}"
-                                class="touch-action w-full text-left flex items-start justify-between gap-3 p-3 rounded-xl border transition cursor-pointer select-none ${
+                                class="touch-action w-full text-left flex items-start justify-between gap-3 p-3 rounded-xl border transition-all duration-200 ease-out cursor-pointer select-none ${
                                     ativo
                                         ? 'border-cyan-400/55 bg-cyan-500/10'
                                         : 'border-white/10 bg-slate-950/60 hover:border-white/25'
                                 }">
                             <div class="min-w-0">
-                                <span class="text-xs ${ativo ? 'text-cyan-100' : 'text-white'} font-medium block leading-snug">${item.label}</span>
+                                <span class="plus-title text-xs ${ativo ? 'text-cyan-100' : 'text-white'} font-medium block leading-snug transition-colors duration-200">${item.label}</span>
                                 <span class="text-[11px] text-slate-400 font-normal block mt-0.5 leading-snug">${item.desc}</span>
                             </div>
-                            <span class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
+                            <span class="plus-badge w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 ${
                                 ativo
                                     ? 'border-cyan-400 bg-cyan-400 text-slate-950'
                                     : 'border-white/15 bg-slate-900 text-slate-400'
                             }">
-                                <i class="fa-solid ${ativo ? 'fa-check' : 'fa-plus'} text-[10px]"></i>
+                                <i class="plus-icon fa-solid ${ativo ? 'fa-check' : 'fa-plus'} text-[10px]"></i>
                             </span>
                         </button>
                     `;
@@ -2097,15 +2205,17 @@
         }
 
         function selecionarSolucao(chave, avancarAuto = false) {
+            const mesmaSolucao = solucaoInicializada && chave === solucaoAtual;
             solucaoAtual = chave;
+            solucaoInicializada = true;
             const config = SOLUCOES_CONFIG[chave];
             if (!config) return;
 
             document.querySelectorAll('.solucao-btn').forEach(btn => {
                 const isOutro = btn.id === 'solucao-outro';
                 btn.className = isOutro
-                    ? "solucao-btn mt-2.5 w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-slate-950/40 hover:border-cyan-400/35 transition-all cursor-pointer flex items-center justify-between gap-3"
-                    : "solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-cyan-400/35 transition-all cursor-pointer";
+                    ? "solucao-btn mt-2.5 w-full text-left px-4 py-3 rounded-xl border border-white/10 bg-slate-950/40 hover:border-cyan-400/35 cursor-pointer flex items-center justify-between gap-3"
+                    : "solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-cyan-400/35 cursor-pointer";
                 const icon = btn.querySelector('.solucao-icon');
                 if (icon) icon.className = "fa-regular fa-circle text-slate-500 solucao-icon text-xs shrink-0";
             });
@@ -2114,48 +2224,51 @@
             if (btnAtivo) {
                 const isOutro = chave === 'outro';
                 btnAtivo.className = isOutro
-                    ? "solucao-btn mt-2.5 w-full text-left px-4 py-3 rounded-xl border border-cyan-400/60 bg-cyan-500/10 transition-all cursor-pointer flex items-center justify-between gap-3 shadow-lg shadow-cyan-950/30"
-                    : "solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-cyan-400/60 bg-cyan-500/10 transition-all cursor-pointer shadow-lg shadow-cyan-950/30";
+                    ? "solucao-btn mt-2.5 w-full text-left px-4 py-3 rounded-xl border border-cyan-400/60 bg-cyan-500/10 cursor-pointer flex items-center justify-between gap-3 shadow-lg shadow-cyan-950/30"
+                    : "solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-cyan-400/60 bg-cyan-500/10 cursor-pointer shadow-lg shadow-cyan-950/30";
                 const icon = btnAtivo.querySelector('.solucao-icon');
                 if (icon) icon.className = "fa-solid fa-circle-check text-cyan-400 solucao-icon text-xs shrink-0";
             }
 
-            const nomeAtivo = document.getElementById('wiz-solucao-ativa-nome');
-            if (nomeAtivo) nomeAtivo.textContent = config.titulo;
+            // Preservar escolhas atuais se o cliente apenas re-clicou na mesma categoria
+            if (!mesmaSolucao) {
+                const nomeAtivo = document.getElementById('wiz-solucao-ativa-nome');
+                if (nomeAtivo) nomeAtivo.textContent = config.titulo;
 
-            const labelNicho = document.getElementById('label-nicho-ativo');
-            if (labelNicho) labelNicho.textContent = `· ${config.nichoLabel.replace('Nicho: ', '')}`;
+                const labelNicho = document.getElementById('label-nicho-ativo');
+                if (labelNicho) labelNicho.textContent = `· ${config.nichoLabel.replace('Nicho: ', '')}`;
 
-            const blocoChips = document.getElementById('wiz-bloco-chips');
-            const blocoPlus = document.getElementById('bloco-plus-dinamicos');
-            const containerOutro = document.getElementById('container-outro-projeto');
+                const blocoChips = document.getElementById('wiz-bloco-chips');
+                const blocoPlus = document.getElementById('bloco-plus-dinamicos');
+                const containerOutro = document.getElementById('container-outro-projeto');
 
-            adicionaisSelecionados.clear();
-            plusSelecionados.clear();
+                adicionaisSelecionados.clear();
+                plusSelecionados.clear();
 
-            if (chave === 'outro') {
-                if (blocoChips) blocoChips.classList.add('hidden');
-                if (blocoPlus) blocoPlus.classList.add('hidden');
-                if (containerOutro) containerOutro.classList.remove('hidden');
-            } else {
-                config.adicionais.forEach(add => {
-                    if (add.checked) adicionaisSelecionados.add(add.label);
-                });
-                if (containerOutro) containerOutro.classList.add('hidden');
-                if (blocoChips) blocoChips.classList.remove('hidden');
-                if (blocoPlus) {
-                    blocoPlus.classList.toggle('hidden', !(config.plus && config.plus.length > 0));
+                if (chave === 'outro') {
+                    if (blocoChips) blocoChips.classList.add('hidden');
+                    if (blocoPlus) blocoPlus.classList.add('hidden');
+                    if (containerOutro) containerOutro.classList.remove('hidden');
+                } else {
+                    config.adicionais.forEach(add => {
+                        if (add.checked) adicionaisSelecionados.add(add.label);
+                    });
+                    if (containerOutro) containerOutro.classList.add('hidden');
+                    if (blocoChips) blocoChips.classList.remove('hidden');
+                    if (blocoPlus) {
+                        blocoPlus.classList.toggle('hidden', !(config.plus && config.plus.length > 0));
+                    }
+                    renderizarChipsSimulador();
                 }
-                renderizarChipsSimulador();
-            }
 
-            atualizarResumoSimulador();
+                atualizarResumoSimulador();
+            }
 
             if (avancarAuto) {
                 clearTimeout(wizAdvanceTimer);
                 wizAdvanceTimer = setTimeout(() => {
                     irPassoSimulador(2);
-                }, 160);
+                }, 220);
             }
         }
 
@@ -2163,12 +2276,28 @@
             const config = SOLUCOES_CONFIG[solucaoAtual];
             const item = config && config.adicionais[idx];
             if (!item) return;
-            if (adicionaisSelecionados.has(item.label)) {
-                adicionaisSelecionados.delete(item.label);
-            } else {
+            const ativo = !adicionaisSelecionados.has(item.label);
+            if (ativo) {
                 adicionaisSelecionados.add(item.label);
+            } else {
+                adicionaisSelecionados.delete(item.label);
             }
-            renderizarChipsSimulador();
+
+            const btn = document.querySelector(`#container-adicionais-dinamicos [data-chip-idx="${idx}"]`);
+            if (btn) {
+                btn.setAttribute('aria-pressed', String(ativo));
+                btn.className = `touch-action max-w-full whitespace-normal break-words inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl border text-xs text-left leading-snug transition-all duration-200 ease-out cursor-pointer select-none ${
+                    ativo
+                        ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-100 font-medium'
+                        : 'border-white/10 bg-slate-950/70 text-slate-400 hover:border-white/25 hover:text-slate-200 font-normal'
+                }`;
+                const icon = btn.querySelector('.chip-icon');
+                if (icon) {
+                    icon.className = `chip-icon fa-solid ${ativo ? 'fa-check text-cyan-300' : 'fa-plus text-slate-500'} text-[10px] shrink-0 transition-transform duration-200`;
+                }
+            } else {
+                renderizarChipsSimulador();
+            }
             atualizarResumoSimulador();
         }
 
@@ -2176,12 +2305,30 @@
             const config = SOLUCOES_CONFIG[solucaoAtual];
             const item = config && config.plus && config.plus[idx];
             if (!item) return;
-            if (plusSelecionados.has(item.label)) {
-                plusSelecionados.delete(item.label);
-            } else {
+            const ativo = !plusSelecionados.has(item.label);
+            if (ativo) {
                 plusSelecionados.add(item.label);
+            } else {
+                plusSelecionados.delete(item.label);
             }
-            renderizarChipsSimulador();
+
+            const btn = document.querySelector(`#container-plus-dinamicos [data-plus-idx="${idx}"]`);
+            if (btn) {
+                btn.setAttribute('aria-pressed', String(ativo));
+                btn.className = `touch-action w-full text-left flex items-start justify-between gap-3 p-3 rounded-xl border transition-all duration-200 ease-out cursor-pointer select-none ${
+                    ativo
+                        ? 'border-cyan-400/55 bg-cyan-500/10'
+                        : 'border-white/10 bg-slate-950/60 hover:border-white/25'
+                }`;
+                const title = btn.querySelector('.plus-title');
+                const badge = btn.querySelector('.plus-badge');
+                const icon = btn.querySelector('.plus-icon');
+                if (title) title.className = `plus-title text-xs ${ativo ? 'text-cyan-100' : 'text-white'} font-medium block leading-snug transition-colors duration-200`;
+                if (badge) badge.className = `plus-badge w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 ${ativo ? 'border-cyan-400 bg-cyan-400 text-slate-950' : 'border-white/15 bg-slate-900 text-slate-400'}`;
+                if (icon) icon.className = `plus-icon fa-solid ${ativo ? 'fa-check' : 'fa-plus'} text-[10px]`;
+            } else {
+                renderizarChipsSimulador();
+            }
             atualizarResumoSimulador();
         }
 
