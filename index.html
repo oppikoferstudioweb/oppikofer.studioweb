@@ -2223,8 +2223,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script>
         window.addEventListener('DOMContentLoaded', function initScrollChoreography() {
-            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (prefersReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
                 return;
             }
 
