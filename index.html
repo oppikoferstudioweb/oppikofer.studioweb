@@ -1111,15 +1111,15 @@
                             <li class="flex items-start gap-3">
                                 <span class="text-cyan-400 mt-0.5 text-xs">●</span>
                                 <div>
-                                    <strong class="text-white font-medium block mb-0.5">Ações inteligentes direto ao ponto:</strong>
-                                    Triagem por serviço, sacola de pedidos, rotas no GPS (Waze/Maps) e RSVP com mensagem pronta direto no WhatsApp.
+                                    <strong class="text-white font-medium block mb-0.5">Ações inteligentes e automação leve:</strong>
+                                    Calculadoras de orçamento, triagem, sacola de pedidos, registro automático em planilha (sem mensalidade de CRM) e envio estruturado no WhatsApp.
                                 </div>
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="text-cyan-400 mt-0.5 text-xs">●</span>
                                 <div>
-                                    <strong class="text-white font-medium block mb-0.5">Pronto para Google, Meta Ads e atualizações:</strong>
-                                    Estrutura preparada para tráfego pago, Analytics e atualizações rápidas no mesmo link oficial, sem mensalidade de plataforma.
+                                    <strong class="text-white font-medium block mb-0.5">Pronto para Google, Meta Ads e entrega completa:</strong>
+                                    Estrutura preparada para tráfego pago, Analytics e opção de entrega "Chave na Mão" com textos comerciais, SEO local e visuais iniciais prontos.
                                 </div>
                             </li>
                         </ul>
@@ -1135,18 +1135,20 @@
     </section>
 
     <!-- 4.5 SIMULADOR DE PROJETOS INTERATIVO -->
-    <section id="simulador" class="scroll-mt-20 relative z-10 py-24 px-4 bg-slate-950/90 text-slate-200 border-t border-deep-border">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
-                <span class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-deep-cyan font-bold mb-3">
-                    <i class="fa-solid fa-calculator text-cyan-400"></i>
-                    Orçamento Dinâmico & Sem Compromisso
-                </span>
-                <h2 class="text-2xl sm:text-4xl lg:text-[2.75rem] font-light text-white tracking-[-0.03em] leading-[1.15]">
-                    Simule seu Projeto <span class="font-editorial italic font-normal text-cyan-300">Sob Medida</span>
-                </h2>
-                <p class="text-slate-300 text-xs sm:text-base mt-4 font-normal leading-relaxed">
-                    Escolha a solução ideal para o seu negócio ou evento, selecione os recursos desejados e receba uma estimativa pronta direto no WhatsApp.
+    <section id="simulador" class="scroll-mt-20 relative z-10 py-24 px-4 sm:px-6 lg:px-10 bg-slate-950/90 text-slate-200 border-t border-deep-border">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14 reveal-up text-left">
+                <div class="lg:col-span-7">
+                    <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-cyan-300/90 font-medium mb-3">
+                        <span class="w-5 h-px bg-cyan-400/70"></span>
+                        <span>Orçamento Dinâmico &amp; Sem Compromisso</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl lg:text-[2.75rem] font-light text-white tracking-[-0.03em] leading-[1.15]">
+                        Simule seu Projeto <span class="font-editorial italic font-normal text-cyan-300">Sob Medida</span>
+                    </h2>
+                </div>
+                <p class="lg:col-span-5 text-slate-400 text-xs sm:text-sm font-normal leading-relaxed">
+                    Escolha a solução ideal para o seu negócio ou evento, selecione os recursos e adicionais Plus desejados e envie pronto para o WhatsApp.
                 </p>
             </div>
 
@@ -1224,6 +1226,15 @@
                         </div>
                         <div id="container-adicionais-dinamicos" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <!-- Injetado dinamicamente via script -->
+                        </div>
+                        <div id="bloco-plus-dinamicos" class="mt-5 pt-5 border-t border-white/10">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[11px] uppercase tracking-[0.16em] text-cyan-300 font-medium">Adicionais Plus (Opcionais)</span>
+                                <span class="text-[11px] text-slate-500">Sem mensalidade</span>
+                            </div>
+                            <div id="container-plus-dinamicos" class="grid grid-cols-1 gap-2.5">
+                                <!-- Injetado dinamicamente via script -->
+                            </div>
                         </div>
                         <div id="container-outro-projeto" class="hidden">
                             <textarea id="simulador-outro-texto" rows="4" oninput="atualizarResumoSimulador()" placeholder="Descreva em poucas palavras o que você precisa (ex: calculadora de orçamento, área restrita, integração com planilha, site com função específica)..." class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400"></textarea>
@@ -1305,7 +1316,7 @@
                 <div class="metodo-card border-t border-white/15 pt-6 text-left">
                     <span class="text-xs font-mono text-cyan-400 block mb-4">01</span>
                     <h3 class="font-medium text-white text-lg mb-2.5">Alinhamento &amp; Envio</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">Você nos envia suas fotos, informações do projeto (ou evento) e dados essenciais pelo nosso checklist rápido no WhatsApp.</p>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">Você nos envia suas fotos, informações do projeto (ou evento) e dados essenciais pelo nosso checklist rápido no WhatsApp — ou conta com a entrega Chave na Mão se ainda não tiver os materiais prontos.</p>
                 </div>
 
                 <div class="metodo-card border-t border-white/15 pt-6 text-left">
@@ -1386,7 +1397,7 @@
                     </button>
                     <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5 sm:px-6">
                         <p class="pb-5 sm:pb-6 text-xs sm:text-sm text-slate-300 font-normal leading-relaxed border-t border-white/5 pt-4">
-                            Nosso compromisso é de entrega expressa em <strong class="text-cyan-300 font-medium">até 48 horas úteis</strong> para landing pages, convites digitais e páginas diretas (contado após a aprovação do briefing e envio dos materiais essenciais). Já para <strong class="text-white font-medium">sites institucionais multipáginas</strong> ou catálogos mais extensos, o prazo dedicado é de <strong class="text-cyan-300 font-medium">5 a 7 dias úteis</strong>, sempre combinado com transparência antes de iniciar.
+                            Nosso compromisso é de entrega expressa em <strong class="text-cyan-300 font-medium">até 48 horas úteis</strong> para landing pages, convites digitais e páginas diretas (contado após a aprovação do briefing e envio dos materiais essenciais). Já para <strong class="text-white font-medium">sites institucionais multipáginas</strong> ou catálogos mais extensos, o prazo dedicado é de <strong class="text-cyan-300 font-medium">5 a 7 dias úteis</strong>. Recursos Plus sob medida (como planilha automática, entrega Chave na Mão ou calculadora interativa) acrescentam 1 a 2 dias úteis ao prazo base.
                         </p>
                     </div>
                 </div>
@@ -1416,7 +1427,7 @@
                     </button>
                     <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5 sm:px-6">
                         <p class="pb-5 sm:pb-6 text-xs sm:text-sm text-slate-300 font-normal leading-relaxed border-t border-white/5 pt-4">
-                            <strong class="text-white font-medium">Ajudamos você do início ao fim!</strong> Se você já tiver os textos prontos, nós os organizamos na melhor hierarquia visual. Se não souber o que escrever, fornecemos um roteiro guiado simples e refinamos a comunicação para valorizar sua autoridade e estimular contatos no WhatsApp.
+                            <strong class="text-white font-medium">Ajudamos você do início ao fim!</strong> Se você já tiver os textos prontos, nós os organizamos na melhor hierarquia visual. Se não souber o que escrever, fornecemos um roteiro guiado simples — e, caso não tenha textos nem imagens prontas, também oferecemos o adicional de <strong class="text-cyan-300 font-medium">Entrega "Chave na Mão"</strong> com copy comercial, SEO local e visuais iniciais.
                         </p>
                     </div>
                 </div>
@@ -1796,6 +1807,32 @@
         });
 
         // 5. SIMULADOR DE PROJETOS DINÂMICO POR NICHO
+        const PLUS_NEGOCIOS = [
+            {
+                label: 'Planilha Automática de Pedidos & Agendamentos',
+                desc: 'Registro no Google Sheets + aviso automático por e-mail, sem mensalidade de CRM.'
+            },
+            {
+                label: 'Entrega "Chave na Mão" (Copy + SEO + Visuais)',
+                desc: 'Estruturação dos textos de venda, SEO local e visuais iniciais caso não tenha material pronto.'
+            },
+            {
+                label: 'Simulador / Calculadora Interativa no Site',
+                desc: 'Seu cliente configura o serviço ou orçamento na página e já envia pronto no seu WhatsApp.'
+            }
+        ];
+
+        const PLUS_CONVITE = [
+            {
+                label: 'Lista de Presença Automática no Google Sheets',
+                desc: 'Confirmações de RSVP e recados salvos em planilha + aviso automático por e-mail.'
+            },
+            {
+                label: 'Entrega "Chave na Mão" (Textos & Ajustes Visuais)',
+                desc: 'Organização completa dos textos do evento e preparação das fotos enviadas.'
+            }
+        ];
+
         const SOLUCOES_CONFIG = {
             'convite': {
                 titulo: 'Convites Digitais Interativos',
@@ -1809,7 +1846,8 @@
                     { label: 'Contagem Regressiva Interativa', checked: true },
                     { label: 'Mural de Recados dos Convidados', checked: false },
                     { label: 'Manual dos Padrinhos / Dicas de Traje', checked: false }
-                ]
+                ],
+                plus: PLUS_CONVITE
             },
             'landing': {
                 titulo: 'Landing Pages & Agendamentos',
@@ -1823,7 +1861,8 @@
                     { label: 'Integração de Pixel (Meta Ads & Google)', checked: true },
                     { label: 'FAQ Sanfona & Grade de Depoimentos', checked: true },
                     { label: 'Otimização Extrema de Velocidade (PageSpeed 95+)', checked: true }
-                ]
+                ],
+                plus: PLUS_NEGOCIOS
             },
             'catalogo': {
                 titulo: 'Catálogos & Cardápios Virtuais',
@@ -1837,7 +1876,8 @@
                     { label: 'Opção de Entrega (Delivery/Correios) ou Retirada', checked: true },
                     { label: 'Forma de Pagamento (PIX, Cartão, Combinar)', checked: true },
                     { label: 'Filtros por Categorias da Loja/Cardápio', checked: true }
-                ]
+                ],
+                plus: PLUS_NEGOCIOS
             },
             'institucional': {
                 titulo: 'Sites Institucionais Multipáginas',
@@ -1851,19 +1891,22 @@
                     { label: 'SEO Estruturado para o Google', checked: true },
                     { label: 'Localização e Mapa Integrado da Sede', checked: true },
                     { label: 'Design Adaptado para Celular e Desktop', checked: true }
-                ]
+                ],
+                plus: PLUS_NEGOCIOS
             },
             'outro': {
                 titulo: 'Projeto Sob Medida / Outro Formato',
                 nichoLabel: 'Nicho: Demanda Personalizada',
                 prazo: 'A definir após alinhamento*',
                 prazoObs: '*Analisamos sua ideia juntos e passamos o prazo e investimento exatos no WhatsApp.',
-                adicionais: []
+                adicionais: [],
+                plus: []
             }
         };
 
         let solucaoAtual = 'landing';
         let adicionaisSelecionados = new Set();
+        let plusSelecionados = new Set();
 
         function selecionarSolucao(chave) {
             solucaoAtual = chave;
@@ -1894,12 +1937,16 @@
 
             const passo2Titulo = document.getElementById('passo2-titulo');
             const container = document.getElementById('container-adicionais-dinamicos');
+            const blocoPlus = document.getElementById('bloco-plus-dinamicos');
+            const containerPlus = document.getElementById('container-plus-dinamicos');
             const containerOutro = document.getElementById('container-outro-projeto');
 
             adicionaisSelecionados.clear();
+            plusSelecionados.clear();
             if (chave === 'outro') {
                 if (passo2Titulo) passo2Titulo.textContent = 'Conte o que você precisa desenvolver';
                 if (container) container.classList.add('hidden');
+                if (blocoPlus) blocoPlus.classList.add('hidden');
                 if (containerOutro) containerOutro.classList.remove('hidden');
             } else {
                 if (passo2Titulo) passo2Titulo.textContent = 'Recursos & Adicionais para este Nicho';
@@ -1920,6 +1967,26 @@
                         `;
                     }).join('');
                 }
+                if (blocoPlus && containerPlus) {
+                    const listaPlus = config.plus || [];
+                    if (listaPlus.length > 0) {
+                        blocoPlus.classList.remove('hidden');
+                        containerPlus.innerHTML = listaPlus.map(item => `
+                            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/70 border border-white/10 hover:border-cyan-400/40 transition cursor-pointer select-none">
+                                <input type="checkbox"
+                                       value="${item.label.replace(/"/g, '&quot;')}"
+                                       onchange="togglePlus(this)"
+                                       class="mt-1 rounded border-slate-700 text-cyan-400 focus:ring-0 bg-slate-800 shrink-0 cursor-pointer">
+                                <div>
+                                    <span class="text-xs text-white font-medium block leading-snug">${item.label}</span>
+                                    <span class="text-[11px] text-slate-400 font-normal block mt-0.5 leading-snug">${item.desc}</span>
+                                </div>
+                            </label>
+                        `).join('');
+                    } else {
+                        blocoPlus.classList.add('hidden');
+                    }
+                }
             }
 
             atualizarResumoSimulador();
@@ -1934,6 +2001,15 @@
             atualizarResumoSimulador();
         }
 
+        function togglePlus(checkbox) {
+            if (checkbox.checked) {
+                plusSelecionados.add(checkbox.value);
+            } else {
+                plusSelecionados.delete(checkbox.value);
+            }
+            atualizarResumoSimulador();
+        }
+
         function atualizarResumoSimulador() {
             const config = SOLUCOES_CONFIG[solucaoAtual];
             if (!config) return;
@@ -1943,11 +2019,17 @@
             const prazoObsEl = document.getElementById('resumo-prazo-obs');
             const tagsContainer = document.getElementById('resumo-tags-adicionais');
 
+            const listaArray = Array.from(adicionaisSelecionados);
+            const listaPlus = Array.from(plusSelecionados);
+
             if (tituloEl) tituloEl.textContent = config.titulo;
             if (prazoEl) prazoEl.innerHTML = `<i class="fa-solid fa-bolt text-amber-400 text-sm"></i> <span>${config.prazo}</span>`;
-            if (prazoObsEl) prazoObsEl.textContent = config.prazoObs;
+            if (prazoObsEl) {
+                prazoObsEl.textContent = listaPlus.length > 0
+                    ? `${config.prazoObs} Recursos Plus selecionados acrescentam 1 a 2 dias úteis ao prazo base.`
+                    : config.prazoObs;
+            }
 
-            const listaArray = Array.from(adicionaisSelecionados);
             const nomeCliente = (document.getElementById('simulador-nome-cliente')?.value || '').trim();
             const outroTexto = (document.getElementById('simulador-outro-texto')?.value || '').trim();
 
@@ -1956,14 +2038,20 @@
                     tagsContainer.innerHTML = outroTexto
                         ? `<span class="text-xs text-cyan-200 bg-cyan-500/10 border border-cyan-400/20 rounded-xl p-2.5 w-full leading-relaxed">"${outroTexto}"</span>`
                         : `<span class="text-[11px] text-slate-400 italic">Descreva sua ideia ao lado ou envie direto para conversarmos no WhatsApp.</span>`;
-                } else if (listaArray.length === 0) {
+                } else if (listaArray.length === 0 && listaPlus.length === 0) {
                     tagsContainer.innerHTML = `<span class="text-[11px] text-slate-500 italic">Nenhum adicional selecionado (apenas estrutura base).</span>`;
                 } else {
-                    tagsContainer.innerHTML = listaArray.map(item => `
+                    const tagsBase = listaArray.map(item => `
                         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-400/20 text-cyan-300 text-[10px] font-medium leading-none">
                             <i class="fa-solid fa-check text-[9px] text-cyan-400"></i> ${item}
                         </span>
-                    `).join('');
+                    `);
+                    const tagsPlus = listaPlus.map(item => `
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-400/35 text-blue-200 text-[10px] font-medium leading-none">
+                            <i class="fa-solid fa-plus text-[9px] text-cyan-300"></i> ${item}
+                        </span>
+                    `);
+                    tagsContainer.innerHTML = tagsBase.concat(tagsPlus).join('');
                 }
             }
 
@@ -1976,20 +2064,27 @@
                 linhasMensagem.push(`👤 *Nome / Empresa:* ${nomeCliente}`);
             }
             linhasMensagem.push(`📌 *Solução Escolhida:* ${config.titulo}`);
-            linhasMensagem.push(`⏱️ *Previsão de Entrega:* ${config.prazo}`);
+            linhasMensagem.push(`⏱️ *Previsão de Entrega:* ${config.prazo}${listaPlus.length > 0 ? ' (+1 a 2 dias úteis pelos Plus)' : ''}`);
             linhasMensagem.push('━━━━━━━━━━━━━━━━━━━━━━');
 
             if (solucaoAtual === 'outro') {
                 linhasMensagem.push('💡 *Descrição da Necessidade:*');
                 linhasMensagem.push(outroTexto || '• Gostaria de conversar sobre um projeto personalizado');
             } else {
-                linhasMensagem.push('✨ *Recursos e Opcionais Selecionados:*');
+                linhasMensagem.push('✨ *Recursos da Estrutura:*');
                 if (listaArray.length > 0) {
                     listaArray.forEach(item => {
                         linhasMensagem.push(`• ${item}`);
                     });
                 } else {
                     linhasMensagem.push('• Estrutura base essencial padrão');
+                }
+                if (listaPlus.length > 0) {
+                    linhasMensagem.push('');
+                    linhasMensagem.push('➕ *Adicionais Plus Solicitados:*');
+                    listaPlus.forEach(item => {
+                        linhasMensagem.push(`• ${item}`);
+                    });
                 }
             }
 
