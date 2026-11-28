@@ -18,20 +18,26 @@
                 extend: {
                     colors: {
                         exec: {
-                            navy: '#070D19',
-                            slate: '#0F172A',
+                            navy: '#050C1A',
+                            slate: '#0B1528',
                             cobalt: '#1D4ED8',
-                            cyan: '#0891B2',
+                            cyan: '#06B6D4',
                             paper: '#F8FAFC',
                         }
                     },
                     fontFamily: {
-                        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        editorial: ['"Instrument Serif"', 'Georgia', 'serif'],
                     }
                 }
             }
         }
     </script>
+
+    <!-- Google Fonts: Plus Jakarta Sans + Instrument Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -76,39 +82,39 @@
             <div class="absolute bottom-0 left-0 w-[350px] h-[250px] bg-cyan-500/10 rounded-full blur-[90px] pointer-events-none"></div>
 
             <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-7 pb-12 sm:pt-10 sm:pb-14 relative z-10">
-                <!-- Barra Logo + Selo -->
+                <!-- Barra Logo + Eyebrow Editorial -->
                 <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10">
                     <a href="https://oppikoferstudioweb.vercel.app" target="_blank" rel="noopener noreferrer" class="flex items-center">
                         <img src="Assets/imagens/logo-horiz-transp.png"
                              alt="Oppikofer Studio Web"
-                             class="h-9 sm:h-11 w-auto object-contain"
+                             class="h-8 sm:h-10 w-auto object-contain"
                              onerror="this.onerror=null; this.src='Assets/imagens/logo-horizontal.png';">
                     </a>
-                    <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-[10px] sm:text-[11px] uppercase tracking-widest font-bold text-cyan-300">
-                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                        <span>Proposta Comercial Exclusiva</span>
+                    <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] font-medium text-cyan-300/90">
+                        <span class="w-5 h-px bg-cyan-400/70"></span>
+                        <span>Proposta Comercial Sob Medida</span>
                     </div>
                 </div>
 
                 <!-- Identificação do Cliente -->
                 <div class="pt-8 sm:pt-10">
-                    <span class="text-xs uppercase tracking-widest text-slate-400 font-semibold block mb-2">
-                        Preparada especialmente para:
+                    <span class="text-[11px] uppercase tracking-[0.16em] text-slate-400 font-medium block mb-2">
+                        Preparada especialmente para
                     </span>
-                    <h1 id="prop-cliente" class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+                    <h1 id="prop-cliente" class="text-3xl sm:text-5xl font-light text-white tracking-[-0.03em] leading-tight mb-5">
                         Cliente Exemplo
                     </h1>
 
-                    <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300">
-                        <span id="prop-solucao-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-600/20 border border-blue-400/30 text-blue-200 font-semibold">
+                    <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-300">
+                        <span id="prop-solucao-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-600/20 border border-blue-400/30 text-blue-200 font-medium">
                             <i class="fa-solid fa-layer-group text-cyan-400 text-[11px]"></i>
                             <span id="prop-solucao-nome">Site Profissional</span>
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300">
                             <i class="fa-regular fa-clock text-cyan-400 text-[11px]"></i>
-                            <span>Validade: <strong id="prop-validade" class="text-white">7 dias</strong></span>
+                            <span>Validade: <strong id="prop-validade" class="text-white font-medium">7 dias</strong></span>
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300">
                             <i class="fa-regular fa-calendar text-cyan-400 text-[11px]"></i>
                             <span id="prop-data-emissao">Emitida hoje</span>
                         </span>
@@ -121,17 +127,16 @@
         <main class="max-w-4xl w-full mx-auto px-5 sm:px-8 -mt-6 pb-16 relative z-20 space-y-6 flex-1">
 
             <!-- CARD 1: ESCOPO & ENTREGÁVEIS INCLUSOS -->
-            <section class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-9">
+            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
                     <div>
-                        <span class="text-[11px] uppercase tracking-widest font-bold text-exec-cobalt block mb-1">01 • Escopo Técnico</span>
-                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">O que está incluso no projeto</h2>
+                        <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-exec-cobalt block mb-1">01 · Escopo Técnico</span>
+                        <h2 class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">O que está incluso no <span class="font-editorial italic font-normal text-exec-cobalt">projeto</span></h2>
                     </div>
 
                     <!-- Botão opcional para ver modelo demo de referência -->
                     <a id="prop-demo-link" href="#" target="_blank" rel="noopener noreferrer"
-                       class="hidden touch-action inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition border border-slate-200 shrink-0">
-                        <i class="fa-solid fa-mobile-screen text-exec-cobalt"></i>
+                       class="hidden touch-action inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-exec-cobalt text-white text-xs font-medium transition shrink-0">
                         <span>Ver Modelo de Referência</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                     </a>
@@ -149,85 +154,85 @@
             </section>
 
             <!-- CARD 2: CRONOGRAMA & ETAPAS -->
-            <section class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-9">
+            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9">
                 <div class="mb-6">
-                    <span class="text-[11px] uppercase tracking-widest font-bold text-exec-cobalt block mb-1">02 • Fluxo de Trabalho</span>
-                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Como funciona após a aprovação</h2>
+                    <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-exec-cobalt block mb-1">02 · Fluxo de Trabalho</span>
+                    <h2 class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">Como funciona após a <span class="font-editorial italic font-normal text-exec-cobalt">aprovação</span></h2>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-                        <span class="text-xs font-black text-exec-cobalt block mb-1.5">ETAPA 01</span>
-                        <h3 id="etapa1-titulo" class="font-bold text-slate-900 text-sm mb-1">Aprovação & Início</h3>
+                        <span class="text-[11px] font-mono text-exec-cobalt block mb-1.5">01</span>
+                        <h3 id="etapa1-titulo" class="font-semibold text-slate-900 text-sm mb-1">Aprovação &amp; Início</h3>
                         <p id="etapa1-desc" class="text-xs text-slate-500 leading-relaxed">Você aprova esta proposta no WhatsApp e confirmamos a condição de pagamento combinada para iniciar.</p>
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-                        <span class="text-xs font-black text-exec-cobalt block mb-1.5">ETAPA 02</span>
-                        <h3 class="font-bold text-slate-900 text-sm mb-1">Ajustes Finais de Material</h3>
+                        <span class="text-[11px] font-mono text-exec-cobalt block mb-1.5">02</span>
+                        <h3 class="font-semibold text-slate-900 text-sm mb-1">Ajustes de Material</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">Validamos os últimos detalhes, fotos, textos ou informações complementares do que já alinhamos.</p>
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-                        <span class="text-xs font-black text-exec-cobalt block mb-1.5">ETAPA 03</span>
-                        <h3 class="font-bold text-slate-900 text-sm mb-1">Desenvolvimento</h3>
+                        <span class="text-[11px] font-mono text-exec-cobalt block mb-1.5">03</span>
+                        <h3 class="font-semibold text-slate-900 text-sm mb-1">Desenvolvimento</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">Construção sob medida com foco mobile-first e entrega do link de validação para você testar no celular.</p>
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-                        <span class="text-xs font-black text-exec-cobalt block mb-1.5">ETAPA 04</span>
-                        <h3 class="font-bold text-slate-900 text-sm mb-1">Revisão & Publicação</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Aplicamos seus ajustes finais (até 2 rodadas inclusas) e colocamos seu link oficial no ar em servidor rápido e seguro.</p>
+                        <span class="text-[11px] font-mono text-exec-cobalt block mb-1.5">04</span>
+                        <h3 class="font-semibold text-slate-900 text-sm mb-1">Revisão &amp; Publicação</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Aplicamos seus ajustes finais (até 2 rodadas inclusas) e entregamos o link oficial + Kit de Lançamento.</p>
                     </div>
                 </div>
             </section>
 
             <!-- CARD 3: TRANSPARÊNCIA & GARANTIAS -->
-            <section class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-9">
-                <span class="text-[11px] uppercase tracking-widest font-bold text-exec-cobalt block mb-1">03 • Termos & Transparência</span>
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-5">Limites claros para sua tranquilidade</h2>
+            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9">
+                <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-exec-cobalt block mb-1">03 · Termos &amp; Transparência</span>
+                <h2 class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight mb-5">Limites claros para sua <span class="font-editorial italic font-normal text-exec-cobalt">tranquilidade</span></h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-600 leading-relaxed">
                     <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50">
-                        <strong class="text-slate-900 block mb-1 text-sm"><i class="fa-solid fa-sliders text-exec-cobalt mr-1.5"></i>Revisões Inclusas</strong>
+                        <strong class="text-slate-900 font-semibold block mb-1 text-sm"><i class="fa-solid fa-sliders text-exec-cobalt mr-1.5"></i>Revisões Inclusas</strong>
                         Inclui até <strong>2 rodadas completas de ajustes visuais e textuais</strong> durante a aprovação para deixar tudo do seu jeito.
                     </div>
                     <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50">
-                        <strong class="text-slate-900 block mb-1 text-sm"><i class="fa-solid fa-server text-exec-cobalt mr-1.5"></i>Hospedagem & Domínio</strong>
-                        Hospedagem gratuita em servidor de alta velocidade (com SSL). Domínio próprio (<code>.com.br</code>) é opcional e adquirido à parte pelo cliente — <strong>auxiliamos você em todo o processo de compra e configuração</strong>.
+                        <strong class="text-slate-900 font-semibold block mb-1 text-sm"><i class="fa-solid fa-server text-exec-cobalt mr-1.5"></i>Hospedagem &amp; Domínio</strong>
+                        Publicação gratuita em infraestrutura rápida e segura (com HTTPS). Domínio próprio (<code>.com.br</code>) é opcional e adquirido à parte — <strong>auxiliamos você em toda a configuração</strong>.
                     </div>
                     <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50">
-                        <strong class="text-slate-900 block mb-1 text-sm"><i class="fa-solid fa-shield-halved text-exec-cobalt mr-1.5"></i>Garantia Técnica</strong>
+                        <strong class="text-slate-900 font-semibold block mb-1 text-sm"><i class="fa-solid fa-shield-halved text-exec-cobalt mr-1.5"></i>Garantia Técnica</strong>
                         7 dias de garantia total pós-publicação contra qualquer falha técnica. Alterações futuras podem ser feitas de forma avulsa ou via plano mensal.
                     </div>
                 </div>
             </section>
 
             <!-- CARD 4: INVESTIMENTO & APROVAÇÃO FINAL (DESTAQUE EXECUTIVO) -->
-            <section class="bg-exec-navy text-white rounded-3xl shadow-2xl p-6 sm:p-10 relative overflow-hidden border border-slate-800">
+            <section class="bg-exec-navy text-white rounded-2xl shadow-xl p-6 sm:p-10 relative overflow-hidden border border-slate-800">
                 <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                     <div class="md:col-span-7 space-y-4">
-                        <span class="text-[11px] uppercase tracking-widest font-bold text-cyan-400 block">04 • Investimento & Prazo</span>
+                        <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-cyan-300 block">04 · Investimento &amp; Prazo</span>
                         <div class="flex flex-wrap items-baseline gap-3">
-                            <span class="text-slate-400 text-sm font-medium">Valor do Projeto:</span>
-                            <span id="prop-valor" class="text-4xl sm:text-5xl font-black text-white tracking-tight">R$ 0,00</span>
+                            <span class="text-slate-400 text-sm font-normal">Valor do Projeto:</span>
+                            <span id="prop-valor" class="text-4xl sm:text-5xl font-light text-white tracking-tight">R$ 0,00</span>
                         </div>
 
                         <div class="space-y-2 text-xs sm:text-sm text-slate-300 pt-2">
                             <p class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-credit-card text-cyan-400 mt-1 shrink-0"></i>
-                                <span><strong class="text-white">Pagamento:</strong> <span id="prop-pagamento">50% na aprovação + 50% na entrega</span></span>
+                                <span><strong class="text-white font-medium">Pagamento:</strong> <span id="prop-pagamento">50% na aprovação + 50% na entrega</span></span>
                             </p>
                             <p class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-bolt text-cyan-400 mt-1 shrink-0"></i>
-                                <span><strong class="text-white">Prazo de Entrega:</strong> <span id="prop-prazo">48 horas úteis</span> <span class="text-slate-400 text-xs">(após envio dos materiais)</span></span>
+                                <span><strong class="text-white font-medium">Prazo de Entrega:</strong> <span id="prop-prazo">48 horas úteis</span> <span class="text-slate-400 text-xs">(após alinhamento dos materiais)</span></span>
                             </p>
                         </div>
 
                         <!-- Plano de Manutenção Mensal Opcional -->
-                        <div id="prop-manutencao-box" class="hidden mt-4 p-4 rounded-2xl bg-white/[0.06] border border-cyan-500/30 text-xs text-slate-200">
+                        <div id="prop-manutencao-box" class="hidden mt-4 p-4 rounded-2xl bg-white/[0.05] border border-cyan-500/25 text-xs text-slate-200">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                                <strong class="text-cyan-300 uppercase tracking-wider text-[11px]"><i class="fa-solid fa-rotate mr-1.5"></i>Opcional: Plano de Manutenção Mensal</strong>
-                                <span id="prop-manutencao-valor" class="font-bold text-white bg-cyan-500/20 px-2.5 py-0.5 rounded-full border border-cyan-400/30 whitespace-nowrap shrink-0">R$ 99/mês</span>
+                                <strong class="text-cyan-300 uppercase tracking-wider text-[11px] font-medium"><i class="fa-solid fa-rotate mr-1.5"></i>Opcional: Plano de Manutenção Mensal</strong>
+                                <span id="prop-manutencao-valor" class="font-medium text-white bg-cyan-500/20 px-2.5 py-0.5 rounded-full border border-cyan-400/30 whitespace-nowrap shrink-0">R$ 99/mês</span>
                             </div>
                             <p class="text-slate-300 font-light leading-relaxed">
                                 Atualizações rápidas de preços, fotos, horários e suporte contínuo direto no WhatsApp sem custos avulsos. (Contratação opcional).
@@ -238,13 +243,13 @@
                     <!-- Botões de Fechamento -->
                     <div class="md:col-span-5 flex flex-col gap-3">
                         <a id="btn-aprovar-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
-                           class="touch-action w-full py-4 px-6 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold rounded-2xl text-sm transition shadow-xl shadow-emerald-950/50 flex items-center justify-center gap-2.5 text-center border border-white/20">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                           class="touch-action w-full py-4 px-6 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold rounded-full text-xs sm:text-sm transition flex items-center justify-center gap-2.5 text-center">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
                             <span>Aprovar Proposta no WhatsApp</span>
                         </a>
 
                         <a id="btn-duvida-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
-                           class="touch-action w-full py-3 px-5 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white font-semibold rounded-2xl text-xs transition border border-white/10 flex items-center justify-center gap-2 text-center">
+                           class="touch-action w-full py-3 px-5 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white font-medium rounded-full text-xs transition border border-white/10 flex items-center justify-center gap-2 text-center">
                             <i class="fa-regular fa-comment-dots"></i>
                             <span>Falar sobre algum ajuste antes</span>
                         </a>
