@@ -3172,17 +3172,10 @@
             setTimeout(() => {
                 bubble.classList.add('hidden');
             }, 400);
-
-            try {
-                sessionStorage.setItem('oppikofer_balao_maya_dispensado', '1');
-            } catch (err) {}
         }
 
         function mostrarBalaoMaya() {
             if (chatAberto) return;
-            try {
-                if (sessionStorage.getItem('oppikofer_balao_maya_dispensado')) return;
-            } catch (e) {}
 
             const bubble = document.getElementById('ai-chat-speech-bubble');
             if (!bubble) return;
@@ -3369,6 +3362,9 @@
 
         // Inicializar histórico e eventos ao carregar
         document.addEventListener('DOMContentLoaded', () => {
+            try {
+                sessionStorage.removeItem('oppikofer_balao_maya_dispensado');
+            } catch (e) {}
             carregarHistoricoIA();
 
             const backdropEl = document.getElementById('ai-chat-backdrop');
