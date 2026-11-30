@@ -315,12 +315,16 @@
             </div>
 
             <!-- BLOCO CENTRAL: MENU MATEMATICAMENTE CENTRALIZADO (DESKTOP COMPLETO) -->
-            <nav class="hidden lg:flex items-center justify-center gap-7 text-[11px] uppercase tracking-[0.14em] font-medium text-slate-300">
+            <nav class="hidden lg:flex items-center justify-center gap-6 text-[11px] uppercase tracking-[0.14em] font-medium text-slate-300">
                 <a href="#portfolio" class="hover:text-white transition py-1">Portfólio</a>
                 <a href="#comparativo" class="hover:text-white transition py-1">Diferenciais</a>
                 <a href="#simulador" class="hover:text-cyan-300 transition py-1 text-cyan-300">Simulador</a>
                 <a href="#metodo" class="hover:text-white transition py-1">Processo</a>
                 <a href="#faq" class="hover:text-white transition py-1">Dúvidas</a>
+                <button type="button" onclick="abrirChatIA()" class="hover:text-cyan-200 transition py-1 flex items-center gap-1.5 cursor-pointer text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 px-2.5 py-1 rounded-full border border-cyan-400/20">
+                    <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+                    <span>Studio IA</span>
+                </button>
             </nav>
 
             <!-- BLOCO DIREITO: CTA DISCRETO + BOTÃO MENU HAMBÚRGUER LIMPO -->
@@ -397,6 +401,16 @@
                     </span>
                     <i class="fa-solid fa-arrow-right text-[11px] text-slate-500 group-hover:text-cyan-300 transition"></i>
                 </a>
+
+                <button type="button" 
+                        onclick="fecharMenuMobile(); setTimeout(abrirChatIA, 180);" 
+                        class="mobile-nav-link group flex items-center justify-between py-3.5 border-b border-white/[0.06] text-white transition text-left w-full cursor-pointer">
+                    <span class="flex items-baseline gap-4">
+                        <span class="text-[11px] font-mono text-cyan-400">✦</span>
+                        <span class="text-2xl font-light tracking-[-0.02em] text-cyan-300">Studio IA • Consultor</span>
+                    </span>
+                    <i class="fa-solid fa-wand-magic-sparkles text-[12px] text-cyan-300 transition"></i>
+                </button>
             </nav>
 
             <!-- RODAPÉ MINIMALISTA DO MENU -->
@@ -433,7 +447,7 @@
             <!-- Grid Assimétrico 8 + 4 -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
                 <div class="lg:col-span-8">
-                    <h1 class="text-[2.15rem] sm:text-5xl lg:text-[3.85rem] font-light text-white tracking-[-0.035em] leading-[1.08]">
+                    <h1 class="text-[2.15rem] sm:text-5xl lg:text-[3.85rem] font-light text-white tracking-normal sm:tracking-[-0.02em] lg:tracking-[-0.035em] leading-[1.18] sm:leading-[1.12] lg:leading-[1.08]">
                         Soluções digitais sob medida que transformam ideias em <span class="font-editorial italic font-normal text-[1.12em] text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-cyan-300 to-cyan-200">experiências memoráveis.</span>
                     </h1>
                 </div>
@@ -2822,6 +2836,361 @@
                     }, idx * 0.035);
                 });
             }
+        });
+    </script>
+
+    <!-- BACKDROP MOBILE PARA O CHAT -->
+    <div id="ai-chat-backdrop" 
+         onclick="fecharChatIA()" 
+         class="hidden sm:hidden fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+
+    <!-- 10. WIDGET FLUTUANTE DO ASSISTENTE IA -->
+    <div id="ai-chat-widget" class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 font-sans">
+        
+        <!-- BOTÃO TRIGGER FLUTUANTE -->
+        <button id="ai-chat-toggle-btn" 
+                type="button" 
+                onclick="toggleChatIA()"
+                aria-label="Abrir Consultor de Inteligência Artificial"
+                class="group relative flex items-center gap-2.5 px-3.5 py-2.5 sm:px-5 sm:py-3.5 bg-gradient-to-r from-[#0B1528] to-[#050C1A] text-white rounded-full border border-cyan-500/40 shadow-xl shadow-cyan-950/60 hover:border-cyan-400 hover:shadow-cyan-500/30 transition-all duration-300 active:scale-95 cursor-pointer">
+            <!-- Glow Suave Pulsante -->
+            <span class="absolute -inset-0.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-400 opacity-30 group-hover:opacity-70 blur-sm transition duration-300 animate-pulse pointer-events-none"></span>
+            
+            <span class="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white shrink-0 shadow-sm">
+                <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+            </span>
+            <span class="relative flex flex-col text-left">
+                <span class="text-[11px] sm:text-xs font-semibold text-white tracking-normal flex items-center gap-1.5">
+                    <span>Studio</span>
+                    <span class="text-cyan-300">IA</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-0.5"></span>
+                </span>
+                <span class="text-[9px] sm:text-[10px] text-cyan-300/80 font-normal hidden sm:inline">Consultor 24/7</span>
+            </span>
+        </button>
+
+        <!-- JANELA DO CHAT (MODAL/DRAWER GLASSMORPHISM) -->
+        <div id="ai-chat-window" 
+             data-lenis-prevent
+             class="hidden fixed bottom-0 right-0 sm:bottom-24 sm:right-0 w-full sm:w-[410px] h-[92dvh] sm:h-[590px] max-h-[100dvh] bg-[#070F22]/98 sm:bg-[#070F22]/95 backdrop-blur-2xl border-t sm:border border-cyan-500/25 rounded-t-3xl sm:rounded-3xl shadow-2xl shadow-black/80 flex flex-col overflow-hidden transition-all duration-300 z-50 opacity-0 translate-y-4">
+            
+            <!-- CABEÇALHO DA JANELA -->
+            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+                <div class="flex items-center gap-3">
+                    <div class="relative w-9 h-9 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#070F22]"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-sm font-semibold text-white tracking-tight">Oppikofer • Studio IA</h3>
+                            <span class="text-[9px] font-mono uppercase bg-cyan-500/15 text-cyan-300 px-1.5 py-0.5 rounded border border-cyan-400/25">Online</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 font-normal">Consultoria de projetos, prazos e soluções</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button type="button" 
+                            onclick="limparConversaIA()" 
+                            title="Reiniciar conversa" 
+                            class="w-8 h-8 rounded-full text-slate-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition text-xs cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                    <button type="button" 
+                            onclick="toggleChatIA()" 
+                            title="Fechar chat" 
+                            class="w-8 h-8 rounded-full text-slate-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition text-sm cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ÁREA DE MENSAGENS COM SCROLL -->
+            <div id="ai-chat-messages" 
+                 data-lenis-prevent
+                 class="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4 no-scrollbar text-xs sm:text-sm">
+                <!-- Mensagens renderizadas dinamicamente -->
+            </div>
+
+            <!-- LOADER INDICATOR -->
+            <div id="ai-chat-typing" class="hidden px-5 py-2 text-[11px] text-cyan-300/80 flex items-center gap-2">
+                <span class="flex gap-1 items-center">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" style="animation-delay: 0s;"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" style="animation-delay: 0.15s;"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" style="animation-delay: 0.3s;"></span>
+                </span>
+                <span>Studio IA analisando sua ideia...</span>
+            </div>
+
+            <!-- RODAPÉ DE AÇÕES & INPUT -->
+            <div class="p-3 sm:p-4 border-t border-white/10 bg-[#050C1A]/90 flex flex-col gap-2.5">
+                <!-- Atalho Rápido para WhatsApp -->
+                <div class="flex items-center justify-between text-[11px] px-1 text-slate-400">
+                    <span>Atendimento direto com Wallace:</span>
+                    <a href="https://wa.me/5511926834439?text=Ol%C3%A1%20Wallace,%20estava%20conversando%20com%20o%20Studio%20IA%20no%20site%20e%20gostaria%20de%20um%20atendimento%20personalizado." 
+                       target="_blank" 
+                       class="text-emerald-400 hover:text-emerald-300 font-medium inline-flex items-center gap-1 transition">
+                        <i class="fa-brands fa-whatsapp text-xs text-green-300"></i>
+                        <span>Conversar no WhatsApp ↗</span>
+                    </a>
+                </div>
+
+                <!-- Form de Envio Livre -->
+                <form id="ai-chat-form" onsubmit="enviarMensagemIA(event)" class="flex items-center gap-2">
+                    <input type="text" 
+                           id="ai-chat-input" 
+                           autocomplete="off"
+                           placeholder="Pergunte qualquer dúvida sobre projetos ou prazos..." 
+                           class="flex-1 bg-white/[0.06] border border-white/10 focus:border-cyan-400/60 focus:bg-white/[0.08] text-white placeholder-slate-400 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 sm:py-3 outline-none transition" />
+                    <button type="submit" 
+                            id="ai-chat-send-btn"
+                            aria-label="Enviar mensagem"
+                            class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white flex items-center justify-center transition active:scale-95 disabled:opacity-50 shrink-0 cursor-pointer shadow-md">
+                        <i class="fa-solid fa-paper-plane text-xs sm:text-sm"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT DO ASSISTENTE IA -->
+    <script>
+        let chatAberto = false;
+        let historicoConversaIA = [];
+        let aguardandoRespostaIA = false;
+
+        const MENSAGEM_BOAS_VINDAS = "Olá! Sou o consultor de inteligência do **Oppikofer • Studio Web**.\n\nPosso tirar qualquer dúvida sobre nossos formatos de projetos (Landing Pages em até 48h, Catálogos, Convites ou Sistemas), explicar como funciona nossa personalização total ou indicar a melhor solução para o seu negócio.\n\nO que você gostaria de explorar hoje?";
+
+        function getChatElements() {
+            return {
+                window: document.getElementById('ai-chat-window'),
+                backdrop: document.getElementById('ai-chat-backdrop'),
+                messages: document.getElementById('ai-chat-messages'),
+                input: document.getElementById('ai-chat-input'),
+                sendBtn: document.getElementById('ai-chat-send-btn'),
+                typing: document.getElementById('ai-chat-typing'),
+                toggleBtn: document.getElementById('ai-chat-toggle-btn')
+            };
+        }
+
+        function carregarHistoricoIA() {
+            try {
+                const salvo = sessionStorage.getItem('oppikofer_chat_ia');
+                if (salvo) {
+                    historicoConversaIA = JSON.parse(salvo);
+                }
+            } catch (e) {
+                historicoConversaIA = [];
+            }
+
+            if (!historicoConversaIA || historicoConversaIA.length === 0) {
+                historicoConversaIA = [
+                    { role: 'model', content: MENSAGEM_BOAS_VINDAS }
+                ];
+            }
+            renderizarMensagensIA();
+        }
+
+        function salvarHistoricoIA() {
+            try {
+                sessionStorage.setItem('oppikofer_chat_ia', JSON.stringify(historicoConversaIA));
+            } catch (e) {}
+        }
+
+        function formatarTextoMarkdown(texto) {
+            let escapeHtml = String(texto || '')
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+
+            // Bold **texto**
+            escapeHtml = escapeHtml.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-medium">$1</strong>');
+            
+            // Italic *texto*
+            escapeHtml = escapeHtml.replace(/\*(.*?)\*/g, '<em class="italic text-cyan-200">$1</em>');
+
+            // Bullets: - item
+            escapeHtml = escapeHtml.replace(/^\s*[-•]\s+(.*)$/gm, '<div class="flex items-start gap-2 my-1"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-1.5 shrink-0"></span><span class="text-slate-200 leading-relaxed">$1</span></div>');
+
+            // Quebras de linha
+            escapeHtml = escapeHtml.replace(/\n\n/g, '<div class="h-2.5"></div>');
+            escapeHtml = escapeHtml.replace(/\n/g, '<br>');
+
+            // Link inteligente para o simulador
+            escapeHtml = escapeHtml.replace(/#simulador/gi, '<a href="#simulador" onclick="irParaSimuladorViaChat(event)" class="text-cyan-300 underline font-medium hover:text-cyan-200 inline-flex items-center gap-1">Simulador de Projetos ↗</a>');
+
+            return escapeHtml;
+        }
+
+        function renderizarMensagensIA() {
+            const el = getChatElements();
+            if (!el.messages) return;
+            el.messages.innerHTML = '';
+
+            historicoConversaIA.forEach((msg) => {
+                const isUser = msg.role === 'user';
+                const msgEl = document.createElement('div');
+                msgEl.className = isUser 
+                    ? 'flex justify-end' 
+                    : 'flex justify-start';
+
+                const bubble = document.createElement('div');
+                if (isUser) {
+                    bubble.className = 'max-w-[85%] bg-deep-cobalt text-white p-3.5 rounded-2xl rounded-tr-sm shadow-md text-xs sm:text-sm leading-relaxed border border-blue-400/30';
+                    bubble.textContent = msg.content;
+                } else {
+                    bubble.className = 'max-w-[92%] bg-white/[0.05] text-slate-200 p-4 rounded-2xl rounded-tl-sm border border-white/10 shadow-sm text-xs sm:text-sm leading-relaxed';
+                    bubble.innerHTML = formatarTextoMarkdown(msg.content);
+                }
+
+                msgEl.appendChild(bubble);
+                el.messages.appendChild(msgEl);
+            });
+
+            setTimeout(() => {
+                const elUpdated = getChatElements();
+                if (elUpdated.messages) {
+                    elUpdated.messages.scrollTop = elUpdated.messages.scrollHeight;
+                }
+            }, 60);
+        }
+
+        function toggleChatIA() {
+            if (chatAberto) {
+                fecharChatIA();
+            } else {
+                abrirChatIA();
+            }
+        }
+
+        function abrirChatIA() {
+            const el = getChatElements();
+            if (!el.window) return;
+            chatAberto = true;
+            el.window.classList.remove('hidden');
+            if (el.backdrop) el.backdrop.classList.remove('hidden');
+
+            setTimeout(() => {
+                el.window.classList.remove('opacity-0', 'translate-y-4');
+                el.window.classList.add('opacity-100', 'translate-y-0');
+                if (el.backdrop) {
+                    el.backdrop.classList.remove('opacity-0');
+                    el.backdrop.classList.add('opacity-100');
+                }
+            }, 15);
+
+            if (el.toggleBtn) {
+                el.toggleBtn.classList.add('scale-90', 'opacity-70');
+            }
+
+            if (el.messages) {
+                el.messages.scrollTop = el.messages.scrollHeight;
+            }
+
+            if (el.input && window.innerWidth >= 640) {
+                setTimeout(() => el.input.focus(), 250);
+            }
+        }
+
+        function fecharChatIA() {
+            const el = getChatElements();
+            if (!el.window) return;
+            chatAberto = false;
+            el.window.classList.remove('opacity-100', 'translate-y-0');
+            el.window.classList.add('opacity-0', 'translate-y-4');
+            if (el.backdrop) {
+                el.backdrop.classList.remove('opacity-100');
+                el.backdrop.classList.add('opacity-0');
+            }
+
+            setTimeout(() => {
+                el.window.classList.add('hidden');
+                if (el.backdrop) el.backdrop.classList.add('hidden');
+            }, 300);
+
+            if (el.toggleBtn) {
+                el.toggleBtn.classList.remove('scale-90', 'opacity-70');
+            }
+        }
+
+        function limparConversaIA() {
+            historicoConversaIA = [
+                { role: 'model', content: MENSAGEM_BOAS_VINDAS }
+            ];
+            salvarHistoricoIA();
+            renderizarMensagensIA();
+        }
+
+        function irParaSimuladorViaChat(e) {
+            if (e) e.preventDefault();
+            fecharChatIA();
+            const simuladorEl = document.getElementById('simulador');
+            if (simuladorEl) {
+                if (window.__lenis) {
+                    window.__lenis.scrollTo('#simulador', { offset: -60, duration: 1.2 });
+                } else {
+                    simuladorEl.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        async function enviarMensagemIA(e) {
+            if (e) e.preventDefault();
+            if (aguardandoRespostaIA) return;
+            const el = getChatElements();
+            if (!el.input) return;
+
+            const texto = el.input.value.trim();
+            if (!texto) return;
+
+            el.input.value = '';
+            historicoConversaIA.push({ role: 'user', content: texto });
+            salvarHistoricoIA();
+            renderizarMensagensIA();
+
+            aguardandoRespostaIA = true;
+            if (el.typing) el.typing.classList.remove('hidden');
+            if (el.sendBtn) el.sendBtn.disabled = true;
+
+            try {
+                const payloadMessages = historicoConversaIA.map(m => ({
+                    role: m.role,
+                    content: m.content
+                }));
+
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ messages: payloadMessages })
+                });
+
+                if (!res.ok) {
+                    const erroJson = await res.json().catch(() => ({}));
+                    const mensagemErro = erroJson.error || 'Não foi possível conectar ao assistente no momento. Você pode tirar sua dúvida diretamente com o Wallace no WhatsApp!';
+                    historicoConversaIA.push({ role: 'model', content: mensagemErro });
+                } else {
+                    const data = await res.json();
+                    historicoConversaIA.push({ role: 'model', content: data.reply });
+                }
+            } catch (err) {
+                historicoConversaIA.push({ 
+                    role: 'model', 
+                    content: 'Houve uma instabilidade momentânea na conexão. Você pode tirar sua dúvida diretamente com o Wallace pelo WhatsApp clicando no link abaixo!' 
+                });
+            } finally {
+                aguardandoRespostaIA = false;
+                const elDone = getChatElements();
+                if (elDone.typing) elDone.typing.classList.add('hidden');
+                if (elDone.sendBtn) elDone.sendBtn.disabled = false;
+                salvarHistoricoIA();
+                renderizarMensagensIA();
+            }
+        }
+
+        // Inicializar histórico ao carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarHistoricoIA();
         });
     </script>
 
