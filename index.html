@@ -2872,7 +2872,7 @@
         <!-- JANELA DO CHAT (MODAL/DRAWER GLASSMORPHISM) -->
         <div id="ai-chat-window" 
              data-lenis-prevent
-             class="hidden fixed bottom-0 right-0 sm:bottom-24 sm:right-0 w-full sm:w-[410px] h-[92dvh] sm:h-[590px] max-h-[100dvh] bg-[#070F22]/98 sm:bg-[#070F22]/95 backdrop-blur-2xl border-t sm:border border-cyan-500/25 rounded-t-3xl sm:rounded-3xl shadow-2xl shadow-black/80 flex flex-col overflow-hidden transition-all duration-300 z-50 opacity-0 translate-y-4">
+             class="hidden fixed bottom-0 right-0 sm:bottom-24 sm:right-0 w-full sm:w-[410px] h-[90dvh] sm:h-[590px] max-h-[100dvh] bg-[#070F22]/98 sm:bg-[#070F22]/95 backdrop-blur-2xl border-t sm:border border-cyan-500/25 rounded-t-3xl sm:rounded-3xl shadow-2xl shadow-black/80 flex flex-col overflow-hidden transition-all duration-300 z-50 opacity-0 translate-y-4 overscroll-contain">
             
             <!-- CABEÇALHO DA JANELA (MINIMALISTA & PREMIUM) -->
             <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
@@ -3063,10 +3063,18 @@
             }
         }
 
+        let scrollYAntesDoChat = 0;
+
         function abrirChatIA() {
             const el = getChatElements();
             if (!el.window) return;
             chatAberto = true;
+
+            // Congelar a rolagem do site por trás para evitar que o fundo se desloque com o teclado
+            scrollYAntesDoChat = window.scrollY || window.pageYOffset || 0;
+            document.body.style.overflowY = 'hidden';
+            if (window.__lenis) window.__lenis.stop();
+
             el.window.classList.remove('hidden');
             if (el.backdrop) el.backdrop.classList.remove('hidden');
 
@@ -3096,6 +3104,11 @@
             const el = getChatElements();
             if (!el.window) return;
             chatAberto = false;
+
+            // Destravar a rolagem do site
+            document.body.style.overflowY = '';
+            if (window.__lenis) window.__lenis.start();
+
             el.window.classList.remove('opacity-100', 'translate-y-0');
             el.window.classList.add('opacity-0', 'translate-y-4');
             if (el.backdrop) {
@@ -3187,9 +3200,27 @@
             }
         }
 
-        // Inicializar histórico ao carregar
+        // Inicializar histórico e eventos ao carregar
         document.addEventListener('DOMContentLoaded', () => {
             carregarHistoricoIA();
+
+            const backdropEl = document.getElementById('ai-chat-backdrop');
+            if (backdropEl) {
+                backdropEl.addEventListener('touchmove', (e) => {
+                    if (chatAberto) e.preventDefault();
+                }, { passive: false });
+            }
+
+            const inputEl = document.getElementById('ai-chat-input');
+            if (inputEl) {
+                inputEl.addEventListener('focus', () => {
+                    if (window.innerWidth < 640 && chatAberto && scrollYAntesDoChat > 0) {
+                        setTimeout(() => {
+                            window.scrollTo(0, scrollYAntesDoChat);
+                        }, 50);
+                    }
+                });
+            }
         });
     </script>
 
