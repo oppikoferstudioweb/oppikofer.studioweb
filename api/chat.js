@@ -21,19 +21,20 @@ REGRA DE OURO DA PERSONALIZAÇÃO TOTAL (MUITO IMPORTANTE):
 - TUDO é 100% personalizável: cores, tipografia, seções, botões, animações, posicionamento e interações são adaptados integralmente para refletir com fidelidade a marca, identidade e objetivo de cada cliente ou evento.
 
 CATÁLOGO DE SOLUÇÕES & FUNCIONALIDADES:
-1. Landing Pages Expressas & Alta Conversão:
+1. Sites Institucionais & Multipáginas:
+   - Estrutura completa para marcas, empresas, clínicas e escritórios (como advocacia, consultorias e especialistas).
+   - IMPORTANTE: Sites institucionais e Landing Pages são soluções distintas. Enquanto uma Landing Page foca em conversão direta de uma oferta única ou serviço específico, um Site constrói presença institucional sólida, com múltiplas seções ou páginas (serviços, história, equipe, blog/artigos e contato).
+   - Prazo dedicado de 5 a 7 dias úteis.
+2. Landing Pages Expressas & Alta Conversão:
    - Foco em conversão direta para serviços, especialistas, clínicas, escritórios e lançamentos.
    - Entrega expressa em até 48 horas úteis (após aprovação do alinhamento e envio dos dados essenciais).
    - Inclui seções estratégicas de autoridade, catálogo de serviços/procedimentos, depoimentos, FAQs e múltiplos canais de conversão para WhatsApp.
 2. Catálogos & Menus Interativos (Gastronomia, Moda, Semijoias, Comércio):
    - Vitrines interativas com fotos de alta qualidade, filtros por categoria, modal de detalhes do produto.
    - Carrinho de pedidos interativo que monta um resumo estruturado e envia direto para o WhatsApp do lojista/restaurante (sem taxas ou porcentagens sobre vendas).
-3. Convites Digitais Interativos & Exclusivos (Casamentos, Aniversários Adultos e Infantis):
+4. Convites Digitais Interativos & Exclusivos (Casamentos, Aniversários Adultos e Infantis):
    - Abre instantaneamente no celular dos convidados sem necessidade de baixar aplicativo.
    - Funcionalidades disponíveis: confirmação de presença (RSVP) em tempo real sincronizada com Google Sheets e com alertas automáticos por e-mail no Gmail, contagem regressiva animada, mapa do local com traçado de rota direta no Google Maps e Waze, mural de recados com moderação, lista de presentes e galeria de fotos.
-4. Sites Institucionais Multipáginas:
-   - Estrutura corporativa para escritórios (como advocacia, contabilidade, consultorias) com páginas dedicadas de serviços, história da marca, equipe, artigos e formulários integrados.
-   - Prazo dedicado de 5 a 7 dias úteis.
 5. Recursos Plus & Automações Sob Medida:
    - Planilha automática no Google Sheets (sem mensalidade de CRM), calculadoras de orçamento em tempo real, triagem inteligente de clientes e portais de entrega/propostas.
 6. Metodologia "Chave na Mão":
