@@ -85,6 +85,28 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+        /* Scrollbar Elegante e Minimalista para o Chat da IA no Desktop */
+        .chat-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 9999px;
+        }
+        .chat-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(6, 182, 212, 0.25);
+            border-radius: 9999px;
+            border: 1px solid rgba(6, 182, 212, 0.1);
+            transition: background 0.2s ease;
+        }
+        .chat-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(6, 182, 212, 0.6);
+        }
+        .chat-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(6, 182, 212, 0.3) rgba(255, 255, 255, 0.02);
+        }
+
         /* Abas de filtro minimalistas (sem pílulas pesadas) */
         .filter-pill {
             position: relative;
@@ -2907,7 +2929,7 @@
             <!-- ÁREA DE MENSAGENS COM SCROLL -->
             <div id="ai-chat-messages" 
                  data-lenis-prevent
-                 class="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4 no-scrollbar text-xs sm:text-sm">
+                 class="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4 chat-scrollbar text-xs sm:text-sm">
                 <!-- Mensagens renderizadas dinamicamente -->
             </div>
 
@@ -2973,11 +2995,27 @@
             };
         }
 
+        // Controle de Expiração de Sessão da IA (45 minutos de inatividade)
+        const TEMPO_EXPIRACAO_CHAT_MS = 45 * 60 * 1000;
+
         function carregarHistoricoIA() {
             try {
                 const salvo = sessionStorage.getItem('oppikofer_chat_ia');
                 if (salvo) {
-                    historicoConversaIA = JSON.parse(salvo);
+                    const dados = JSON.parse(salvo);
+                    // Suporta formato com timestamp ou array legado
+                    if (dados && dados.timestamp && Array.isArray(dados.messages)) {
+                        const tempoInativo = Date.now() - dados.timestamp;
+                        if (tempoInativo < TEMPO_EXPIRACAO_CHAT_MS) {
+                            historicoConversaIA = dados.messages;
+                        } else {
+                            // Sessão expirou por inatividade -> Inicia conversa limpa do zero
+                            historicoConversaIA = [];
+                            sessionStorage.removeItem('oppikofer_chat_ia');
+                        }
+                    } else if (Array.isArray(dados)) {
+                        historicoConversaIA = dados;
+                    }
                 }
             } catch (e) {
                 historicoConversaIA = [];
@@ -2993,7 +3031,11 @@
 
         function salvarHistoricoIA() {
             try {
-                sessionStorage.setItem('oppikofer_chat_ia', JSON.stringify(historicoConversaIA));
+                const pacote = {
+                    timestamp: Date.now(),
+                    messages: historicoConversaIA
+                };
+                sessionStorage.setItem('oppikofer_chat_ia', JSON.stringify(pacote));
             } catch (e) {}
         }
 
@@ -3087,6 +3129,9 @@
             const el = getChatElements();
             if (!el.window) return;
             chatAberto = true;
+
+            // Recarregar histórico checando se não expirou enquanto a página esteve aberta
+            carregarHistoricoIA();
 
             // Congelar a rolagem do site por trás de forma infalível em mobile (evita qualquer salto quando o teclado sobe)
             scrollYAntesDoChat = window.scrollY || window.pageYOffset || 0;
@@ -3252,6 +3297,14 @@
                         }, 50);
                     }
                 });
+            }
+
+            // Assegurar rolagem fluida e suave com mouse wheel e trackpad no desktop
+            const messagesEl = document.getElementById('ai-chat-messages');
+            if (messagesEl) {
+                messagesEl.addEventListener('wheel', function(e) {
+                    this.scrollTop += e.deltaY;
+                }, { passive: true });
             }
         });
     </script>
