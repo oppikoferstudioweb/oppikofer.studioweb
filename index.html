@@ -2939,7 +2939,7 @@
                     <input type="text" 
                            id="ai-chat-input" 
                            autocomplete="off"
-                           placeholder="Como posso te ajudar?..." 
+                           placeholder="Como posso te ajudar?" 
                            class="flex-1 bg-white/[0.06] border border-white/10 focus:border-cyan-400/60 focus:bg-white/[0.08] text-white placeholder-slate-400 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 sm:py-3 outline-none transition" />
                     <button type="submit" 
                             id="ai-chat-send-btn"
@@ -3002,6 +3002,23 @@
                 .replace(/&/g, "&amp;")
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;");
+
+            // 1. Links em Markdown [Texto](URL) -> Renderiza como botão/pílula elegante
+            escapeHtml = escapeHtml.replace(/\[([^\]]+)\]\((https?:\/\/[^\s\)]+)\)/g, function(match, label, url) {
+                const isWhats = url.includes('wa.me') || url.includes('whatsapp.com');
+                if (isWhats) {
+                    return '<div class="my-2"><a href="' + url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 rounded-xl text-xs font-semibold shadow-lg shadow-emerald-950/30 transition-all hover:scale-[1.02] active:scale-[0.98]"><i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>';
+                }
+                return '<div class="my-2"><a href="' + url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-300 rounded-xl text-xs font-medium transition"><i class="fa-solid fa-link text-xs text-cyan-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>';
+            });
+
+            // 2. URLs soltas de WhatsApp -> Converte em botão verde amigável
+            escapeHtml = escapeHtml.replace(/(^|[\s])(https?:\/\/(?:wa\.me|api\.whatsapp\.com)[^\s<]+)/g, function(match, prefix, url) {
+                return prefix + '<div class="my-2"><a href="' + url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 rounded-xl text-xs font-semibold shadow-lg shadow-emerald-950/30 transition-all hover:scale-[1.02] active:scale-[0.98]"><i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i><span>Falar no WhatsApp</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>';
+            });
+
+            // 3. Outras URLs soltas
+            escapeHtml = escapeHtml.replace(/(^|[\s])(https?:\/\/(?!(?:wa\.me|api\.whatsapp\.com))[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline font-medium hover:text-cyan-200 break-all inline-flex items-center gap-1">$2 ↗</a>');
 
             // Bold **texto**
             escapeHtml = escapeHtml.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-medium">$1</strong>');
@@ -3070,8 +3087,13 @@
             if (!el.window) return;
             chatAberto = true;
 
-            // Congelar a rolagem do site por trás para evitar que o fundo se desloque com o teclado
+            // Congelar a rolagem do site por trás de forma infalível em mobile (evita qualquer salto quando o teclado sobe)
             scrollYAntesDoChat = window.scrollY || window.pageYOffset || 0;
+            document.body.style.position = 'fixed';
+            document.body.style.top = '-' + scrollYAntesDoChat + 'px';
+            document.body.style.left = '0';
+            document.body.style.right = '0';
+            document.body.style.width = '100%';
             document.body.style.overflowY = 'hidden';
             if (window.__lenis) window.__lenis.stop();
 
@@ -3105,9 +3127,18 @@
             if (!el.window) return;
             chatAberto = false;
 
-            // Destravar a rolagem do site
+            // Destravar a rolagem do site e restaurar posição original exata
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+            document.body.style.width = '';
             document.body.style.overflowY = '';
-            if (window.__lenis) window.__lenis.start();
+            window.scrollTo(0, scrollYAntesDoChat);
+            if (window.__lenis) {
+                window.__lenis.start();
+                window.__lenis.scrollTo(scrollYAntesDoChat, { immediate: true });
+            }
 
             el.window.classList.remove('opacity-100', 'translate-y-0');
             el.window.classList.add('opacity-0', 'translate-y-4');
