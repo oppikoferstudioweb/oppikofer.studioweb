@@ -161,7 +161,8 @@ module.exports = async (req, res) => {
     } catch (err) {
         console.error('Exceção capturada em /api/chat:', err);
         res.status(500).json({ 
-            error: 'Erro interno no processamento da mensagem.' 
+            error: 'Erro interno no processamento da mensagem.',
+            details: String(err && err.stack ? err.stack : err)
         });
     }
 };
