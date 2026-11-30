@@ -146,8 +146,7 @@ module.exports = async (req, res) => {
 
         if (!response || !response.ok) {
             res.status(response ? response.status : 500).json({ 
-                error: 'Não foi possível gerar a resposta no momento. Tente novamente ou converse direto com o Wallace no WhatsApp.',
-                debug: lastErrorText
+                error: 'Não foi possível gerar a resposta no momento. Tente novamente ou converse direto com o Wallace no WhatsApp.'
             });
             return;
         }
