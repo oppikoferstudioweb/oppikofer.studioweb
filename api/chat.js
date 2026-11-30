@@ -100,9 +100,6 @@ module.exports = async (req, res) => {
             parts: [{ text: String(msg.content || '').slice(0, 500) }]
         }));
 
-        const modelName = process.env.GEMINI_MODEL || 'gemini-1.5-flash';
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
-
         const geminiPayload = {
             system_instruction: {
                 parts: [{ text: SYSTEM_PROMPT }]
@@ -115,19 +112,46 @@ module.exports = async (req, res) => {
             }
         };
 
-        const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(geminiPayload)
-        });
+        const candidateModels = [
+            process.env.GEMINI_MODEL,
+            'gemini-1.5-flash',
+            'gemini-2.0-flash',
+            'gemini-1.5-flash-latest',
+            'gemini-2.5-flash',
+            'gemini-1.5-pro'
+        ].filter(Boolean);
 
-        if (!response.ok) {
-            const errData = await response.text();
-            console.error('Erro na chamada da Gemini API:', response.status, errData);
-            res.status(response.status).json({ 
-                error: 'Não foi possível gerar a resposta no momento. Tente novamente ou converse direto com o Wallace no WhatsApp.' 
+        let response = null;
+        let lastErrorText = '';
+
+        for (const model of candidateModels) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+            try {
+                response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(geminiPayload)
+                });
+
+                if (response.ok) {
+                    break;
+                } else {
+                    lastErrorText = await response.text();
+                    console.error(`Falha no modelo ${model}:`, response.status, lastErrorText);
+                    if (response.status !== 404) {
+                        // Se o erro não for 404 (ex: 400 ou 403 chave inválida), não adianta tentar outros modelos
+                        break;
+                    }
+                }
+            } catch (netErr) {
+                lastErrorText = String(netErr);
+            }
+        }
+
+        if (!response || !response.ok) {
+            res.status(response ? response.status : 500).json({ 
+                error: 'Não foi possível gerar a resposta no momento. Tente novamente ou converse direto com o Wallace no WhatsApp.',
+                debug: lastErrorText
             });
             return;
         }
