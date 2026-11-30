@@ -114,11 +114,10 @@ module.exports = async (req, res) => {
 
         const candidateModels = [
             process.env.GEMINI_MODEL,
-            'gemini-1.5-flash',
-            'gemini-2.0-flash',
-            'gemini-1.5-flash-latest',
             'gemini-2.5-flash',
-            'gemini-1.5-pro'
+            'gemini-flash-latest',
+            'gemini-2.5-flash-lite',
+            'gemini-3.5-flash'
         ].filter(Boolean);
 
         let response = null;
@@ -138,10 +137,6 @@ module.exports = async (req, res) => {
                 } else {
                     lastErrorText = await response.text();
                     console.error(`Falha no modelo ${model}:`, response.status, lastErrorText);
-                    if (response.status !== 404) {
-                        // Se o erro não for 404 (ex: 400 ou 403 chave inválida), não adianta tentar outros modelos
-                        break;
-                    }
                 }
             } catch (netErr) {
                 lastErrorText = String(netErr);
@@ -149,23 +144,8 @@ module.exports = async (req, res) => {
         }
 
         if (!response || !response.ok) {
-            let availableModels = [];
-            try {
-                const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
-                if (listRes.ok) {
-                    const listData = await listRes.json();
-                    availableModels = (listData.models || []).map(m => m.name);
-                } else {
-                    availableModels = ['Erro ao listar modelos: ' + await listRes.text()];
-                }
-            } catch (e) {
-                availableModels = ['Excecao list: ' + String(e)];
-            }
-
             res.status(response ? response.status : 500).json({ 
-                error: 'Não foi possível gerar a resposta no momento. Tente novamente ou converse direto com o Wallace no WhatsApp.',
-                debug: lastErrorText,
-                availableModels: availableModels
+                error: 'Não foi possível gerar a resposta no momento. Tente novamente ou converse direto com o Wallace no WhatsApp.'
             });
             return;
         }
