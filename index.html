@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, interactive-widget=resizes-content">
     <title>Oppikofer • Studio Web | Design Contemporâneo & Engenharia Frontend</title>
     <meta name="description" content="Desenvolvimento de sites profissionais de alta performance, landing pages, catálogos interativos e convites digitais exclusivos com confirmação de presença (RSVP).">
     
@@ -2929,10 +2929,10 @@
         <!-- JANELA DO CHAT (MODAL/DRAWER GLASSMORPHISM) -->
         <div id="ai-chat-window" 
              data-lenis-prevent
-             class="hidden fixed bottom-0 right-0 sm:bottom-24 sm:right-0 w-full sm:w-[410px] h-[90dvh] sm:h-[590px] max-h-[100dvh] bg-[#070F22]/98 sm:bg-[#070F22]/95 backdrop-blur-2xl border-t sm:border border-cyan-500/25 rounded-t-3xl sm:rounded-3xl shadow-2xl shadow-black/80 flex flex-col overflow-hidden transition-all duration-300 z-50 opacity-0 translate-y-4 overscroll-contain">
+             class="hidden fixed inset-0 sm:inset-auto sm:bottom-24 sm:right-7 w-full sm:w-[410px] h-full sm:h-[590px] max-h-none sm:max-h-[100dvh] bg-[#070F22] sm:bg-[#070F22]/95 backdrop-blur-2xl border-0 sm:border border-cyan-500/25 rounded-none sm:rounded-3xl shadow-2xl shadow-black/80 flex flex-col overflow-hidden transition-[opacity,transform] duration-300 z-50 opacity-0 translate-y-4 overscroll-contain">
             
             <!-- CABEÇALHO DA JANELA (MINIMALISTA & PREMIUM) -->
-            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02] shrink-0">
                 <div class="flex items-center gap-3">
                     <div class="relative w-9 h-9 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-md">
                         <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
@@ -2964,12 +2964,12 @@
             <!-- ÁREA DE MENSAGENS COM SCROLL -->
             <div id="ai-chat-messages" 
                  data-lenis-prevent
-                 class="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4 chat-scrollbar text-xs sm:text-sm">
+                 class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4 chat-scrollbar text-xs sm:text-sm">
                 <!-- Mensagens renderizadas dinamicamente -->
             </div>
 
             <!-- LOADER INDICATOR -->
-            <div id="ai-chat-typing" class="hidden px-5 py-2 text-[11px] text-cyan-300/80 flex items-center gap-2">
+            <div id="ai-chat-typing" class="hidden px-5 py-2 text-[11px] text-cyan-300/80 flex items-center gap-2 shrink-0">
                 <span class="flex gap-1 items-center">
                     <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" style="animation-delay: 0s;"></span>
                     <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" style="animation-delay: 0.15s;"></span>
@@ -2979,7 +2979,7 @@
             </div>
 
             <!-- RODAPÉ DE AÇÕES & INPUT -->
-            <div class="p-3 sm:p-4 border-t border-white/10 bg-[#050C1A]/90 flex flex-col gap-2.5">
+            <div class="p-3 sm:p-4 border-t border-white/10 bg-[#050C1A]/95 flex flex-col gap-2.5 shrink-0">
                 <!-- Atalho Rápido para WhatsApp -->
                 <div class="flex items-center justify-between text-[11px] px-1 text-slate-400">
                     <span>Atendimento direto com Wallace:</span>
@@ -3229,6 +3229,11 @@
             el.window.classList.remove('hidden');
             if (el.backdrop) el.backdrop.classList.remove('hidden');
 
+            if (window.innerWidth < 640 && window.visualViewport) {
+                el.window.style.height = window.visualViewport.height + 'px';
+                el.window.style.top = window.visualViewport.offsetTop + 'px';
+            }
+
             setTimeout(() => {
                 el.window.classList.remove('opacity-0', 'translate-y-4');
                 el.window.classList.add('opacity-100', 'translate-y-0');
@@ -3278,6 +3283,8 @@
 
             setTimeout(() => {
                 el.window.classList.add('hidden');
+                el.window.style.height = '';
+                el.window.style.top = '';
                 if (el.backdrop) el.backdrop.classList.add('hidden');
             }, 300);
 
@@ -3371,13 +3378,31 @@
                 }, { passive: false });
             }
 
+            // Sincronização em tempo real de viewport mobile (iOS Safari & Android Chrome)
+            const sincronizarViewportMobile = () => {
+                if (!chatAberto || window.innerWidth >= 640) return;
+                const win = document.getElementById('ai-chat-window');
+                const msgs = document.getElementById('ai-chat-messages');
+                if (win && window.visualViewport) {
+                    win.style.height = window.visualViewport.height + 'px';
+                    win.style.top = window.visualViewport.offsetTop + 'px';
+                }
+                if (msgs) {
+                    msgs.scrollTop = msgs.scrollHeight;
+                }
+            };
+
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', sincronizarViewportMobile);
+                window.visualViewport.addEventListener('scroll', sincronizarViewportMobile);
+            }
+
             const inputEl = document.getElementById('ai-chat-input');
             if (inputEl) {
                 inputEl.addEventListener('focus', () => {
-                    if (window.innerWidth < 640 && chatAberto && scrollYAntesDoChat > 0) {
-                        setTimeout(() => {
-                            window.scrollTo(0, scrollYAntesDoChat);
-                        }, 50);
+                    if (window.innerWidth < 640 && chatAberto) {
+                        setTimeout(sincronizarViewportMobile, 60);
+                        setTimeout(sincronizarViewportMobile, 250);
                     }
                 });
             }
