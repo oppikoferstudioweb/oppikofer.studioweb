@@ -149,9 +149,23 @@ module.exports = async (req, res) => {
         }
 
         if (!response || !response.ok) {
+            let availableModels = [];
+            try {
+                const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+                if (listRes.ok) {
+                    const listData = await listRes.json();
+                    availableModels = (listData.models || []).map(m => m.name);
+                } else {
+                    availableModels = ['Erro ao listar modelos: ' + await listRes.text()];
+                }
+            } catch (e) {
+                availableModels = ['Excecao list: ' + String(e)];
+            }
+
             res.status(response ? response.status : 500).json({ 
                 error: 'Não foi possível gerar a resposta no momento. Tente novamente ou converse direto com o Wallace no WhatsApp.',
-                debug: lastErrorText
+                debug: lastErrorText,
+                availableModels: availableModels
             });
             return;
         }
