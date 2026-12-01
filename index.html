@@ -33,6 +33,21 @@
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
+
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-185MPZP0X4"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-185MPZP0X4');
+
+        function trackStudioEvent(eventName, params) {
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', eventName, params || {});
+            }
+        }
+    </script>
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -2118,6 +2133,8 @@
             passoSimuladorAtual = passo;
             const token = ++wizAnimToken;
 
+            trackStudioEvent('simulador_etapa', { etapa: passo, solucao: solucaoAtual });
+
             atualizarCabecalhoWizard(passo);
 
             const stage = document.getElementById('wiz-stage');
@@ -3208,6 +3225,7 @@
             const el = getChatElements();
             if (!el.window) return;
             chatAberto = true;
+            trackStudioEvent('maya_chat_aberto');
 
             // Fechar balãozinho da Maya caso esteja aberto
             fecharBalaoMaya();
@@ -3324,6 +3342,7 @@
 
             el.input.value = '';
             historicoConversaIA.push({ role: 'user', content: texto });
+            trackStudioEvent('maya_mensagem_enviada', { total_mensagens: historicoConversaIA.length });
             salvarHistoricoIA();
             renderizarMensagensIA();
 
@@ -3416,6 +3435,20 @@
                     this.scrollTop += e.deltaY;
                 }, { passive: true });
             }
+
+            // Rastreamento global de cliques no WhatsApp para o Google Analytics 4
+            document.addEventListener('click', (e) => {
+                const waLink = e.target.closest('a[href*="wa.me"]');
+                if (!waLink) return;
+                let origem = 'outro';
+                if (waLink.id === 'btn-enviar-simulacao-whatsapp') origem = 'simulador';
+                else if (waLink.closest('#ai-chat-window')) origem = 'maya_chat';
+                else if (waLink.closest('#mobile-menu')) origem = 'menu_mobile';
+                else if (waLink.closest('#main-header')) origem = 'header_topo';
+                else if (waLink.closest('#portfolio')) origem = 'cta_portfolio';
+                else if (waLink.closest('section')) origem = 'banner_final';
+                trackStudioEvent('clique_whatsapp', { origem: origem });
+            });
 
             // Exibir balãozinho de boas-vindas da Maya suavemente após 3.5 segundos
             setTimeout(mostrarBalaoMaya, 3500);
