@@ -72,7 +72,7 @@
 
         @page {
             size: A4 portrait;
-            margin: 11mm 13mm;
+            margin: 0;
         }
 
         @media print {
@@ -87,6 +87,9 @@
                 color: #0f172a !important;
                 overflow: visible !important;
                 font-size: 12px !important;
+            }
+            body {
+                padding: 12mm 14mm !important;
             }
             .fade-editorial {
                 animation: none !important;
@@ -118,9 +121,8 @@
                 display: none !important;
             }
             .print-logo-wrap {
-                background: #050c1a !important;
-                padding: 5px 11px !important;
-                border-radius: 8px !important;
+                background: transparent !important;
+                padding: 0 !important;
             }
             header.bg-exec-navy h1,
             header.bg-exec-navy strong,
@@ -203,8 +205,11 @@
                     <a href="https://oppikoferstudioweb.vercel.app" target="_blank" rel="noopener noreferrer" class="flex items-center print-logo-wrap">
                         <img src="Assets/imagens/logo-horiz-transp.png"
                              alt="Oppikofer Studio Web"
-                             class="h-8 sm:h-10 w-auto object-contain"
+                             class="no-print h-8 sm:h-10 w-auto object-contain"
                              onerror="this.onerror=null; this.src='Assets/imagens/logo-horizontal.png';">
+                        <img src="Assets/imagens/logo-horizontal.png"
+                             alt="Oppikofer Studio Web"
+                             class="print-only h-9 w-auto object-contain">
                     </a>
                     <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] font-medium text-cyan-300/90">
                         <span class="w-5 h-px bg-cyan-400/70"></span>
