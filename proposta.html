@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#050C1A">
     <title>Proposta Comercial • Oppikofer Studio Web</title>
 
     <!-- Prévia Executiva ao Enviar no WhatsApp -->
@@ -53,11 +54,63 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        html, body { max-width: 100%; overflow-x: clip; }
         .touch-action { -webkit-tap-highlight-color: transparent; }
         .touch-action:active { transform: scale(0.98); }
+
+        @keyframes fadeUpEditorial {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-editorial { animation: fadeUpEditorial 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .fade-delay-1 { animation-delay: 0.08s; }
+        .fade-delay-2 { animation-delay: 0.16s; }
+        .fade-delay-3 { animation-delay: 0.24s; }
+        .fade-delay-4 { animation-delay: 0.32s; }
+
+        .print-only { display: none; }
+
+        @page {
+            size: A4 portrait;
+            margin: 11mm 13mm;
+        }
+
         @media print {
             .no-print { display: none !important; }
-            body { background: #ffffff !important; }
+            .print-only { display: block !important; }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            html, body {
+                background: #ffffff !important;
+                overflow: visible !important;
+                font-size: 12px !important;
+            }
+            .fade-editorial {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            header.bg-exec-navy {
+                border-radius: 14px !important;
+                margin-bottom: 14px !important;
+            }
+            main {
+                margin-top: 0 !important;
+                padding: 0 !important;
+            }
+            main > section {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                box-shadow: none !important;
+                padding: 16px 20px !important;
+            }
+            #prop-entregaveis li {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                padding: 8px 10px !important;
+            }
         }
     </style>
 </head>
@@ -108,7 +161,7 @@
                 </div>
 
                 <!-- Identificação do Cliente -->
-                <div class="pt-8 sm:pt-10">
+                <div class="pt-8 sm:pt-10 fade-editorial">
                     <span class="text-[11px] uppercase tracking-[0.16em] text-slate-400 font-medium block mb-2">
                         Preparada especialmente para
                     </span>
@@ -138,19 +191,26 @@
         <main class="max-w-4xl w-full mx-auto px-5 sm:px-8 -mt-6 pb-16 relative z-20 space-y-6 flex-1">
 
             <!-- CARD 1: ESCOPO & ENTREGÁVEIS INCLUSOS -->
-            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9">
+            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9 fade-editorial fade-delay-1">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
                     <div>
                         <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-exec-cobalt block mb-1">01 · Escopo Técnico</span>
                         <h2 class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">O que está incluso no <span class="font-editorial italic font-normal text-exec-cobalt">projeto</span></h2>
                     </div>
 
-                    <!-- Botão opcional para ver modelo demo de referência -->
-                    <a id="prop-demo-link" href="#" target="_blank" rel="noopener noreferrer"
-                       class="hidden touch-action inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-exec-cobalt text-white text-xs font-medium transition shrink-0">
-                        <span>Ver Modelo de Referência</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </a>
+                    <div class="no-print flex flex-wrap items-center gap-2 shrink-0">
+                        <!-- Botão opcional para ver modelo demo de referência -->
+                        <a id="prop-demo-link" href="#" target="_blank" rel="noopener noreferrer"
+                           class="hidden touch-action inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-exec-cobalt text-white text-xs font-medium transition shrink-0">
+                            <span>Ver Modelo de Referência</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <button type="button" onclick="window.print()" title="Baixar ou imprimir proposta em PDF"
+                                class="touch-action inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition cursor-pointer shrink-0">
+                            <i class="fa-regular fa-file-pdf text-exec-cobalt text-xs"></i>
+                            <span>Salvar PDF</span>
+                        </button>
+                    </div>
                 </div>
 
                 <ul id="prop-entregaveis" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-slate-700">
@@ -165,7 +225,7 @@
             </section>
 
             <!-- CARD 2: CRONOGRAMA & ETAPAS -->
-            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9">
+            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9 fade-editorial fade-delay-2">
                 <div class="mb-6">
                     <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-exec-cobalt block mb-1">02 · Fluxo de Trabalho</span>
                     <h2 class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">Como funciona após a <span class="font-editorial italic font-normal text-exec-cobalt">aprovação</span></h2>
@@ -196,7 +256,7 @@
             </section>
 
             <!-- CARD 3: TRANSPARÊNCIA & GARANTIAS -->
-            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9">
+            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9 fade-editorial fade-delay-3">
                 <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-exec-cobalt block mb-1">03 · Termos &amp; Transparência</span>
                 <h2 class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight mb-5">Limites claros para sua <span class="font-editorial italic font-normal text-exec-cobalt">tranquilidade</span></h2>
 
@@ -217,7 +277,7 @@
             </section>
 
             <!-- CARD 4: INVESTIMENTO & APROVAÇÃO FINAL (DESTAQUE EXECUTIVO) -->
-            <section class="bg-exec-navy text-white rounded-2xl shadow-xl p-6 sm:p-10 relative overflow-hidden border border-slate-800">
+            <section class="bg-exec-navy text-white rounded-2xl shadow-xl p-6 sm:p-10 relative overflow-hidden border border-slate-800 fade-editorial fade-delay-4">
                 <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
@@ -251,8 +311,8 @@
                         </div>
                     </div>
 
-                    <!-- Botões de Fechamento -->
-                    <div class="md:col-span-5 flex flex-col gap-3">
+                    <!-- Botões de Fechamento (Ocultos na impressão; substituídos por resumo de contato no PDF) -->
+                    <div class="md:col-span-5 flex flex-col gap-3 no-print">
                         <a id="btn-aprovar-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
                            class="touch-action w-full py-4 px-6 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold rounded-full text-xs sm:text-sm transition flex items-center justify-center gap-2.5 text-center">
                             <i class="fa-brands fa-whatsapp text-base"></i>
@@ -265,9 +325,17 @@
                             <span>Falar sobre algum ajuste antes</span>
                         </a>
 
-                        <button type="button" onclick="window.print()" class="no-print text-[11px] text-slate-400 hover:text-cyan-300 transition mt-1 cursor-pointer">
+                        <button type="button" onclick="window.print()" class="text-[11px] text-slate-400 hover:text-cyan-300 transition mt-1 cursor-pointer">
                             <i class="fa-solid fa-print mr-1"></i> Salvar / Imprimir em PDF
                         </button>
+                    </div>
+
+                    <!-- Bloco Exclusivo do PDF / Impressão -->
+                    <div class="print-only md:col-span-5 p-4 rounded-xl border border-cyan-500/30 bg-white/[0.06] text-xs text-slate-200 space-y-1.5">
+                        <span class="text-[10px] uppercase tracking-widest text-cyan-300 font-semibold block">Aprovação &amp; Contato Direto</span>
+                        <p class="text-white font-medium">WhatsApp: (11) 92683-4439</p>
+                        <p class="text-slate-300">Site: oppikoferstudioweb.vercel.app</p>
+                        <p class="text-[10px] text-slate-400 pt-1">Documento gerado pela plataforma Oppikofer • Studio Web.</p>
                     </div>
                 </div>
             </section>
