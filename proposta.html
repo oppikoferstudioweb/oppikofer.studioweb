@@ -84,6 +84,7 @@
             }
             html, body {
                 background: #ffffff !important;
+                color: #0f172a !important;
                 overflow: visible !important;
                 font-size: 12px !important;
             }
@@ -92,9 +93,59 @@
                 opacity: 1 !important;
                 transform: none !important;
             }
-            header.bg-exec-navy {
+            /* Transforma blocos escuros em cartões executivos limpos no papel branco (ideal para P&B e PDF) */
+            header.bg-exec-navy,
+            section.bg-exec-navy {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                border: 1.5px solid #cbd5e1 !important;
+                border-top: 3.5px solid #1d4ed8 !important;
                 border-radius: 14px !important;
+                box-shadow: none !important;
+            }
+            header.bg-exec-navy {
                 margin-bottom: 14px !important;
+            }
+            header.bg-exec-navy > div {
+                padding-top: 16px !important;
+                padding-bottom: 16px !important;
+            }
+            header.bg-exec-navy .border-white\/10 {
+                border-color: #e2e8f0 !important;
+            }
+            header.bg-exec-navy .pointer-events-none,
+            section.bg-exec-navy .pointer-events-none {
+                display: none !important;
+            }
+            .print-logo-wrap {
+                background: #050c1a !important;
+                padding: 5px 11px !important;
+                border-radius: 8px !important;
+            }
+            header.bg-exec-navy h1,
+            header.bg-exec-navy strong,
+            section.bg-exec-navy #prop-valor,
+            section.bg-exec-navy strong {
+                color: #0f172a !important;
+            }
+            header.bg-exec-navy span,
+            section.bg-exec-navy p,
+            section.bg-exec-navy span {
+                color: #334155 !important;
+            }
+            header.bg-exec-navy .text-cyan-300\/90,
+            section.bg-exec-navy .text-cyan-300,
+            section.bg-exec-navy .text-cyan-400,
+            header.bg-exec-navy .text-cyan-400 {
+                color: #1d4ed8 !important;
+            }
+            header.bg-exec-navy .bg-white\/5,
+            header.bg-exec-navy #prop-solucao-badge,
+            section.bg-exec-navy #prop-manutencao-box,
+            section.bg-exec-navy .print-only {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
             }
             main {
                 margin-top: 0 !important;
@@ -104,6 +155,7 @@
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
                 box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
                 padding: 16px 20px !important;
             }
             #prop-entregaveis li {
@@ -148,7 +200,7 @@
             <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-7 pb-12 sm:pt-10 sm:pb-14 relative z-10">
                 <!-- Barra Logo + Eyebrow Editorial -->
                 <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10">
-                    <a href="https://oppikoferstudioweb.vercel.app" target="_blank" rel="noopener noreferrer" class="flex items-center">
+                    <a href="https://oppikoferstudioweb.vercel.app" target="_blank" rel="noopener noreferrer" class="flex items-center print-logo-wrap">
                         <img src="Assets/imagens/logo-horiz-transp.png"
                              alt="Oppikofer Studio Web"
                              class="h-8 sm:h-10 w-auto object-contain"
