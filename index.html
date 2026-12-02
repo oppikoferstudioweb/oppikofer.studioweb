@@ -46,8 +46,40 @@
             if (typeof window.gtag === 'function') {
                 window.gtag('event', eventName, params || {});
             }
+            if (typeof window.fbq === 'function') {
+                if (eventName === 'clique_whatsapp') {
+                    window.fbq('track', 'Contact', { content_name: (params && params.origem) || 'whatsapp' });
+                } else if (eventName === 'maya_chat_aberto') {
+                    window.fbq('trackCustom', 'MayaChatAberto');
+                } else if (eventName === 'maya_mensagem_enviada') {
+                    window.fbq('track', 'Lead', { content_name: 'Maya IA' });
+                } else if (eventName === 'simulador_etapa' && params && params.etapa === 3) {
+                    window.fbq('track', 'InitiateCheckout', { content_name: params.solucao || 'simulador' });
+                }
+            }
         }
     </script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        if (localStorage.getItem('oppikofer_cookie_consent') === 'rejected') {
+            fbq('consent', 'revoke');
+        }
+        fbq('init', '4585325235080491');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=4585325235080491&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -2858,6 +2890,51 @@
                 });
             }
         });
+    </script>
+
+    <!-- AVISO DISCRETO DE COOKIES (LGPD) -->
+    <div id="cookie-consent-banner"
+         class="hidden fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 w-[205px] sm:w-[340px] p-3 sm:p-3.5 rounded-2xl bg-[#070F22]/95 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/70 text-left transition-all duration-300 opacity-0 translate-y-3">
+        <p class="text-[10.5px] sm:text-xs text-slate-300 leading-snug sm:leading-relaxed">
+            Usamos cookies para medir acessos e melhorar sua experiência.
+        </p>
+        <div class="mt-2.5 flex items-center gap-2">
+            <button type="button"
+                    onclick="responderCookies('accepted')"
+                    class="px-3 py-1 rounded-full bg-deep-cobalt hover:bg-blue-600 text-white text-[10.5px] sm:text-[11px] font-medium transition cursor-pointer">
+                Aceitar
+            </button>
+            <button type="button"
+                    onclick="responderCookies('rejected')"
+                    class="px-2.5 py-1 rounded-full border border-white/15 hover:border-white/30 text-slate-400 hover:text-white text-[10.5px] sm:text-[11px] transition cursor-pointer">
+                Recusar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function initCookieBanner() {
+            const banner = document.getElementById('cookie-consent-banner');
+            if (!banner || localStorage.getItem('oppikofer_cookie_consent')) return;
+            setTimeout(() => {
+                banner.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    banner.classList.remove('opacity-0', 'translate-y-3');
+                });
+            }, 900);
+        })();
+
+        function responderCookies(status) {
+            localStorage.setItem('oppikofer_cookie_consent', status);
+            if (typeof window.fbq === 'function') {
+                window.fbq('consent', status === 'accepted' ? 'grant' : 'revoke');
+            }
+            const banner = document.getElementById('cookie-consent-banner');
+            if (banner) {
+                banner.classList.add('opacity-0', 'translate-y-3');
+                setTimeout(() => banner.classList.add('hidden'), 300);
+            }
+        }
     </script>
 
     <!-- BACKDROP MOBILE PARA O CHAT -->
