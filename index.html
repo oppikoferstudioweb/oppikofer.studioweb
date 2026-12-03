@@ -3271,7 +3271,6 @@
             }
             limparTimerBalaoMaya();
             mayaBalaoVisivel = false;
-            try { sessionStorage.setItem('maya_balao_fechado', '1'); } catch {}
 
             const bubble = document.getElementById('ai-chat-speech-bubble');
             if (!bubble) return;
@@ -3285,9 +3284,6 @@
 
         function mostrarBalaoMaya() {
             if (chatAberto || mayaBalaoVisivel) return;
-            try {
-                if (sessionStorage.getItem('maya_balao_fechado') === '1') return;
-            } catch {}
 
             // No mobile, aguarda o usuário responder ao aviso de cookies antes de exibir o balão
             if (window.innerWidth < 640 && !localStorage.getItem('oppikofer_cookie_consent')) {
@@ -3296,7 +3292,6 @@
 
             // No mobile, não abre em cima dos cards caso o visitante já tenha rolado até o Portfólio
             if (usuarioNoPortfolioMobile()) {
-                try { sessionStorage.setItem('maya_balao_fechado', '1'); } catch {}
                 return;
             }
 
