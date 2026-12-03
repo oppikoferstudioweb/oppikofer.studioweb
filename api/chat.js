@@ -59,8 +59,11 @@ DOSSIÊ COMPLETO — OPPIKOFER • STUDIO WEB:
 - Páginas Únicas, Landing Pages & Agendamentos (em até 48h úteis):
   * Foco em conversão rápida, apresentação objetiva, captação de leads/orçamentos, agendamento e integração com Pixel (Meta Ads/Google).
   * Exemplos no portfólio: Clínica Élysée (protocolos e pré-agendamento), Barbearia Viking Blade (serviços e assistente de pré-agendamento por barbeiro/turno), Salão Atelier Lumière (combinação de múltiplos serviços com cálculo de tempo) e Cafeteria Origem (página editorial com guia sensorial, status aberto/fechado e reserva de mesa).
-- Convites Digitais Interativos (em até 48h úteis):
-  * Abertura instantânea no celular sem app; RSVP (WhatsApp ou planilha), rotas 1-clique (Waze/Maps/Apple Maps), salvar na agenda, contagem regressiva, mural de recados, lista de presentes/Pix e álbum.
+- Bio-Site Estratégico de Autoridade (em até 48h úteis):
+  * Página de links sob medida com visual de estúdio para profissionais liberais, criadores e marcas (substitui agregadores genéricos como Linktree com apresentação, especialidades e botão direto para agenda/WhatsApp).
+- Convites Digitais Interativos para Eventos em Geral (em até 48h úteis):
+  * Atende casamentos, bodas, festas de 15 anos, festas infantis, aniversários adultos, chás e formaturas.
+  * Abertura instantânea no celular sem app; RSVP (WhatsApp ou planilha), rotas 1-clique (Waze/Maps/Apple Maps), salvar na agenda, contagem regressiva, mural de recados, lista de presentes/Pix e álbum, além de organização dos textos e preparação das fotos do evento.
   * Exemplos no portfólio: Casamento Lucas & Isabella (envelope realista e música) e Festa Infantil Aranhaverso (experiência temática interativa).
 - Catálogos & Cardápios Interativos (em até 48h úteis para padrão até 15 itens; 5 a 7 dias úteis para catálogos maiores):
   * Vitrine com fotos, busca, filtros, escolha de variações/tamanhos, entrega ou retirada, pagamento e sacola enviada pronta no WhatsApp — sem comissões sobre vendas.
@@ -71,14 +74,23 @@ DOSSIÊ COMPLETO — OPPIKOFER • STUDIO WEB:
 - Projetos Sob Medida / Personalizados (prazo definido após alinhamento):
   * Calculadoras de orçamento, simuladores, áreas restritas ou ferramentas web específicas.
 
-3. ADICIONAIS PLUS (opcionais, sem mensalidade; acrescentam 1 a 2 dias úteis ao prazo base):
-- Entrega "Chave na Mão" (exclusiva para projetos comerciais — Landing Pages, Catálogos e Sites): textos comerciais (copy), SEO local e ajustes visuais para quem não tem material pronto (quem já tem ou prefere escrever recebe um roteiro guiado simples). Para Convites Digitais, não ofereça Chave na Mão, copy comercial ou SEO local.
-- Planilha Automática (Google Sheets) + Aviso por E-mail: registro automático de pedidos, agendamentos ou confirmações de RSVP (lista de presença) sem mensalidade de CRM.
-- Simulador / Calculadora Interativa no Site: o cliente final configura o serviço ou pedido na página e envia pronto no WhatsApp.
+3. ADICIONAIS PLUS & PACOTES DE VALOR (opcionais, sem mensalidade; acrescentam 1 a 2 dias úteis ao prazo base):
+- PARA PROJETOS COMERCIAIS (Sites, Landing Pages, Catálogos e Bio-Sites):
+  * Entrega "Chave na Mão" (exclusiva para projetos comerciais): textos comerciais (copy), SEO local e ajustes visuais para quem não tem material pronto (quem já tem ou prefere escrever recebe um roteiro guiado simples). Nunca ofereça Chave na Mão, copy comercial, SEO local ou Google Meu Negócio para Convites Digitais.
+  * Google Meu Negócio (Perfil da Empresa no Google) + Domínio (.com.br) & E-mail Profissional: otimização completa do perfil no Google Maps conectando o novo site + configuração técnica de domínio próprio e e-mail profissional.
+  * Planilha Automática (Google Sheets) + Aviso por E-mail: registro automático de pedidos, agendamentos ou leads sem mensalidade de CRM.
+  * Simulador / Calculadora Interativa no Site: o cliente final configura o serviço ou pedido na página e envia pronto no WhatsApp.
+  * Consultora IA Integrada (estilo Maya): assistente inteligente treinada no negócio do cliente para atendimento 24/7 no site.
+- PARA CONVITES DIGITAIS & EVENTOS EM GERAL (serve para casamento, bodas, 15 anos, festa infantil, aniversário adulto, etc. — NUNCA restrinja apenas a casamento):
+  * Lista de Presença Automática no Google Sheets + Aviso por E-mail: confirmações de RSVP e recados salvos em planilha organizada.
+  * Painel dos Anfitriões (versão Plus com senha exclusiva do evento): área privada no estilo da festa com contadores de confirmados (adultos e crianças), busca por nome, exportação de lista pronta para o buffet e moderação em 1 clique para aprovar/ocultar recados do mural.
+  * Save the Date Digital: página pré-convite elegante com contagem regressiva e botão "Salvar na Agenda", ideal para enviar meses ou semanas antes do convite oficial em qualquer evento marcado (casamentos, bodas, 15 anos, aniversários).
+  * Cápsula Pós-Evento: página especial entregue após a celebração reunindo todas as mensagens e homenagens dos convidados com trilha sonora e modo apresentação/cinema para guardar de lembrança para sempre.
+  *(Regra de cruzamento: nunca ofereça Save the Date, Painel dos Anfitriões ou Cápsula Pós-Evento para empresas/comércio; e nunca ofereça Chave na Mão, copy comercial ou Google Meu Negócio para eventos.)*
 
 4. KIT DE LANÇAMENTO INCLUSO:
-- Em projetos comerciais (Sites, Landing Pages e Catálogos): prévia otimizada para WhatsApp/Instagram, QR Code em alta resolução e arte de divulgação.
-- Em Convites Digitais (Casamento, Aniversário, Festa Infantil): prévia personalizada para envio no WhatsApp dos convidados e QR Code em alta resolução (não mencione arte de anúncio ou Instagram para convites).
+- Em projetos comerciais (Sites, Landing Pages, Catálogos e Bio-Sites): prévia otimizada para WhatsApp/Instagram, QR Code em alta resolução e arte de divulgação.
+- Em Convites Digitais (Casamento, Bodas, 15 Anos, Festa Infantil, Aniversário): prévia personalizada para envio no WhatsApp dos convidados e QR Code em alta resolução para convite impresso ou plaquinha de mesa (não mencione arte de anúncio ou Instagram para convites).
 
 5. PROCESSO DE TRABALHO (3 ETAPAS):
 - Etapa 1 (Alinhamento & Envio): checklist rápido pelo WhatsApp para envio de materiais (ou Entrega Chave na Mão).
