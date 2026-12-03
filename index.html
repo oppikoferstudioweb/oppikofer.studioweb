@@ -2934,6 +2934,9 @@
                 banner.classList.add('opacity-0', 'translate-y-3');
                 setTimeout(() => banner.classList.add('hidden'), 300);
             }
+            if (window.innerWidth < 640 && typeof mostrarBalaoMaya === 'function') {
+                setTimeout(mostrarBalaoMaya, 650);
+            }
         }
     </script>
 
@@ -3237,11 +3240,39 @@
             }
         }
 
+        let mayaBalaoAutoCloseTimer = null;
+        let mayaBalaoVisivel = false;
+
+        function limparTimerBalaoMaya() {
+            if (mayaBalaoAutoCloseTimer) {
+                clearTimeout(mayaBalaoAutoCloseTimer);
+                mayaBalaoAutoCloseTimer = null;
+            }
+        }
+
+        function agendarAutoFechamentoBalaoMaya(ms = 7000) {
+            limparTimerBalaoMaya();
+            mayaBalaoAutoCloseTimer = setTimeout(() => {
+                fecharBalaoMaya();
+            }, ms);
+        }
+
+        function usuarioNoPortfolioMobile() {
+            if (window.innerWidth >= 640) return false;
+            const portfolio = document.getElementById('portfolio');
+            if (!portfolio) return false;
+            return portfolio.getBoundingClientRect().top <= window.innerHeight * 0.85;
+        }
+
         function fecharBalaoMaya(e) {
             if (e) {
                 e.stopPropagation();
                 e.preventDefault();
             }
+            limparTimerBalaoMaya();
+            mayaBalaoVisivel = false;
+            try { sessionStorage.setItem('maya_balao_fechado', '1'); } catch {}
+
             const bubble = document.getElementById('ai-chat-speech-bubble');
             if (!bubble) return;
 
@@ -3253,15 +3284,32 @@
         }
 
         function mostrarBalaoMaya() {
-            if (chatAberto) return;
+            if (chatAberto || mayaBalaoVisivel) return;
+            try {
+                if (sessionStorage.getItem('maya_balao_fechado') === '1') return;
+            } catch {}
+
+            // No mobile, aguarda o usuário responder ao aviso de cookies antes de exibir o balão
+            if (window.innerWidth < 640 && !localStorage.getItem('oppikofer_cookie_consent')) {
+                return;
+            }
+
+            // No mobile, não abre em cima dos cards caso o visitante já tenha rolado até o Portfólio
+            if (usuarioNoPortfolioMobile()) {
+                try { sessionStorage.setItem('maya_balao_fechado', '1'); } catch {}
+                return;
+            }
 
             const bubble = document.getElementById('ai-chat-speech-bubble');
             if (!bubble) return;
 
+            mayaBalaoVisivel = true;
             bubble.classList.remove('hidden');
             setTimeout(() => {
+                if (!mayaBalaoVisivel) return;
                 bubble.classList.remove('opacity-0', 'translate-y-3');
                 bubble.classList.add('opacity-100', 'translate-y-0');
+                agendarAutoFechamentoBalaoMaya(7000);
             }, 30);
         }
 
@@ -3505,8 +3553,23 @@
                 trackStudioEvent('clique_whatsapp', { origem: origem });
             });
 
-            // Exibir balãozinho de boas-vindas da Maya suavemente após 3.5 segundos
-            setTimeout(mostrarBalaoMaya, 3500);
+            // Pausa recolhimento automático no hover do balão (desktop) e recolhe ao chegar no Portfólio (mobile)
+            const bubbleEl = document.getElementById('ai-chat-speech-bubble');
+            if (bubbleEl) {
+                bubbleEl.addEventListener('mouseenter', limparTimerBalaoMaya);
+                bubbleEl.addEventListener('mouseleave', () => {
+                    if (mayaBalaoVisivel) agendarAutoFechamentoBalaoMaya(4000);
+                });
+            }
+
+            window.addEventListener('scroll', () => {
+                if (mayaBalaoVisivel && usuarioNoPortfolioMobile()) {
+                    fecharBalaoMaya();
+                }
+            }, { passive: true });
+
+            // Exibir balãozinho de boas-vindas da Maya suavemente após 3 segundos
+            setTimeout(mostrarBalaoMaya, 3000);
         });
     </script>
 
