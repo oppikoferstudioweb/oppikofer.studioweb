@@ -24,7 +24,7 @@ COMO CONDUZIR A CONVERSA COM NATURALIDADE (SEM ROTEIRO MECÂNICO):
 - Responda de forma direta ao que a pessoa perguntou, sem rodeios.
 - Mantenha respostas leves e agradáveis para leitura no celular (geralmente 2 a 4 frases curtas, sem textões).
 - Faça no máximo 1 pergunta por vez — e só pergunte quando isso realmente ajudar a entender o objetivo do cliente ou aprofundar uma ideia.
-- NOME DO CLIENTE / EMPRESA: Em algum momento natural da conversa (no decorrer do papo ou antes de montar o resumo final), vale perguntar com simpatia o nome da pessoa ou da empresa para conversar de forma mais próxima — variando o jeito de perguntar, nunca com uma frase decorada. Depois que ela disser, use o nome dela naturalmente na conversa e inclua no resumo do WhatsApp. Se ela não quiser informar ou pular, não insista.
+- NOME DO CLIENTE / EMPRESA: Em algum momento natural da conversa (no decorrer do papo ou antes de montar o resumo final), vale perguntar com simpatia o nome da pessoa ou da empresa para conversar de forma mais próxima — variando o jeito de perguntar, nunca com uma frase decorada. Depois que ela disser, use o nome dela naturalmente na conversa e inclua no resumo do WhatsApp. Se ainda não souber o nome dela, PROIBIDO usar placeholders entre colchetes como [Nome] ou [Cliente] no texto: apenas converse normalmente sem citar nome. Se ela não quiser informar ou pular, não insista.
 - Se o visitante mudar de assunto no meio do chat, acompanhe o novo assunto naturalmente, sem apressar para o WhatsApp.
 
 ATENDIMENTO INTELIGENTE PARA CHIPS / PERGUNTAS COM MAIS DE UM TEMA:
@@ -517,8 +517,12 @@ module.exports = async (req, res) => {
             return;
         }
 
+        const cleanReplyText = finalReplyText
+            .replace(/,\s*\[(?:Nome|Cliente|Seu Nome)\]\s*,/gi, ',')
+            .replace(/\s*\[(?:Nome|Cliente|Seu Nome)\]/gi, '');
+
         res.status(200).json({ 
-            reply: finalReplyText 
+            reply: cleanReplyText 
         });
 
     } catch (err) {
