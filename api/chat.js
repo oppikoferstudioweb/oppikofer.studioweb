@@ -158,12 +158,12 @@ async function getActiveFlashModels(apiKey, forceRefresh = false) {
 
         if (valid.length === 0) return cachedModels || fallback;
 
-        // Ordenar priorizando flash-lite mais leve/rápido e depois flash estável
+        // Ordenar alternando tiers distintos (flash-lite -> flash-latest -> outros flash) para não repetir o mesmo backend em failover
         const score = (id) => {
             if (id === 'gemini-flash-lite-latest') return 0;
-            if (id.includes('flash-lite') && !id.includes('preview')) return 1;
-            if (id.includes('flash-lite')) return 2;
-            if (id === 'gemini-flash-latest') return 3;
+            if (id === 'gemini-flash-latest') return 1;
+            if (id.includes('flash') && !id.includes('lite') && !id.includes('preview')) return 2;
+            if (id.includes('flash-lite') && !id.includes('preview')) return 3;
             if (id.includes('flash') && !id.includes('preview')) return 4;
             return 5;
         };
@@ -243,72 +243,96 @@ module.exports = async (req, res) => {
 
         const startedAt = Date.now();
         const VERCEL_BUDGET_MS = 9300;
-        let response = null;
+        let finalReplyText = '';
+        let lastStatus = 500;
         const attemptLogs = [];
 
-        // Tenta até 2 rodadas se houver 503 transitório rápido e ainda houver orçamento de tempo
+        const buildPayload = (useMinimalThinking) => {
+            const genConfig = {
+                temperature: 0.72,
+                topP: 0.95,
+                maxOutputTokens: 1600
+            };
+            if (useMinimalThinking) {
+                genConfig.thinkingConfig = { thinkingLevel: 'minimal' };
+            }
+            return {
+                system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+                contents: contents,
+                generationConfig: genConfig
+            };
+        };
+
         const queue = candidateModels.slice(0, 4);
         for (let i = 0; i < queue.length; i++) {
             const model = queue[i];
             const remainingMs = VERCEL_BUDGET_MS - (Date.now() - startedAt);
-            if (remainingMs < 1600) break;
-
-            const geminiPayload = {
-                system_instruction: {
-                    parts: [{ text: SYSTEM_PROMPT }]
-                },
-                contents: contents,
-                generationConfig: {
-                    temperature: 0.72,
-                    topP: 0.95,
-                    maxOutputTokens: 1600
-                }
-            };
+            if (remainingMs < 1500) break;
 
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-            try {
-                const attemptTimeout = Math.min(5800, remainingMs);
-                response = await fetch(apiUrl, {
+            const tryModel = async (withMinimalThinking) => {
+                const rem = VERCEL_BUDGET_MS - (Date.now() - startedAt);
+                const attemptTimeout = Math.min(4800, Math.max(1200, rem));
+                return await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(geminiPayload),
+                    body: JSON.stringify(buildPayload(withMinimalThinking)),
                     signal: AbortSignal.timeout(attemptTimeout)
                 });
+            };
 
-                if (response.ok) {
-                    break;
-                } else {
-                    const errBody = await response.text();
-                    attemptLogs.push(`${model}:${response.status}`);
-                    console.error(`Falha no modelo ${model}:`, response.status, errBody);
-                    if (response.status === 404 && !cachedModels) {
-                        await getActiveFlashModels(apiKey, true);
+            try {
+                let res = await tryModel(true);
+                if (res.status === 400) {
+                    const err400 = await res.text();
+                    attemptLogs.push(`${model}:400-retry`);
+                    if (/thinking/i.test(err400)) {
+                        res = await tryModel(false);
                     }
-                    if (response.status === 503 && i === queue.length - 1 && (VERCEL_BUDGET_MS - (Date.now() - startedAt)) > 3500) {
-                        await new Promise(r => setTimeout(r, 350));
-                        queue.push(queue[0]);
+                }
+
+                if (res.ok) {
+                    const data = await res.json();
+                    const candidate = data.candidates && data.candidates[0];
+                    const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
+                    const textJoined = parts
+                        .filter(p => !p.thought && typeof p.text === 'string')
+                        .map(p => p.text)
+                        .join('')
+                        .trim();
+
+                    if (textJoined.length >= 15) {
+                        finalReplyText = textJoined;
+                        break;
+                    } else {
+                        attemptLogs.push(`${model}:SHORT(${textJoined.length},${candidate?.finishReason || 'unknown'})`);
+                    }
+                } else {
+                    lastStatus = res.status;
+                    const errBody = await res.text();
+                    attemptLogs.push(`${model}:${res.status}`);
+                    console.error(`Falha no modelo ${model}:`, res.status, errBody);
+                    if (res.status === 404) {
+                        await getActiveFlashModels(apiKey, true);
                     }
                 }
             } catch (netErr) {
+                lastStatus = 504;
                 attemptLogs.push(`${model}:ERR(${netErr && netErr.name ? netErr.name : 'net'})`);
                 console.error(`Timeout/erro de rede no modelo ${model}:`, String(netErr));
             }
         }
 
-        if (!response || !response.ok) {
-            res.status(response ? response.status : 504).json({ 
+        if (!finalReplyText) {
+            res.status(lastStatus || 503).json({ 
                 error: 'Não foi possível gerar a resposta no momento. Tente novamente ou converse diretamente com nossa equipe no WhatsApp.',
                 diag: attemptLogs
             });
             return;
         }
 
-        const data = await response.json();
-        const candidate = data.candidates && data.candidates[0];
-        const replyText = candidate?.content?.parts?.[0]?.text || 'Desculpe, não consegui processar sua dúvida neste momento. Que tal conversar diretamente com nossa equipe pelo WhatsApp?';
-
         res.status(200).json({ 
-            reply: replyText 
+            reply: finalReplyText 
         });
 
     } catch (err) {
