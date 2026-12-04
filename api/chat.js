@@ -158,12 +158,12 @@ async function getActiveFlashModels(apiKey, forceRefresh = false) {
 
         if (valid.length === 0) return cachedModels || fallback;
 
-        // Ordenar alternando tiers distintos (flash-lite -> flash 3.x -> flash-latest -> outros)
+        // Ordenar alternando tiers distintos para failover real (lite -> flash-latest -> flash 3.x -> outros)
         const score = (id) => {
             if (id === 'gemini-flash-lite-latest') return 0;
-            if (id.includes('flash-lite') && !id.includes('preview')) return 1;
-            if (/^gemini-3/.test(id) && id.includes('flash') && !id.includes('preview')) return 2;
-            if (id === 'gemini-flash-latest') return 3;
+            if (id === 'gemini-flash-latest') return 1;
+            if (/^gemini-3/.test(id) && id.includes('flash') && !id.includes('lite') && !id.includes('preview')) return 2;
+            if (id.includes('flash-lite') && !id.includes('preview')) return 3;
             if (id.includes('flash') && !id.includes('preview')) return 4;
             return 5;
         };
@@ -242,9 +242,9 @@ module.exports = async (req, res) => {
         const candidateModels = await getActiveFlashModels(apiKey);
 
         const startedAt = Date.now();
-        const VERCEL_BUDGET_MS = 9300;
+        const VERCEL_BUDGET_MS = 9200;
         let finalReplyText = '';
-        let lastStatus = 500;
+        let lastStatus = 503;
         const attemptLogs = [];
 
         const buildPayload = (useMinimalThinking) => {
@@ -263,68 +263,144 @@ module.exports = async (req, res) => {
             };
         };
 
-        const queue = candidateModels.slice(0, 4);
-        for (let i = 0; i < queue.length; i++) {
-            const model = queue[i];
-            const remainingMs = VERCEL_BUDGET_MS - (Date.now() - startedAt);
-            if (remainingMs < 1500) break;
-
+        const callSingleModel = async (model, controller) => {
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
             const defaultMinimal = /^gemini-3/.test(model);
-            const tryModel = async (withMinimalThinking) => {
+
+            const execFetch = async (withMinimal) => {
                 const rem = VERCEL_BUDGET_MS - (Date.now() - startedAt);
-                const attemptTimeout = Math.min(5500, Math.max(1500, rem));
+                if (rem < 800) throw new Error('budget_exhausted');
+                const timeoutSignal = AbortSignal.timeout(rem);
+                const combinedSignal = controller
+                    ? AbortSignal.any([controller.signal, timeoutSignal])
+                    : timeoutSignal;
+
                 return await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(buildPayload(withMinimalThinking)),
-                    signal: AbortSignal.timeout(attemptTimeout)
+                    body: JSON.stringify(buildPayload(withMinimal)),
+                    signal: combinedSignal
                 });
             };
 
-            try {
-                let res = await tryModel(defaultMinimal);
-                if (res.status === 400 && defaultMinimal) {
-                    const err400 = await res.text();
-                    attemptLogs.push(`${model}:400-retry`);
-                    if (/thinking/i.test(err400)) {
-                        res = await tryModel(false);
-                    }
+            let res = await execFetch(defaultMinimal);
+            if (res.status === 400 && defaultMinimal) {
+                const err400 = await res.text();
+                attemptLogs.push(`${model}:400-retry`);
+                if (/thinking/i.test(err400)) {
+                    res = await execFetch(false);
                 }
-
-                if (res.ok) {
-                    const data = await res.json();
-                    const candidate = data.candidates && data.candidates[0];
-                    const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
-                    const textJoined = parts
-                        .filter(p => !p.thought && typeof p.text === 'string')
-                        .map(p => p.text)
-                        .join('')
-                        .trim();
-
-                    if (textJoined.length >= 15) {
-                        finalReplyText = textJoined;
-                        break;
-                    } else {
-                        attemptLogs.push(`${model}:SHORT(${textJoined.length},${candidate?.finishReason || 'unknown'})`);
-                    }
-                } else {
-                    lastStatus = res.status;
-                    const errBody = await res.text();
-                    attemptLogs.push(`${model}:${res.status}`);
-                    console.error(`Falha no modelo ${model}:`, res.status, errBody);
-                    if (res.status === 404) {
-                        await getActiveFlashModels(apiKey, true);
-                    } else if (res.status === 503 && i === queue.length - 1 && (VERCEL_BUDGET_MS - (Date.now() - startedAt)) > 3200) {
-                        await new Promise(r => setTimeout(r, 350));
-                        queue.push(queue[0]);
-                    }
-                }
-            } catch (netErr) {
-                lastStatus = 504;
-                attemptLogs.push(`${model}:ERR(${netErr && netErr.name ? netErr.name : 'net'})`);
-                console.error(`Timeout/erro de rede no modelo ${model}:`, String(netErr));
             }
+
+            if (!res.ok) {
+                lastStatus = res.status;
+                const errBody = await res.text();
+                attemptLogs.push(`${model}:${res.status}`);
+                console.error(`Falha no modelo ${model}:`, res.status, errBody);
+                if (res.status === 404) {
+                    getActiveFlashModels(apiKey, true).catch(() => {});
+                }
+                throw new Error(`http_${res.status}`);
+            }
+
+            const data = await res.json();
+            const candidate = data.candidates && data.candidates[0];
+            const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
+            const textJoined = parts
+                .filter(p => !p.thought && typeof p.text === 'string')
+                .map(p => p.text)
+                .join('')
+                .trim();
+
+            if (textJoined.length < 15) {
+                attemptLogs.push(`${model}:SHORT(${textJoined.length},${candidate?.finishReason || 'unknown'})`);
+                throw new Error('short_reply');
+            }
+            return textJoined;
+        };
+
+        // Hedged failover: dispara modelo 1; se passar de 3s sem resposta ou falhar, dispara modelo 2 em paralelo sem matar o 1
+        const queue = candidateModels.slice(0, 3);
+        const primaryCtrl = new AbortController();
+        const backupCtrl = new AbortController();
+
+        try {
+            const primaryPromise = callSingleModel(queue[0], primaryCtrl);
+            let backupPromise = null;
+
+            const startBackup = () => {
+                if (!backupPromise && queue[1] && (VERCEL_BUDGET_MS - (Date.now() - startedAt)) >= 1500) {
+                    backupPromise = callSingleModel(queue[1], backupCtrl);
+                }
+            };
+
+            const hedgeTimer = setTimeout(startBackup, 3000);
+
+            try {
+                finalReplyText = await new Promise((resolve, reject) => {
+                    let settled = false;
+                    let failures = 0;
+                    const expectedTotal = () => (backupPromise ? 2 : 1);
+
+                    const onSuccess = (txt) => {
+                        if (settled) return;
+                        settled = true;
+                        clearTimeout(hedgeTimer);
+                        primaryCtrl.abort();
+                        backupCtrl.abort();
+                        resolve(txt);
+                    };
+
+                    const onFail = () => {
+                        failures++;
+                        startBackup();
+                        if (!backupPromise || failures >= expectedTotal()) {
+                            // Aguarda eventual backup recién-iniciado
+                            if (backupPromise && failures < 2) {
+                                backupPromise.then(onSuccess, () => {
+                                    if (!settled) {
+                                        settled = true;
+                                        clearTimeout(hedgeTimer);
+                                        reject(new Error('primary_and_backup_failed'));
+                                    }
+                                });
+                            } else if (!settled) {
+                                settled = true;
+                                clearTimeout(hedgeTimer);
+                                reject(new Error('all_failed'));
+                            }
+                        }
+                    };
+
+                    primaryPromise.then(onSuccess, () => {
+                        startBackup();
+                        if (backupPromise) {
+                            backupPromise.then(onSuccess, onFail);
+                        } else {
+                            onFail();
+                        }
+                    });
+
+                    // Também observa backup se disparado pelo timer de 3s
+                    const watchHedge = setInterval(() => {
+                        if (settled) {
+                            clearInterval(watchHedge);
+                        } else if (backupPromise) {
+                            clearInterval(watchHedge);
+                            backupPromise.then(onSuccess, onFail);
+                        }
+                    }, 100);
+                });
+            } catch (raceErr) {
+                // Tentativa final no 3º modelo caso ainda haja orçamento de tempo
+                if (!finalReplyText && queue[2] && (VERCEL_BUDGET_MS - (Date.now() - startedAt)) >= 1800) {
+                    try {
+                        finalReplyText = await callSingleModel(queue[2], null);
+                    } catch (e3) {}
+                }
+            }
+        } catch (outerErr) {
+            attemptLogs.push(`OUTER:${String(outerErr)}`);
         }
 
         if (!finalReplyText) {
