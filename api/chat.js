@@ -152,18 +152,18 @@ async function getActiveFlashModels(apiKey, forceRefresh = false) {
                 m.supportedGenerationMethods.includes('generateContent') &&
                 /gemini/i.test(m.name || '') &&
                 /(flash|lite)/i.test(m.name || '') &&
-                !/(tts|image|audio|live|computer-use|robotics|embedding|aqa)/i.test(m.name || '')
+                !/(tts|image|audio|live|computer-use|robotics|embedding|aqa|omni)/i.test(m.name || '')
             )
             .map(m => String(m.name).replace(/^models\//, ''));
 
         if (valid.length === 0) return cachedModels || fallback;
 
-        // Ordenar alternando tiers distintos (flash-lite -> flash-latest -> outros flash) para não repetir o mesmo backend em failover
+        // Ordenar alternando tiers distintos (flash-lite -> flash 3.x -> flash-latest -> outros)
         const score = (id) => {
             if (id === 'gemini-flash-lite-latest') return 0;
-            if (id === 'gemini-flash-latest') return 1;
-            if (id.includes('flash') && !id.includes('lite') && !id.includes('preview')) return 2;
-            if (id.includes('flash-lite') && !id.includes('preview')) return 3;
+            if (id.includes('flash-lite') && !id.includes('preview')) return 1;
+            if (/^gemini-3/.test(id) && id.includes('flash') && !id.includes('preview')) return 2;
+            if (id === 'gemini-flash-latest') return 3;
             if (id.includes('flash') && !id.includes('preview')) return 4;
             return 5;
         };
@@ -270,9 +270,10 @@ module.exports = async (req, res) => {
             if (remainingMs < 1500) break;
 
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+            const defaultMinimal = /^gemini-3/.test(model);
             const tryModel = async (withMinimalThinking) => {
                 const rem = VERCEL_BUDGET_MS - (Date.now() - startedAt);
-                const attemptTimeout = Math.min(4800, Math.max(1200, rem));
+                const attemptTimeout = Math.min(5500, Math.max(1500, rem));
                 return await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -282,8 +283,8 @@ module.exports = async (req, res) => {
             };
 
             try {
-                let res = await tryModel(true);
-                if (res.status === 400) {
+                let res = await tryModel(defaultMinimal);
+                if (res.status === 400 && defaultMinimal) {
                     const err400 = await res.text();
                     attemptLogs.push(`${model}:400-retry`);
                     if (/thinking/i.test(err400)) {
@@ -314,6 +315,9 @@ module.exports = async (req, res) => {
                     console.error(`Falha no modelo ${model}:`, res.status, errBody);
                     if (res.status === 404) {
                         await getActiveFlashModels(apiKey, true);
+                    } else if (res.status === 503 && i === queue.length - 1 && (VERCEL_BUDGET_MS - (Date.now() - startedAt)) > 3200) {
+                        await new Promise(r => setTimeout(r, 350));
+                        queue.push(queue[0]);
                     }
                 }
             } catch (netErr) {
