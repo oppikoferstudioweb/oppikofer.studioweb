@@ -64,6 +64,7 @@ DOSSIÊ COMPLETO — OPPIKOFER • STUDIO WEB:
 1. PROPOSTA & ENGENHARIA:
 - Design contemporâneo aliado a desenvolvimento artesanal em código limpo (HTML5, Tailwind CSS e JavaScript), sem WordPress pesado e sem templates engessados.
 - Projetos 100% responsivos (Mobile-First e Desktop), carregamento abaixo de 1 segundo e personalização total de cores, tipografia, textos, fotos e fluxos.
+- No portfólio do site existe o seletor **Celular / Computador**: os 7 projetos comerciais (Sites, Landing Pages e Catálogos) têm prévia tanto no celular quanto em tela larga, enquanto **Convites Digitais** e **Bio-Sites** são projetados exclusivamente para a experiência no celular.
 
 2. FORMATOS, RECURSOS INCLUSOS, VITRINES & PRAZOS BASE (contados após aprovação do briefing e envio dos materiais):
 - Sites Institucionais Multipáginas (prazo base: 5 a 7 dias úteis):
