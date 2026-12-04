@@ -61,6 +61,7 @@ DOSSIÊ COMPLETO — OPPIKOFER • STUDIO WEB:
   * Exemplos no portfólio: Clínica Élysée (protocolos e pré-agendamento), Barbearia Viking Blade (serviços e assistente de pré-agendamento por barbeiro/turno), Salão Atelier Lumière (combinação de múltiplos serviços com cálculo de tempo) e Cafeteria Origem (página editorial com guia sensorial, status aberto/fechado e reserva de mesa).
 - Bio-Site Estratégico de Autoridade (em até 48h úteis):
   * Página de links sob medida com visual de estúdio para profissionais liberais, criadores e marcas (substitui agregadores genéricos como Linktree com apresentação, especialidades e botão direto para agenda/WhatsApp).
+  * Exemplo no portfólio: Dra. Mariana • Nutrição & Bio Site (blocos modulares Bento Grid, prova social, telemedicina e sticky CTA).
 - Convites Digitais Interativos para Eventos em Geral (em até 48h úteis):
   * Atende casamentos, bodas, festas de 15 anos, festas infantis, aniversários adultos, chás e formaturas.
   * Abertura instantânea no celular sem app; RSVP (WhatsApp ou planilha), rotas 1-clique (Waze/Maps/Apple Maps), salvar na agenda, contagem regressiva, mural de recados, lista de presentes/Pix e álbum, além de organização dos textos e preparação das fotos do evento.
