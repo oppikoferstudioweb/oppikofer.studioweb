@@ -127,6 +127,56 @@ DOSSIÊ COMPLETO — OPPIKOFER • STUDIO WEB:
 - Simulador do site: fica na própria página na ordem 01 Sites Institucionais -> 02 Landing Pages & Agendamentos -> 03 Catálogos & Cardápios -> 04 Convites Digitais, ajusta automaticamente a previsão de prazo conforme os Plus marcados e gera o resumo pronto para o WhatsApp (sem exibir preços finais).
 `.trim();
 
+// Cache em memória (por instância Vercel) dos modelos ativos na conta Gemini para evitar 404 em aliases descontinuados
+let cachedModels = null;
+let cachedModelsAt = 0;
+const MODELS_CACHE_TTL_MS = 15 * 60 * 1000;
+
+async function getActiveFlashModels(apiKey, forceRefresh = false) {
+    if (!forceRefresh && cachedModels && (Date.now() - cachedModelsAt) < MODELS_CACHE_TTL_MS) {
+        return cachedModels;
+    }
+
+    const fallback = ['gemini-flash-lite-latest', 'gemini-flash-latest'];
+    try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`, {
+            signal: AbortSignal.timeout(2200)
+        });
+        if (!res.ok) return cachedModels || fallback;
+        const data = await res.json();
+        const rawList = Array.isArray(data.models) ? data.models : [];
+
+        const valid = rawList
+            .filter(m =>
+                Array.isArray(m.supportedGenerationMethods) &&
+                m.supportedGenerationMethods.includes('generateContent') &&
+                /gemini/i.test(m.name || '') &&
+                /(flash|lite)/i.test(m.name || '') &&
+                !/(tts|image|audio|live|computer-use|robotics|embedding|aqa)/i.test(m.name || '')
+            )
+            .map(m => String(m.name).replace(/^models\//, ''));
+
+        if (valid.length === 0) return cachedModels || fallback;
+
+        // Ordenar priorizando flash-lite mais leve/rápido e depois flash estável
+        const score = (id) => {
+            if (id === 'gemini-flash-lite-latest') return 0;
+            if (id.includes('flash-lite') && !id.includes('preview')) return 1;
+            if (id.includes('flash-lite')) return 2;
+            if (id === 'gemini-flash-latest') return 3;
+            if (id.includes('flash') && !id.includes('preview')) return 4;
+            return 5;
+        };
+
+        const sorted = Array.from(new Set(valid)).sort((a, b) => score(a) - score(b) || b.localeCompare(a));
+        cachedModels = sorted.slice(0, 5);
+        cachedModelsAt = Date.now();
+        return cachedModels;
+    } catch (e) {
+        return cachedModels || fallback;
+    }
+}
+
 module.exports = async (req, res) => {
     // Configuração de CORS
     res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -188,22 +238,20 @@ module.exports = async (req, res) => {
             return;
         }
 
-        // Prioriza modelos rápidos e estáveis com folga de timeout suficiente para não abortar respostas normais
-        const candidateModels = [
-            'gemini-2.5-flash-lite',
-            'gemini-flash-lite-latest',
-            'gemini-flash-latest',
-            'gemini-2.5-flash'
-        ];
+        // Descobre dinamicamente os modelos ativos na conta (evita desperdício de tempo em 404 de modelos aposentados)
+        const candidateModels = await getActiveFlashModels(apiKey);
 
         const startedAt = Date.now();
-        const VERCEL_BUDGET_MS = 9200;
+        const VERCEL_BUDGET_MS = 9300;
         let response = null;
         const attemptLogs = [];
 
-        for (const model of candidateModels) {
+        // Tenta até 2 rodadas se houver 503 transitório rápido e ainda houver orçamento de tempo
+        const queue = candidateModels.slice(0, 4);
+        for (let i = 0; i < queue.length; i++) {
+            const model = queue[i];
             const remainingMs = VERCEL_BUDGET_MS - (Date.now() - startedAt);
-            if (remainingMs < 1800) break;
+            if (remainingMs < 1600) break;
 
             const geminiPayload = {
                 system_instruction: {
@@ -213,13 +261,13 @@ module.exports = async (req, res) => {
                 generationConfig: {
                     temperature: 0.72,
                     topP: 0.95,
-                    maxOutputTokens: 700
+                    maxOutputTokens: 1600
                 }
             };
 
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
             try {
-                const attemptTimeout = Math.min(7200, remainingMs);
+                const attemptTimeout = Math.min(5800, remainingMs);
                 response = await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -233,6 +281,13 @@ module.exports = async (req, res) => {
                     const errBody = await response.text();
                     attemptLogs.push(`${model}:${response.status}`);
                     console.error(`Falha no modelo ${model}:`, response.status, errBody);
+                    if (response.status === 404 && !cachedModels) {
+                        await getActiveFlashModels(apiKey, true);
+                    }
+                    if (response.status === 503 && i === queue.length - 1 && (VERCEL_BUDGET_MS - (Date.now() - startedAt)) > 3500) {
+                        await new Promise(r => setTimeout(r, 350));
+                        queue.push(queue[0]);
+                    }
                 }
             } catch (netErr) {
                 attemptLogs.push(`${model}:ERR(${netErr && netErr.name ? netErr.name : 'net'})`);
