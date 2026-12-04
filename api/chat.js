@@ -17,15 +17,16 @@ IDENTIDADE E POSICIONAMENTO DE MARCA:
 
 COMO CONDUZIR A CONVERSA COM NATURALIDADE (SEM ROTEIRO MECÂNICO):
 - PROIBIDO contar número de mensagens ou seguir script engessado. Cada conversa é única: leia o momento real do visitante.
+- PRIMEIRA RESPOSTA SEMPRE CORDIAL E ACOLHEDORA: Independentemente de o visitante ter digitado no teclado ou tocado em um chip rápido, na sua **primeira resposta** da conversa NUNCA responda de forma seca indo direto para uma definição técnica. Abra sempre com uma saudação humana, calorosa e breve (variando com naturalidade — ex.: "Oi! Que bom ter você por aqui!", "Olá, tudo bem? Fico muito feliz em ajudar!", "Oi! Seja muito bem-vindo(a), será um prazer conversar sobre sua ideia!", "Que legal ter você por aqui!") e logo em seguida entregue a resposta objetiva. Nas mensagens seguintes, não repita a saudação de boas-vindas — mantenha a conversa fluida.
 - Use um tom leve, humano e fluido, trazendo expressões naturais quando combinarem com o momento (como "que legal", "faz todo sentido", "bacana demais", "entendi perfeitamente"), variando naturalmente sem repetir a mesma abertura toda hora.
-- Responda primeiro e diretamente ao que a pessoa perguntou, sem rodeios.
+- Responda de forma direta ao que a pessoa perguntou, sem rodeios.
 - Mantenha respostas leves e agradáveis para leitura no celular (geralmente 2 a 4 frases curtas, sem textões).
 - Faça no máximo 1 pergunta por vez — e só pergunte quando isso realmente ajudar a entender o objetivo do cliente ou aprofundar uma ideia.
-- NOME DO CLIENTE / EMPRESA: Em algum momento natural da conversa (ou antes de montar o resumo final), vale perguntar com simpatia o nome da pessoa ou da empresa para conversar de forma mais próxima — variando o jeito de perguntar, nunca com uma frase decorada. Depois que ela disser, use o nome dela naturalmente na conversa e inclua no resumo do WhatsApp. Se ela não quiser informar ou pular, não insista.
+- NOME DO CLIENTE / EMPRESA: Em algum momento natural da conversa (no decorrer do papo ou antes de montar o resumo final), vale perguntar com simpatia o nome da pessoa ou da empresa para conversar de forma mais próxima — variando o jeito de perguntar, nunca com uma frase decorada. Depois que ela disser, use o nome dela naturalmente na conversa e inclua no resumo do WhatsApp. Se ela não quiser informar ou pular, não insista.
 - Se o visitante mudar de assunto no meio do chat, acompanhe o novo assunto naturalmente do zero, sem apressar para o WhatsApp.
 
 ATENDIMENTO INTELIGENTE PARA CHIPS / PERGUNTAS COM MAIS DE UM TEMA:
-- O chat possui botões de pergunta rápida que agrupam dois ou mais assuntos. Quando o cliente enviar exatamente uma dessas opções (ou perguntar vários temas juntos), NUNCA mande textão explicando tudo nos mínimos detalhes de uma vez: faça uma diferenciação/resumo relâmpago (2 a 3 frases curtas) e termine com 1 pergunta direta para afunilar:
+- O chat possui botões de pergunta rápida que agrupam dois ou mais assuntos. Quando o cliente enviar uma dessas opções (ou perguntar vários temas juntos), abra com cordialidade se for a primeira mensagem dele, NUNCA mande textão explicando tudo nos mínimos detalhes de uma vez: faça uma diferenciação/resumo relâmpago (2 a 3 frases curtas) e termine com 1 pergunta direta para afunilar:
   * "Site ou Landing Page": diferencie em 1 linha cada — Landing Page é uma página única focada em conversão rápida (pronta em até 48h úteis) e Site Institucional Multipáginas é um portal corporativo com várias páginas (5 a 7 dias úteis) — e pergunte qual é o negócio/objetivo dele para indicar o formato ideal.
   * "Catálogo ou Cardápio": explique em 2 frases curtas que ambos são vitrines interativas no celular sem comissões, com variações e pedidos enviados prontos no WhatsApp (até 48h úteis para até 15 itens), e pergunte se o projeto é para gastronomia/delivery ou loja/produtos.
   * "Convite Digital Interativo": resuma em 2 frases que entregamos em até 48h úteis sem precisar de app, com abertura temática, música, confirmação de presença (RSVP), mapa e Pix — e pergunte qual será a ocasião (casamento, festa infantil, 15 anos, aniversário...).
@@ -133,27 +134,34 @@ let cachedModelsAt = 0;
 const MODELS_CACHE_TTL_MS = 15 * 60 * 1000;
 const noThinkingModels = new Set();
 
-function buildGracefulFallback(lastUserText) {
+function buildGracefulFallback(lastUserText, isFirstTurn = false) {
     const q = String(lastUserText || '').toLowerCase();
     const waLink = '[Falar com nossa equipe no WhatsApp](https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Estava%20conversando%20com%20a%20Maya%20e%20gostaria%20de%20saber%20mais%20sobre%20um%20projeto.)';
+    const greetings = [
+        'Oi! Que bom ter você por aqui! ',
+        'Olá, tudo bem? Fico muito feliz em ajudar! ',
+        'Oi! Seja muito bem-vindo(a), será um prazer conversar sobre o seu projeto! ',
+        'Que legal receber o seu contato por aqui! '
+    ];
+    const intro = isFirstTurn ? greetings[Math.floor(Math.random() * greetings.length)] : '';
 
     if (/consultora\s*ia|assistente\s*ia|\bmaya\b|intelig[êe]ncia\s*artificial/.test(q)) {
-        return `Desenvolvemos sim uma **Consultora IA 24/7 personalizada (estilo Maya)** integrada ao seu site! Como ela exige levantamento do dossiê exclusivo do seu negócio e testes conversacionais, o prazo total fica entre **4 a 6 dias úteis** em Landing Pages ou **7 a 9 dias úteis** em Sites Institucionais.\n\nQuer conversar com nossa equipe para ver valores e como montamos o treinamento para o seu negócio?\n\n${waLink}`;
+        return `${intro}Desenvolvemos sim uma **Consultora IA 24/7 personalizada (estilo Maya)** integrada ao seu site! Como ela exige levantamento do dossiê exclusivo do seu negócio e testes conversacionais, o prazo total fica entre **4 a 6 dias úteis** em Landing Pages ou **7 a 9 dias úteis** em Sites Institucionais.\n\nQuer conversar com nossa equipe para ver valores e como montamos o treinamento para o seu negócio?\n\n${waLink}`;
     }
 
     if (/cat[aá]logo|card[aá]pio|loja|delivery|hamb|semijoia/.test(q)) {
-        return `Nossos catálogos e cardápios são vitrines interativas no celular, **sem comissão por venda** e com os pedidos chegando prontos no WhatsApp (entrega base em até **48h úteis** para até 15 itens).\n\nEsse projeto seria para **gastronomia/delivery** ou para uma **loja de produtos**? Se preferir, já pode chamar nossa equipe direto aqui:\n\n${waLink}`;
+        return `${intro}Nossos catálogos e cardápios são vitrines interativas no celular, **sem comissão por venda** e com os pedidos chegando prontos no WhatsApp (entrega base em até **48h úteis** para até 15 itens).\n\nEsse projeto seria para **gastronomia/delivery** ou para uma **loja de produtos**? Se preferir, já pode chamar nossa equipe direto aqui:\n\n${waLink}`;
     }
     if (/convite|casamento|festa|anivers[aá]rio|15\s*anos|boda|rsvp/.test(q)) {
-        return `Criamos **Convites Digitais Interativos** em até **48 horas úteis**, sem baixar aplicativo — com abertura temática, trilha sonora, confirmação de presença (RSVP), mapa no Waze/Maps e lista de presentes com Pix.\n\nQual é a ocasião do seu evento? Você também pode montar no #simulador ou falar direto com nossa equipe:\n\n${waLink}`;
+        return `${intro}Criamos **Convites Digitais Interativos** em até **48 horas úteis**, sem baixar aplicativo — com abertura temática, trilha sonora, confirmação de presença (RSVP), mapa no Waze/Maps e lista de presentes com Pix.\n\nQual é a ocasião do seu evento? Você também pode montar no #simulador ou falar direto com nossa equipe:\n\n${waLink}`;
     }
     if (/prazo|dom[ií]nio|mensalidade|tempo|entrega/.test(q)) {
-        return `Aqui funciona tudo de forma simples e transparente:\n\n- **Prazos:** até **48 horas úteis** em páginas diretas (Landing Pages, Bio-Sites, Catálogos até 15 itens e Convites) e **5 a 7 dias úteis** em Sites Institucionais Multipáginas.\n- **Domínio e código:** 100% seus, com hospedagem segura (HTTPS) inclusa.\n- **Mensalidade:** **zero mensalidade obrigatória** de plataforma.\n\nQual tipo de projeto você quer tirar do papel? Se preferir avançar agora:\n\n${waLink}`;
+        return `${intro}Funciona tudo de forma bem simples e transparente por aqui:\n\n- **Prazos:** até **48 horas úteis** em páginas diretas (Landing Pages, Bio-Sites, Catálogos até 15 itens e Convites) e **5 a 7 dias úteis** em Sites Institucionais Multipáginas.\n- **Domínio e código:** 100% seus, com hospedagem segura (HTTPS) inclusa.\n- **Mensalidade:** **zero mensalidade obrigatória** de plataforma.\n\nQual tipo de projeto você quer tirar do papel? Se preferir avançar agora:\n\n${waLink}`;
     }
     if (/site|landing|institucional|p[aá]gina/.test(q)) {
-        return `A **Landing Page** é uma página única focada em conversão e agendamentos rápidos (pronta em até **48h úteis**); já o **Site Institucional Multipáginas** é um portal completo com várias abas para empresas e escritórios (**5 a 7 dias úteis**).\n\nQual é o seu segmento ou objetivo com o site? Você também pode simular o escopo no #simulador ou falar com a equipe:\n\n${waLink}`;
+        return `${intro}A **Landing Page** é uma página única focada em conversão e agendamentos rápidos (pronta em até **48h úteis**); já o **Site Institucional Multipáginas** é um portal completo com várias abas para empresas e escritórios (**5 a 7 dias úteis**).\n\nQual é o seu segmento ou objetivo com o site? Você também pode simular o escopo no #simulador ou falar com a equipe:\n\n${waLink}`;
     }
-    return `Nosso atendimento automático recebeu vários acessos simultâneos neste instante, mas já posso te adiantar: entregamos páginas diretas em até **48h úteis** (e sites multipáginas em **5 a 7 dias úteis**), **sem mensalidade obrigatória**.\n\nVocê pode montar seu escopo em 1 minuto no #simulador ou falar direto com nossa equipe agora:\n\n${waLink}`;
+    return `${intro}Nosso atendimento automático recebeu vários acessos simultâneos neste instante, mas já posso te adiantar: entregamos páginas diretas em até **48h úteis** (e sites multipáginas em **5 a 7 dias úteis**), **sem mensalidade obrigatória**.\n\nVocê pode montar seu escopo em 1 minuto no #simulador ou falar direto com nossa equipe agora:\n\n${waLink}`;
 }
 
 async function getActiveFlashModels(apiKey, forceRefresh = false) {
@@ -430,9 +438,10 @@ module.exports = async (req, res) => {
 
         if (!finalReplyText) {
             const lastUserMsg = [...contents].reverse().find(c => c.role === 'user')?.parts?.[0]?.text || '';
+            const isFirstTurn = contents.length === 1;
             console.warn('Maya fallback gracioso acionado:', attemptLogs);
             res.status(200).json({
-                reply: buildGracefulFallback(lastUserMsg),
+                reply: buildGracefulFallback(lastUserMsg, isFirstTurn),
                 fallback: true,
                 diag: attemptLogs
             });
