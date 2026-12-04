@@ -524,6 +524,49 @@ module.exports = async (req, res) => {
             attemptLogs.push(`OUTER:${String(outerErr)}`);
         }
 
+        if (!finalReplyText && process.env.GROQ_API_KEY && timeLeft() >= 1400) {
+            const groqKey = process.env.GROQ_API_KEY;
+            const groqMessages = [
+                { role: 'system', content: SYSTEM_PROMPT },
+                ...contents.map(c => ({
+                    role: c.role === 'model' ? 'assistant' : 'user',
+                    content: c.parts?.[0]?.text || ''
+                }))
+            ];
+            for (const groqModel of ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant']) {
+                if (finalReplyText || timeLeft() < 1200) break;
+                try {
+                    const gRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${groqKey}`
+                        },
+                        body: JSON.stringify({
+                            model: groqModel,
+                            messages: groqMessages,
+                            temperature: 0.72,
+                            max_tokens: 900
+                        }),
+                        signal: AbortSignal.timeout(timeLeft())
+                    });
+                    if (!gRes.ok) {
+                        attemptLogs.push(`groq/${groqModel}:${gRes.status}`);
+                        continue;
+                    }
+                    const gData = await gRes.json();
+                    const gText = String(gData.choices?.[0]?.message?.content || '').trim();
+                    if (gText.length >= 15) {
+                        finalReplyText = gText;
+                    } else {
+                        attemptLogs.push(`groq/${groqModel}:SHORT(${gText.length})`);
+                    }
+                } catch (eGroq) {
+                    attemptLogs.push(`groq/${groqModel}:ERR`);
+                }
+            }
+        }
+
         if (!finalReplyText) {
             const isFirstTurn = contents.filter(c => c.role === 'user').length <= 1;
             console.warn('Maya fallback gracioso acionado:', attemptLogs);
