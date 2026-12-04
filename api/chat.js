@@ -131,6 +131,26 @@ DOSSIÊ COMPLETO — OPPIKOFER • STUDIO WEB:
 let cachedModels = null;
 let cachedModelsAt = 0;
 const MODELS_CACHE_TTL_MS = 15 * 60 * 1000;
+const noThinkingModels = new Set();
+
+function buildGracefulFallback(lastUserText) {
+    const q = String(lastUserText || '').toLowerCase();
+    const waLink = '[Falar com nossa equipe no WhatsApp](https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Estava%20conversando%20com%20a%20Maya%20e%20gostaria%20de%20saber%20mais%20sobre%20um%20projeto.)';
+
+    if (/cat[aá]logo|card[aá]pio|loja|delivery|hamb|semijoia/.test(q)) {
+        return `Nossos catálogos e cardápios são vitrines interativas no celular, **sem comissão por venda** e com os pedidos chegando prontos no WhatsApp (entrega base em até **48h úteis** para até 15 itens).\n\nEsse projeto seria para **gastronomia/delivery** ou para uma **loja de produtos**? Se preferir, já pode chamar nossa equipe direto aqui:\n\n${waLink}`;
+    }
+    if (/convite|casamento|festa|anivers[aá]rio|15\s*anos|boda|rsvp/.test(q)) {
+        return `Criamos **Convites Digitais Interativos** em até **48 horas úteis**, sem baixar aplicativo — com abertura temática, trilha sonora, confirmação de presença (RSVP), mapa no Waze/Maps e lista de presentes com Pix.\n\nQual é a ocasião do seu evento? Você também pode montar no #simulador ou falar direto com nossa equipe:\n\n${waLink}`;
+    }
+    if (/prazo|dom[ií]nio|mensalidade|tempo|entrega/.test(q)) {
+        return `Aqui funciona tudo de forma simples e transparente:\n\n- **Prazos:** até **48 horas úteis** em páginas diretas (Landing Pages, Bio-Sites, Catálogos até 15 itens e Convites) e **5 a 7 dias úteis** em Sites Institucionais Multipáginas.\n- **Domínio e código:** 100% seus, com hospedagem segura (HTTPS) inclusa.\n- **Mensalidade:** **zero mensalidade obrigatória** de plataforma.\n\nQual tipo de projeto você quer tirar do papel? Se preferir avançar agora:\n\n${waLink}`;
+    }
+    if (/site|landing|institucional|p[aá]gina/.test(q)) {
+        return `A **Landing Page** é uma página única focada em conversão e agendamentos rápidos (pronta em até **48h úteis**); já o **Site Institucional Multipáginas** é um portal completo com várias abas para empresas e escritórios (**5 a 7 dias úteis**).\n\nQual é o seu segmento ou objetivo com o site? Você também pode simular o escopo no #simulador ou falar com a equipe:\n\n${waLink}`;
+    }
+    return `Nosso atendimento automático recebeu vários acessos simultâneos neste instante, mas já posso te adiantar: entregamos páginas diretas em até **48h úteis** (e sites multipáginas em **5 a 7 dias úteis**), **sem mensalidade obrigatória**.\n\nVocê pode montar seu escopo em 1 minuto no #simulador ou falar direto com nossa equipe agora:\n\n${waLink}`;
+}
 
 async function getActiveFlashModels(apiKey, forceRefresh = false) {
     if (!forceRefresh && cachedModels && (Date.now() - cachedModelsAt) < MODELS_CACHE_TTL_MS) {
@@ -265,7 +285,7 @@ module.exports = async (req, res) => {
 
         const callSingleModel = async (model, controller) => {
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-            const defaultMinimal = /^gemini-3/.test(model);
+            const defaultMinimal = /^gemini-3/.test(model) && !noThinkingModels.has(model);
 
             const execFetch = async (withMinimal) => {
                 const rem = VERCEL_BUDGET_MS - (Date.now() - startedAt);
@@ -288,6 +308,7 @@ module.exports = async (req, res) => {
                 const err400 = await res.text();
                 attemptLogs.push(`${model}:400-retry`);
                 if (/thinking/i.test(err400)) {
+                    noThinkingModels.add(model);
                     res = await execFetch(false);
                 }
             }
@@ -404,8 +425,11 @@ module.exports = async (req, res) => {
         }
 
         if (!finalReplyText) {
-            res.status(lastStatus || 503).json({ 
-                error: 'Não foi possível gerar a resposta no momento. Tente novamente ou converse diretamente com nossa equipe no WhatsApp.',
+            const lastUserMsg = [...contents].reverse().find(c => c.role === 'user')?.parts?.[0]?.text || '';
+            console.warn('Maya fallback gracioso acionado:', attemptLogs);
+            res.status(200).json({
+                reply: buildGracefulFallback(lastUserMsg),
+                fallback: true,
                 diag: attemptLogs
             });
             return;
