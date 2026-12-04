@@ -343,7 +343,7 @@
             }
         }
 
-        /* Sombra de Oclusão sob o Smartphone */
+        /* Sombra de Oclusão sob o Smartphone / Display */
         .device-drop-shadow {
             width: 170px;
             height: 16px;
@@ -352,6 +352,35 @@
             border-radius: 50%;
             filter: blur(5px);
             transition: all 0.4s ease;
+        }
+
+        /* Display Apple Studio / iMac (Modo Computador no Portfólio) */
+        .studio-display-screen {
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+            box-shadow:
+                0 20px 36px -14px rgba(15, 23, 42, 0.48),
+                0 6px 16px -6px rgba(15, 23, 42, 0.24),
+                inset 0 1px 0.5px rgba(255, 255, 255, 0.22);
+        }
+        @media (hover: hover) {
+            .group:hover .studio-display-screen {
+                transform: translateY(-6px);
+                box-shadow:
+                    0 28px 46px -14px rgba(15, 23, 42, 0.5),
+                    0 10px 20px -8px rgba(29, 78, 216, 0.15),
+                    inset 0 1px 0.5px rgba(255, 255, 255, 0.3);
+            }
+        }
+        .device-mode-btn {
+            color: #475569;
+        }
+        .device-mode-btn:hover {
+            color: #0f172a;
+        }
+        .device-mode-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(15, 23, 42, 0.06);
         }
 
         /* Reflexo de Vidro Físico na Tela */
@@ -618,7 +647,7 @@
         <div class="max-w-6xl mx-auto relative z-10">
             
             <!-- Cabeçalho do Portfólio -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 reveal-up">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 reveal-up">
                 <div>
                     <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-deep-cobalt font-semibold mb-2">
                         <span class="w-5 h-px bg-deep-cobalt/70"></span>
@@ -628,15 +657,28 @@
                         Portfólio de <span class="font-editorial italic font-normal text-blue-700">Soluções</span>
                     </h2>
                 </div>
-                <p class="text-slate-600 text-xs sm:text-sm mt-3 md:mt-0 max-w-sm font-normal leading-relaxed">
-                    Projetos mobile-first sob medida: cada cor, tipografia, seção e interação é adaptável à sua marca.
-                </p>
+                <div class="flex flex-col sm:items-end gap-3">
+                    <p class="text-slate-600 text-xs sm:text-sm max-w-sm md:text-right font-normal leading-relaxed">
+                        Projetos mobile-first sob medida: cada cor, tipografia, seção e interação é adaptável à sua marca.
+                    </p>
+                    <!-- Alternador de Visualização: Celular (Mobile-First) / Computador (Studio Display) -->
+                    <div class="inline-flex self-start sm:self-end items-center p-1 rounded-xl bg-slate-200/85 border border-slate-300/80 shadow-inner" role="group" aria-label="Alternar visualização entre Celular e Computador">
+                        <button type="button" data-device-mode="mobile" class="device-mode-btn touch-action active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                            <i class="fa-solid fa-mobile-screen-button text-[11px]"></i>
+                            <span>Celular</span>
+                        </button>
+                        <button type="button" data-device-mode="desktop" class="device-mode-btn touch-action flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                            <i class="fa-solid fa-desktop text-[11px]"></i>
+                            <span>Computador</span>
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <!-- ABAS DE FILTRO MINIMALISTAS (COM PISTA VISUAL DE ROLAGEM NO MOBILE) -->
             <div class="w-full mb-7 sm:mb-10 border-b border-slate-300/70 relative">
                 <div id="portfolio-filters-scroll" class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar pr-8 sm:pr-0 scroll-smooth">
-                    <button class="filter-pill touch-action active text-xs font-medium transition duration-200 shrink-0" data-filter="all">
+                    <button id="filter-pill-all" class="filter-pill touch-action active text-xs font-medium transition duration-200 shrink-0" data-filter="all">
                         Todos (10)
                     </button>
                     <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="institucional">
@@ -652,7 +694,7 @@
                         Gastronomia
                     </button>
                     <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="servicos">
-                        Salões, Barbearia &amp; Serviços
+                        Serviços &amp; Profissionais
                     </button>
                     <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="moda">
                         Moda &amp; Catálogo
@@ -672,6 +714,17 @@
                 </button>
             </div>
 
+            <!-- AVISO DISCRETO PARA MODO COMPUTADOR (EXPLICA EXCLUSIVIDADE MOBILE DE CONVITES E BIO-SITE) -->
+            <div id="desktop-mode-notice" class="hidden items-center justify-between gap-3 px-3.5 py-2.5 mb-5 rounded-xl bg-blue-50/90 border border-blue-200/75 text-[11px] sm:text-xs text-slate-700">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-mobile-screen-button text-deep-cobalt shrink-0"></i>
+                    <span id="desktop-mode-notice-text">Exibindo <strong>7 projetos</strong> otimizados para tela larga. <strong>Convites Digitais</strong> e <strong>Bio-Sites</strong> foram pensados exclusivamente para o celular.</span>
+                </div>
+                <button type="button" id="desktop-notice-back-mobile" class="touch-action shrink-0 font-semibold text-deep-cobalt hover:text-blue-800 whitespace-nowrap cursor-pointer">
+                    Ver todos (10) no Celular →
+                </button>
+            </div>
+
             <!-- DICA VISUAL PARA MOBILE: FILTRO + ARRASTE PARA O LADO -->
             <div id="mobile-swipe-hint" class="sm:hidden flex items-center justify-between text-[11px] text-slate-500 font-medium mb-3 px-1">
                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-sliders text-deep-cobalt"></i> Filtre por segmento acima ou deslize para o lado</span>
@@ -682,7 +735,7 @@
             <div id="portfolio-carousel" class="flex flex-nowrap overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 sm:gap-8 pb-4 sm:pb-0 snap-x snap-mandatory no-scrollbar w-full">
 
                 <!-- CARD 1: CLÍNICA DE ESTÉTICA ÉLYSÉE -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="saude">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="saude" data-desktop-src="Assets/imagens/desktop/clinica-premium.jpg">
                     <div>
                         <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -732,8 +785,57 @@
                     </div>
                 </div>
 
+                <!-- CARD 8: CATÁLOGO SEMIJOIAS -->
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="moda" data-desktop-src="Assets/imagens/desktop/catalogo-biju.jpg">
+                    <div>
+                        <!-- PALCO DO DISPOSITIVO -->
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
+                            
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
+                                </div>
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-stone-900 relative ring-1 ring-white/10">
+                                    <div class="screen-glare"></div>
+                                    <img src="Assets/imagens/catalogo-biju.jpeg" 
+                                         alt="Projeto Catálogo Semijoias" 
+                                         class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
+                                </div>
+                            </div>
+
+                            <div class="device-drop-shadow"></div>
+                        </div>
+
+                        <!-- Tags e Conteúdo do Card -->
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
+                                Moda & Acessórios
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
+                            Aura • Semijoias & Acessórios
+                        </h3>
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
+                            Landing page e catálogo editorial com história da marca, escolha de banho (Ouro 18k / Prata 925), aro de anéis, bilhete de presente e sacola para WhatsApp.
+                        </p>
+                    </div>
+
+                    <div>
+                        <a href="https://demo-catalogo-digital.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('catalogo', 'Aura Semijoias')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- CARD 9: VIANA & ALENCAR ADVOCACIA (INSTITUCIONAL MULTIPÁGINAS) -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="institucional">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="institucional" data-desktop-src="Assets/imagens/desktop/advocacia-institucional.jpg">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -781,8 +883,108 @@
                     </div>
                 </div>
 
+                <!-- CARD 10: ATELIER LUMIÈRE SALÃO DE BELEZA -->
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos" data-desktop-src="Assets/imagens/desktop/salao-beleza.jpg">
+                    <div>
+                        <!-- PALCO DO DISPOSITIVO -->
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
+                            
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
+                                </div>
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-stone-900 relative ring-1 ring-white/10">
+                                    <div class="screen-glare"></div>
+                                    <img src="Assets/imagens/salao-beleza.jpg" 
+                                         alt="Projeto Atelier Lumière - Salão de Beleza" 
+                                         class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
+                                </div>
+                            </div>
+
+                            <div class="device-drop-shadow"></div>
+                        </div>
+
+                        <!-- Tags e Conteúdo do Card -->
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
+                                Salão de Beleza • Multi-Serviços
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
+                            Atelier Lumière • Salão de Beleza
+                        </h3>
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
+                            Menu interativo onde a cliente combina múltiplos serviços (cabelo, unhas, sobrancelhas), vê o tempo estimado e agenda direto no WhatsApp.
+                        </p>
+                    </div>
+
+                    <div>
+                        <a href="https://demo-salao-beleza-lemon.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('landing', 'Atelier Lumière')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CARD 4: BARBEARIA VIKING -->
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos" data-desktop-src="Assets/imagens/desktop/barbearia-viking.jpg">
+                    <div>
+                        <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
+                            
+                            <!-- Celular Suspenso Flagship -->
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
+                                </div>
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-slate-950 relative ring-1 ring-white/10">
+                                    <div class="screen-glare"></div>
+                                    <img src="Assets/imagens/barbearia-viking.jpeg" 
+                                         alt="Projeto Barbearia Viking" 
+                                         class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
+                                </div>
+                            </div>
+
+                            <!-- Sombra de Oclusão sob o Celular (Gera o efeito de flutuar sobre a mesa) -->
+                            <div class="device-drop-shadow"></div>
+                        </div>
+
+                        <!-- Tags e Conteúdo do Card -->
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
+                                Barbearia & Serviços
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
+                            Viking Blade Barber Club
+                        </h3>
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
+                            Agendamento formatado para WhatsApp com triagem interativa e catálogo visual de serviços em modo escuro.
+                        </p>
+                    </div>
+
+                    <div>
+                        <a href="https://demo-barbearia-seven.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('landing', 'Viking Blade')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- CARD 2: CONVITE DE CASAMENTO (LUCAS & ISABELLA) -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-rose-400/40 transition-all duration-300" data-category="eventos">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-rose-400/40 transition-all duration-300" data-category="eventos" data-desktop-hidden="true">
                     <div>
                         <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-rose-50/50 to-slate-100/90 border border-rose-200/50 mb-5 flex flex-col items-center justify-center">
@@ -835,8 +1037,57 @@
                     </div>
                 </div>
 
+                <!-- CARD 5: HAMBURGUERIA BULL & BUN -->
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="gastronomia" data-desktop-src="Assets/imagens/desktop/hamb-bull.jpg">
+                    <div>
+                        <!-- PALCO DO DISPOSITIVO -->
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
+                            
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
+                                </div>
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-stone-100 relative ring-1 ring-white/10">
+                                    <div class="screen-glare"></div>
+                                    <img src="Assets/imagens/hamb-bull.jpeg" 
+                                         alt="Projeto Hamburgueria Bull & Bun" 
+                                         class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
+                                </div>
+                            </div>
+
+                            <div class="device-drop-shadow"></div>
+                        </div>
+
+                        <!-- Tags e Conteúdo do Card -->
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
+                                Gastronomia & Delivery
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
+                            Bull & Bun • Craft Burgers
+                        </h3>
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
+                            Cardápio horizontal no estilo aplicativo gourmet com carrinho dinâmico somando pedidos em tempo real.
+                        </p>
+                    </div>
+
+                    <div>
+                        <a href="https://demo-hamburgueria-eight.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('catalogo', 'Bull & Bun')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- CARD 3: CONVITE FESTA INFANTIL (LUCAS 5 ANOS) -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-blue-400/40 transition-all duration-300" data-category="eventos">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-blue-400/40 transition-all duration-300" data-category="eventos" data-desktop-hidden="true">
                     <div>
                         <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-blue-50/50 to-slate-100/90 border border-blue-200/50 mb-5 flex flex-col items-center justify-center">
@@ -889,157 +1140,8 @@
                     </div>
                 </div>
 
-                <!-- CARD 4: BARBEARIA VIKING -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos">
-                    <div>
-                        <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
-                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
-                            
-                            <!-- Celular Suspenso Flagship -->
-                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
-                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
-                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
-                                </div>
-                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-slate-950 relative ring-1 ring-white/10">
-                                    <div class="screen-glare"></div>
-                                    <img src="Assets/imagens/barbearia-viking.jpeg" 
-                                         alt="Projeto Barbearia Viking" 
-                                         class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
-                                </div>
-                            </div>
-
-                            <!-- Sombra de Oclusão sob o Celular (Gera o efeito de flutuar sobre a mesa) -->
-                            <div class="device-drop-shadow"></div>
-                        </div>
-
-                        <!-- Tags e Conteúdo do Card -->
-                        <div class="flex items-center gap-2 mb-2.5">
-                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
-                                Barbearia & Serviços
-                            </span>
-                        </div>
-                        <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
-                            Viking Blade Barber Club
-                        </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
-                            Agendamento formatado para WhatsApp com triagem interativa e catálogo visual de serviços em modo escuro.
-                        </p>
-                    </div>
-
-                    <div>
-                        <a href="https://demo-barbearia-seven.vercel.app" target="_blank" 
-                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                            <span>Abrir Demonstração</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                        </a>
-                        <button type="button" onclick="simularModelo('landing', 'Viking Blade')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
-                            <span>Simular projeto neste estilo</span>
-                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- CARD 10: ATELIER LUMIÈRE SALÃO DE BELEZA -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos">
-                    <div>
-                        <!-- PALCO DO DISPOSITIVO -->
-                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
-                            
-                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
-                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
-                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
-                                </div>
-                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-stone-900 relative ring-1 ring-white/10">
-                                    <div class="screen-glare"></div>
-                                    <img src="Assets/imagens/salao-beleza.jpg" 
-                                         alt="Projeto Atelier Lumière - Salão de Beleza" 
-                                         class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
-                                </div>
-                            </div>
-
-                            <div class="device-drop-shadow"></div>
-                        </div>
-
-                        <!-- Tags e Conteúdo do Card -->
-                        <div class="flex items-center gap-2 mb-2.5">
-                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
-                                Salão de Beleza • Multi-Serviços
-                            </span>
-                        </div>
-                        <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
-                            Atelier Lumière • Salão de Beleza
-                        </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
-                            Menu interativo onde a cliente combina múltiplos serviços (cabelo, unhas, sobrancelhas), vê o tempo estimado e agenda direto no WhatsApp.
-                        </p>
-                    </div>
-
-                    <div>
-                        <a href="https://demo-salao-beleza-lemon.vercel.app" target="_blank" 
-                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                            <span>Abrir Demonstração</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                        </a>
-                        <button type="button" onclick="simularModelo('landing', 'Atelier Lumière')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
-                            <span>Simular projeto neste estilo</span>
-                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- CARD 5: HAMBURGUERIA BULL & BUN -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="gastronomia">
-                    <div>
-                        <!-- PALCO DO DISPOSITIVO -->
-                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
-                            
-                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
-                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
-                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
-                                </div>
-                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-stone-100 relative ring-1 ring-white/10">
-                                    <div class="screen-glare"></div>
-                                    <img src="Assets/imagens/hamb-bull.jpeg" 
-                                         alt="Projeto Hamburgueria Bull & Bun" 
-                                         class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
-                                </div>
-                            </div>
-
-                            <div class="device-drop-shadow"></div>
-                        </div>
-
-                        <!-- Tags e Conteúdo do Card -->
-                        <div class="flex items-center gap-2 mb-2.5">
-                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
-                                Gastronomia & Delivery
-                            </span>
-                        </div>
-                        <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
-                            Bull & Bun • Craft Burgers
-                        </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
-                            Cardápio horizontal no estilo aplicativo gourmet com carrinho dinâmico somando pedidos em tempo real.
-                        </p>
-                    </div>
-
-                    <div>
-                        <a href="https://demo-hamburgueria-eight.vercel.app" target="_blank" 
-                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                            <span>Abrir Demonstração</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                        </a>
-                        <button type="button" onclick="simularModelo('catalogo', 'Bull & Bun')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
-                            <span>Simular projeto neste estilo</span>
-                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                        </button>
-                    </div>
-                </div>
-
                 <!-- CARD 6: ORIGEM CAFÉ -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="gastronomia">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="gastronomia" data-desktop-src="Assets/imagens/desktop/cafeteria.jpg">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -1087,57 +1189,8 @@
                     </div>
                 </div>
 
-                <!-- CARD 8: CATÁLOGO SEMIJOIAS -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="moda">
-                    <div>
-                        <!-- PALCO DO DISPOSITIVO -->
-                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
-                            
-                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
-                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
-                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
-                                </div>
-                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-stone-900 relative ring-1 ring-white/10">
-                                    <div class="screen-glare"></div>
-                                    <img src="Assets/imagens/catalogo-biju.jpeg" 
-                                         alt="Projeto Catálogo Semijoias" 
-                                         class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
-                                </div>
-                            </div>
-
-                            <div class="device-drop-shadow"></div>
-                        </div>
-
-                        <!-- Tags e Conteúdo do Card -->
-                        <div class="flex items-center gap-2 mb-2.5">
-                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
-                                Moda & Acessórios
-                            </span>
-                        </div>
-                        <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
-                            Aura • Semijoias & Acessórios
-                        </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
-                            Landing page e catálogo editorial com história da marca, escolha de banho (Ouro 18k / Prata 925), aro de anéis, bilhete de presente e sacola para WhatsApp.
-                        </p>
-                    </div>
-
-                    <div>
-                        <a href="https://demo-catalogo-digital.vercel.app" target="_blank" 
-                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                            <span>Abrir Demonstração</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                        </a>
-                        <button type="button" onclick="simularModelo('catalogo', 'Aura Semijoias')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
-                            <span>Simular projeto neste estilo</span>
-                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                        </button>
-                    </div>
-                </div>
-
                 <!-- CARD 7: DRA. MARIANA • NUTRIÇÃO & BIO SITE -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="saude">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos" data-desktop-hidden="true">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -1880,6 +1933,86 @@
         const DESKTOP_INITIAL_LIMIT = 6;
         let desktopExpanded = false;
         let currentFilter = 'all';
+        let currentDeviceMode = 'mobile';
+        let firstExpandedCard = null;
+        const deviceModeBtns = document.querySelectorAll('.device-mode-btn');
+        const filterPillAll = document.getElementById('filter-pill-all');
+
+        function ensureDesktopMockup(item) {
+            const desktopSrc = item.getAttribute('data-desktop-src');
+            if (!desktopSrc) return null;
+            let deskWrap = item.querySelector('.studio-display-wrap');
+            if (deskWrap) return deskWrap;
+
+            const mobileMock = item.querySelector('.floating-device');
+            const stage = mobileMock ? mobileMock.parentElement : null;
+            if (!stage) return null;
+
+            const altText = item.querySelector('.floating-device img')?.getAttribute('alt') || 'Preview Desktop';
+            deskWrap = document.createElement('div');
+            deskWrap.className = 'studio-display-wrap hidden w-full max-w-[300px] mx-auto flex-col items-center relative z-10';
+            deskWrap.innerHTML = `
+                <div class="studio-display-screen w-full bg-gradient-to-b from-zinc-700 via-zinc-900 to-zinc-950 p-[5px] pb-[9px] rounded-[13px] ring-1 ring-slate-400/50 relative">
+                    <div class="w-1 h-1 rounded-full bg-zinc-700 ring-1 ring-cyan-400/20 mx-auto mb-[4px]"></div>
+                    <div class="aspect-[16/10] rounded-[7px] overflow-hidden bg-slate-900 relative ring-1 ring-white/10">
+                        <div class="screen-glare"></div>
+                        <img src="${desktopSrc}" alt="${altText} (Desktop)" decoding="async" class="w-full h-full object-cover object-top opacity-0 transition-all duration-500 group-hover:scale-105">
+                    </div>
+                </div>
+                <div class="w-10 h-5 bg-gradient-to-b from-zinc-500 via-zinc-300 to-zinc-400 border-x border-zinc-400/50 shadow-inner"></div>
+                <div class="w-24 h-[5px] rounded-full bg-gradient-to-r from-zinc-400 via-zinc-200 to-zinc-400 ring-1 ring-zinc-400/60"></div>
+            `;
+            const deskImg = deskWrap.querySelector('img');
+            if (deskImg) {
+                const revealDeskImg = () => {
+                    deskImg.classList.remove('opacity-0');
+                    deskImg.classList.add('opacity-100');
+                };
+                if (deskImg.complete && deskImg.naturalWidth > 0) {
+                    revealDeskImg();
+                } else {
+                    deskImg.addEventListener('load', revealDeskImg, { once: true });
+                }
+            }
+            const dropShadow = stage.querySelector('.device-drop-shadow');
+            if (dropShadow) {
+                stage.insertBefore(deskWrap, dropShadow);
+            } else {
+                stage.appendChild(deskWrap);
+            }
+            return deskWrap;
+        }
+
+        function syncDeviceMockups() {
+            let totalEligibleAll = 0;
+            portfolioItems.forEach((item) => {
+                const isHiddenInDesktop = item.getAttribute('data-desktop-hidden') === 'true';
+                if (!(currentDeviceMode === 'desktop' && isHiddenInDesktop)) {
+                    totalEligibleAll++;
+                }
+
+                const mobileMock = item.querySelector('.floating-device');
+                if (currentDeviceMode === 'desktop' && item.getAttribute('data-desktop-src') && !isHiddenInDesktop) {
+                    const deskMock = ensureDesktopMockup(item);
+                    if (mobileMock) mobileMock.classList.add('hidden');
+                    if (deskMock) {
+                        deskMock.classList.remove('hidden');
+                        deskMock.classList.add('flex');
+                    }
+                } else {
+                    const deskMock = item.querySelector('.studio-display-wrap');
+                    if (mobileMock) mobileMock.classList.remove('hidden');
+                    if (deskMock) {
+                        deskMock.classList.add('hidden');
+                        deskMock.classList.remove('flex');
+                    }
+                }
+            });
+
+            if (filterPillAll) {
+                filterPillAll.textContent = `Todos (${totalEligibleAll})`;
+            }
+        }
 
         function isDesktopEnvironment() {
             const hasMousePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -1890,6 +2023,9 @@
             const isDesktop = isDesktopEnvironment();
             let visibleCount = 0;
             let totalMatching = 0;
+            firstExpandedCard = null;
+
+            syncDeviceMockups();
 
             // Alternar estrutura entre Grade Centralizada (PC em qualquer largura) e Carrossel Touch (Celular)
             if (portfolioCarousel) {
@@ -1906,14 +2042,19 @@
                 mobileSwipeHint.style.display = isDesktop ? 'none' : 'flex';
             }
 
-            portfolioItems.forEach((item, index) => {
+            portfolioItems.forEach((item) => {
                 const category = item.getAttribute('data-category');
-                const matchesFilter = (currentFilter === 'all' || category === currentFilter || category === 'all');
+                const hideInCurrentMode = (currentDeviceMode === 'desktop' && item.getAttribute('data-desktop-hidden') === 'true');
+                const matchesFilter = !hideInCurrentMode && (currentFilter === 'all' || category === currentFilter || category === 'all');
 
                 if (matchesFilter) {
+                    const eligibleIdx = totalMatching;
                     totalMatching++;
+                    if (eligibleIdx === DESKTOP_INITIAL_LIMIT) {
+                        firstExpandedCard = item;
+                    }
                     if (isDesktop && currentFilter === 'all' && !desktopExpanded) {
-                        if (index < DESKTOP_INITIAL_LIMIT) {
+                        if (eligibleIdx < DESKTOP_INITIAL_LIMIT) {
                             item.style.display = 'flex';
                             item.style.opacity = '1';
                             visibleCount++;
@@ -1939,13 +2080,13 @@
 
             // Controle do botão "Carregar Mais / Recolher" no desktop (inclusive meia-tela/janela reduzida)
             if (loadMoreContainer) {
-                if (isDesktop && currentFilter === 'all' && portfolioItems.length > DESKTOP_INITIAL_LIMIT) {
+                if (isDesktop && currentFilter === 'all' && totalMatching > DESKTOP_INITIAL_LIMIT) {
                     loadMoreContainer.style.display = 'flex';
                     if (desktopExpanded) {
                         if (loadMoreText) loadMoreText.textContent = 'Recolher Modelos';
                         if (loadMoreIcon) loadMoreIcon.className = 'fa-solid fa-chevron-up text-xs transition-transform duration-300 group-hover:-translate-y-0.5';
                     } else {
-                        const extraCount = portfolioItems.length - DESKTOP_INITIAL_LIMIT;
+                        const extraCount = totalMatching - DESKTOP_INITIAL_LIMIT;
                         if (loadMoreText) loadMoreText.textContent = `Ver Mais Modelos (+${extraCount})`;
                         if (loadMoreIcon) loadMoreIcon.className = 'fa-solid fa-chevron-down text-xs transition-transform duration-300 group-hover:translate-y-0.5';
                     }
@@ -1954,12 +2095,93 @@
                 }
             }
 
-            // Sincronizar navegador compacto < 1 / N > no mobile
+            // Sincronizar navegador compacto < 1 / N > no mobile e aviso de exclusividade mobile
             if (mobileCarouselNav) {
                 mobileCarouselNav.style.display = (!isDesktop && visibleCount > 1) ? 'flex' : 'none';
             }
+            syncDesktopModeNotice();
             syncMobileCounter(0, visibleCount);
         }
+
+        const desktopModeNotice = document.getElementById('desktop-mode-notice');
+        const desktopModeNoticeText = document.getElementById('desktop-mode-notice-text');
+        const desktopNoticeBackMobile = document.getElementById('desktop-notice-back-mobile');
+        let autoSwitchedMsg = '';
+        let backToFilterAfterNotice = '';
+
+        function setPortfolioDeviceMode(nextMode) {
+            if (!nextMode || nextMode === currentDeviceMode) return;
+            currentDeviceMode = nextMode;
+            deviceModeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-device-mode') === currentDeviceMode));
+
+            // Se estava em Convites & Eventos e clicou em Computador, muda para Todos (7) com aviso claro (evita tela vazia)
+            if (currentDeviceMode === 'desktop' && currentFilter === 'eventos') {
+                currentFilter = 'all';
+                filterPills.forEach(p => p.classList.toggle('active', p.getAttribute('data-filter') === 'all'));
+                autoSwitchedMsg = '<strong>Convites Digitais</strong> são exclusivos para celular — exibindo abaixo os <strong>7 projetos</strong> otimizados para Computador.';
+                backToFilterAfterNotice = 'eventos';
+            }
+
+            updatePortfolioView();
+            if (portfolioCarousel) {
+                portfolioCarousel.scrollTo({ left: 0, behavior: 'smooth' });
+            }
+        }
+
+        function syncDesktopModeNotice() {
+            if (!desktopModeNotice) return;
+            if (autoSwitchedMsg) {
+                desktopModeNotice.classList.remove('hidden');
+                desktopModeNotice.classList.add('flex', 'flex-col', 'sm:flex-row');
+                if (desktopModeNoticeText) {
+                    desktopModeNoticeText.innerHTML = autoSwitchedMsg;
+                }
+                if (desktopNoticeBackMobile) {
+                    if (currentDeviceMode === 'desktop') {
+                        desktopNoticeBackMobile.textContent = backToFilterAfterNotice === 'eventos'
+                            ? 'Voltar para Convites no Celular →'
+                            : 'Ver todos (10) no Celular →';
+                        desktopNoticeBackMobile.classList.remove('hidden');
+                    } else {
+                        desktopNoticeBackMobile.classList.add('hidden');
+                    }
+                }
+            } else if (currentDeviceMode === 'desktop') {
+                desktopModeNotice.classList.remove('hidden');
+                desktopModeNotice.classList.add('flex', 'flex-col', 'sm:flex-row');
+                if (desktopModeNoticeText) {
+                    desktopModeNoticeText.innerHTML = 'Exibindo <strong>7 projetos</strong> otimizados para tela larga. <strong>Convites Digitais</strong> e <strong>Bio-Sites</strong> foram projetados exclusivamente para a experiência no celular.';
+                }
+                if (desktopNoticeBackMobile) {
+                    desktopNoticeBackMobile.textContent = 'Ver todos (10) no Celular →';
+                    desktopNoticeBackMobile.classList.remove('hidden');
+                }
+            } else {
+                desktopModeNotice.classList.add('hidden');
+                desktopModeNotice.classList.remove('flex', 'flex-col', 'sm:flex-row');
+            }
+        }
+
+        if (desktopNoticeBackMobile) {
+            desktopNoticeBackMobile.addEventListener('click', () => {
+                const targetFilter = backToFilterAfterNotice;
+                autoSwitchedMsg = '';
+                backToFilterAfterNotice = '';
+                if (targetFilter) {
+                    currentFilter = targetFilter;
+                    filterPills.forEach(p => p.classList.toggle('active', p.getAttribute('data-filter') === targetFilter));
+                }
+                setPortfolioDeviceMode('mobile');
+            });
+        }
+
+        deviceModeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                autoSwitchedMsg = '';
+                backToFilterAfterNotice = '';
+                setPortfolioDeviceMode(btn.getAttribute('data-device-mode'));
+            });
+        });
 
         function syncMobileCounter(activeIdx, totalVisible) {
             const visibleItems = Array.from(portfolioItems).filter(item => item.style.display !== 'none');
@@ -1986,9 +2208,8 @@
                     updatePortfolioView();
                     // Rolagem suave inteligente: apresenta os novos modelos confortavelmente na tela
                     setTimeout(() => {
-                        const newCard = portfolioItems[DESKTOP_INITIAL_LIMIT];
-                        if (newCard) {
-                            newCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        if (firstExpandedCard) {
+                            firstExpandedCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }
                     }, 60);
                 }
@@ -2037,7 +2258,15 @@
                 pill.classList.add('active');
 
                 currentFilter = pill.getAttribute('data-filter');
-                updatePortfolioView();
+                if (currentFilter === 'eventos' && currentDeviceMode === 'desktop') {
+                    autoSwitchedMsg = 'Alternado para <strong>Celular</strong> — nossos <strong>Convites Digitais</strong> são experiências pensadas para abrir direto no smartphone.';
+                    backToFilterAfterNotice = '';
+                    setPortfolioDeviceMode('mobile');
+                } else {
+                    autoSwitchedMsg = '';
+                    backToFilterAfterNotice = '';
+                    updatePortfolioView();
+                }
 
                 // No celular, centraliza suavemente a aba clicada na barra horizontal e reseta o carrossel para o 1º card
                 if (filtersScrollEl) {
