@@ -177,14 +177,13 @@ module.exports = async (req, res) => {
             generationConfig: {
                 temperature: 0.72,
                 topP: 0.95,
-                maxOutputTokens: 380
+                maxOutputTokens: 900
             }
         };
 
-        // Prioriza modelos ultrarrápidos (lite) e define timeout curto para evitar demoras
+        // Prioriza modelos ultrarrápidos (lite) e limita tentativas para responder dentro do timeout da Vercel
         const candidateModels = [
             'gemini-2.5-flash-lite',
-            'gemini-flash-latest',
             'gemini-flash-lite-latest',
             'gemini-2.5-flash'
         ];
@@ -195,12 +194,11 @@ module.exports = async (req, res) => {
         for (const model of candidateModels) {
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
             try {
-                // Timeout estrito de 5.5s por modelo para garantir respostas rápidas sem travamentos
                 response = await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(geminiPayload),
-                    signal: AbortSignal.timeout(5500)
+                    signal: AbortSignal.timeout(4200)
                 });
 
                 if (response.ok) {
