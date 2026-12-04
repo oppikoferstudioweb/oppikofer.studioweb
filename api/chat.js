@@ -55,43 +55,54 @@ DOSSIÊ COMPLETO — OPPIKOFER • STUDIO WEB:
 - Design contemporâneo aliado a desenvolvimento artesanal em código limpo (HTML5, Tailwind CSS e JavaScript), sem WordPress pesado e sem templates engessados.
 - Projetos 100% responsivos (Mobile-First e Desktop), carregamento abaixo de 1 segundo e personalização total de cores, tipografia, textos, fotos e fluxos.
 
-2. FORMATOS, VITRINES DO PORTFÓLIO & PRAZOS OFICIAIS (após aprovação do briefing e envio dos materiais):
-- Páginas Únicas, Landing Pages & Agendamentos (em até 48h úteis):
-  * Foco em conversão rápida, apresentação objetiva, captação de leads/orçamentos, agendamento e integração com Pixel (Meta Ads/Google).
-  * Exemplos no portfólio: Clínica Élysée (protocolos e pré-agendamento), Barbearia Viking Blade (serviços e assistente de pré-agendamento por barbeiro/turno), Salão Atelier Lumière (combinação de múltiplos serviços com cálculo de tempo) e Cafeteria Origem (página editorial com guia sensorial, status aberto/fechado e reserva de mesa).
-- Bio-Site Estratégico de Autoridade (em até 48h úteis):
-  * Página de links sob medida com visual de estúdio para profissionais liberais, criadores e marcas (substitui agregadores genéricos como Linktree com apresentação, especialidades e botão direto para agenda/WhatsApp).
-  * Exemplo no portfólio: Dra. Mariana • Nutrição & Bio Site (blocos modulares Bento Grid, prova social, telemedicina e sticky CTA).
-- Convites Digitais Interativos para Eventos em Geral (em até 48h úteis):
-  * Atende casamentos, bodas, festas de 15 anos, festas infantis, aniversários adultos, chás e formaturas.
-  * Abertura instantânea no celular sem app; RSVP (WhatsApp ou planilha), rotas 1-clique (Waze/Maps/Apple Maps), salvar na agenda, contagem regressiva, mural de recados, lista de presentes/Pix e álbum, além de organização dos textos e preparação das fotos do evento.
-  * Exemplos no portfólio: Casamento Lucas & Isabella (envelope realista e música) e Festa Infantil Aranhaverso (experiência temática interativa).
-- Catálogos & Cardápios Interativos (em até 48h úteis para padrão até 15 itens; 5 a 7 dias úteis para catálogos maiores):
-  * Vitrine com fotos, busca, filtros, escolha de variações/tamanhos, entrega ou retirada, pagamento e sacola enviada pronta no WhatsApp — sem comissões sobre vendas.
-  * Exemplos no portfólio: Hamburgueria Bull & Bun (cardápio com adicionais e delivery) e Catálogo Aura Semijoias (variações de banho/tamanho e sacola).
-- Sites Institucionais Multipáginas (5 a 7 dias úteis):
-  * Portais corporativos completos (Início, Sobre, Áreas de Atuação, Central de Artigos com busca, Triagem de Reunião e SEO estruturado).
+2. FORMATOS, RECURSOS INCLUSOS, VITRINES & PRAZOS BASE (contados após aprovação do briefing e envio dos materiais):
+- Sites Institucionais Multipáginas (prazo base: 5 a 7 dias úteis):
+  * Recursos inclusos: Estrutura Multipáginas (Início, Sobre/Equipe, Áreas de Atuação, Contato), Atendimento Multicanal (triagem de reunião online, presencial ou WhatsApp), Central de Artigos/Conteúdo com busca e filtros, SEO estruturado para Google + Pixel Meta Ads e Google Analytics, mapa integrado da sede e hospedagem gratuita segura (HTTPS) Mobile-First.
   * Exemplo no portfólio: Viana & Alencar Advocacia.
+- Landing Pages, Agendamentos & Bio-Sites (prazo base: até 48 horas úteis):
+  * Recursos inclusos: Agendamento, reserva ou triagem direta no WhatsApp, mapa integrado/horários, Pixel Meta Ads & Google Analytics, FAQ sanfona, prova social e velocidade extrema (PageSpeed 95+). Opcionalmente: combinação multi-serviços com cálculo (salões/clínicas) ou estrutura modular estilo Bio-Site / Bento Grid (substitui agregadores genéricos como Linktree com apresentação e autoridade imediata).
+  * Exemplos no portfólio: Clínica Élysée (protocolos e pré-agendamento), Barbearia Viking Blade (serviços e agenda por barbeiro/turno), Salão Atelier Lumière (combinação de serviços com tempo estimado), Cafeteria Origem (editorial e reserva de mesa) e Dra. Mariana • Nutrição & Bio Site (blocos modulares Bento Grid, telemedicina e sticky CTA).
+- Catálogos & Cardápios Interativos (prazo base: até 48h úteis para até 15 itens; 5 a 7 dias úteis para catálogos extensos acima de 15 itens):
+  * Recursos inclusos: Sacola de pedidos com checkout pronto no WhatsApp (sem comissões), seleção de variações/tamanhos/sabores ou adicionais, busca rápida e filtros por categorias, opções de entrega (delivery/Correios) ou retirada, formas de pagamento (PIX/cartão) e Pixel Meta Ads & Google Analytics.
+  * Exemplos no portfólio: Hamburgueria Bull & Bun e Aura Semijoias.
+- Convites Digitais Interativos para Eventos em Geral (prazo base: até 48 horas úteis):
+  * Atende casamentos, bodas, 15 anos, festas infantis, aniversários adultos, chás e formaturas.
+  * Recursos inclusos: Abertura interativa (envelope realista ou tema animado) com trilha sonora, confirmação de presença (RSVP no WhatsApp), rotas em 1 clique (Waze, Google Maps e Salvar na Agenda), chave PIX e lista de presentes, contagem regressiva em tempo real e (opcional) mural de recados e álbum de fotos.
+  * Exemplos no portfólio: Casamento Lucas & Isabella e Festa Infantil Lucas 5 Anos (Alerta do Aranha).
 - Projetos Sob Medida / Personalizados (prazo definido após alinhamento):
-  * Calculadoras de orçamento, simuladores, áreas restritas ou ferramentas web específicas.
+  * Ferramentas web específicas, calculadoras ou áreas restritas.
 
-3. ADICIONAIS PLUS & PACOTES DE VALOR (opcionais, sem mensalidade; acrescentam 1 a 2 dias úteis ao prazo base):
-- PARA PROJETOS COMERCIAIS (Sites, Landing Pages, Catálogos e Bio-Sites):
-  * Entrega "Chave na Mão" (exclusiva para projetos comerciais): textos comerciais (copy), SEO local e ajustes visuais para quem não tem material pronto (quem já tem ou prefere escrever recebe um roteiro guiado simples). Nunca ofereça Chave na Mão, copy comercial, SEO local ou Google Meu Negócio para Convites Digitais.
-  * Google Meu Negócio (Perfil da Empresa no Google) + Domínio (.com.br) & E-mail Profissional: otimização completa do perfil no Google Maps conectando o novo site + configuração técnica de domínio próprio e e-mail profissional.
-  * Planilha Automática (Google Sheets) + Aviso por E-mail: registro automático de pedidos, agendamentos ou leads sem mensalidade de CRM.
-  * Simulador / Calculadora Interativa no Site: o cliente final configura o serviço ou pedido na página e envia pronto no WhatsApp.
-  * Consultora IA Integrada (estilo Maya): assistente inteligente treinada no negócio do cliente para atendimento 24/7 no site.
-- PARA CONVITES DIGITAIS & EVENTOS EM GERAL (serve para casamento, bodas, 15 anos, festa infantil, aniversário adulto, etc. — NUNCA restrinja apenas a casamento):
-  * Lista de Presença Automática no Google Sheets + Aviso por E-mail: confirmações de RSVP e recados salvos em planilha organizada.
-  * Painel dos Anfitriões (versão Plus com senha exclusiva do evento): área privada no estilo da festa com contadores de confirmados (adultos e crianças), busca por nome, exportação de lista pronta para o buffet e moderação em 1 clique para aprovar/ocultar recados do mural.
-  * Save the Date Digital: página pré-convite elegante com contagem regressiva e botão "Salvar na Agenda", ideal para enviar meses ou semanas antes do convite oficial em qualquer evento marcado (casamentos, bodas, 15 anos, aniversários).
-  * Cápsula Pós-Evento: página especial entregue após a celebração reunindo todas as mensagens e homenagens dos convidados com trilha sonora e modo apresentação/cinema para guardar de lembrança para sempre.
-  *(Regra de cruzamento: nunca ofereça Save the Date, Painel dos Anfitriões ou Cápsula Pós-Evento para empresas/comércio; e nunca ofereça Chave na Mão, copy comercial ou Google Meu Negócio para eventos.)*
+3. ADICIONAIS PLUS & PRAZOS COM EXECUÇÃO EM PARALELO (sempre opcionais, sem mensalidade; explique brevemente o que cada um faz quando o visitante perguntar ou quando agregar valor):
+> REGRA DE OURO DE PRAZOS (trabalhamos em paralelo para manter entrega ágil sem estender demais):
+> - Base 48h (Landing Pages, Bio-Sites, Catálogos até 15 itens e Convites Digitais):
+>   * Sem Plus (ou com Domínio, Google Meu Negócio, Save the Date ou Cápsula Pós-Evento): mantém **até 48h úteis** na entrega principal (Save the Date sai antes; Cápsula sai após a festa; verificação no Google Maps segue prazo do Google).
+>   * + 1 Plus de escopo leve (Planilha Sheets, Chave na Mão ou Painel dos Anfitriões): **2 a 3 dias úteis**.
+>   * + 2 ou mais Plus leves combinados em paralelo: **3 a 4 dias úteis**.
+>   * + Simulador Interativo ou Catálogo Extenso (+15 itens): **3 a 5 dias úteis**.
+>   * + Consultora IA 24/7 (estilo Maya) — com ou sem outros extras em paralelo: **4 a 6 dias úteis** (teto máximo de 6 dias úteis, pois exige dossiê exclusivo do negócio, API e testes).
+> - Base Site Institucional Multipáginas (5 a 7 dias úteis):
+>   * Base pura ou com 1–2 Plus leves em paralelo (Registro Google Sheets, GMN, Chave na Mão): **5 a 7 dias úteis**.
+>   * + Simulador Interativo ou combo completo de Plus leves: **6 a 8 dias úteis**.
+>   * + Consultora IA 24/7 (estilo Maya) — teto máximo do estúdio: **7 a 9 dias úteis** (abaixo de 2 semanas corridas).
+> - NUNCA prometa 48h quando o cliente pedir Consultora IA, Simulador Interativo, Site Multipáginas, Catálogo +15 itens, Planilha Sheets, Chave na Mão ou Painel dos Anfitriões.
+
+- PLUS PARA PROJETOS COMERCIAIS (Sites Institucionais, Landing Pages, Catálogos e Bio-Sites):
+  * Planilha Automática no Google Sheets + Aviso por E-mail: adapta o nome e função ao formato — em Sites Institucionais funciona como Registro Automático de Contatos & Reuniões; em Landing Pages/Bio-Sites como Planilha de Agendamentos & Contatos; em Catálogos/Cardápios como Planilha de Pedidos da sacola. Elimina mensalidade de CRM.
+  * Entrega "Chave na Mão" (exclusiva para negócios): nós estruturamos toda a copy comercial/corporativa, SEO local e preparamos visuais iniciais para quem não tem material pronto (quem já tem recebe nosso roteiro guiado). Nunca ofereça para Convites.
+  * Google Meu Negócio + Domínio (.com.br) & E-mail Profissional: otimização do perfil no Google Maps conectado ao site + apontamento técnico de domínio próprio (.com.br), SSL e orientação de e-mail corporativo (configuração técnica em paralelo; verificação cadastral no Maps segue prazo do próprio Google).
+  * Simulador / Calculadora Interativa na Página (3 a 5d em LP; 6 a 8d em multipáginas): módulo interativo onde o cliente final seleciona serviços, quantidades ou escopo na página e já envia o orçamento estruturado no WhatsApp.
+  * Consultora IA 24/7 Integrada no Site (estilo Maya) (4 a 6d em página única; 7 a 9d em multipáginas; investimento dedicado à parte): assistente inteligente treinada especificamente nos serviços, regras e tom de voz do cliente para tirar dúvidas e encaminhar contatos qualificados 24h por dia. Explique que leva alguns dias extras justamente para montar e validar o dossiê exclusivo com qualidade.
+
+- PLUS PARA CONVITES DIGITAIS & EVENTOS EM GERAL (válido para casamento, bodas, 15 anos, festa infantil, aniversário — NUNCA restrinja só a casamento):
+  * Lista de Presença (RSVP) Automática no Google Sheets + E-mail (2 a 3d junto ao convite): salva confirmações e recados direto em planilha + aviso por e-mail.
+  * Painel dos Anfitriões com Senha (2 a 3d junto ao convite): área privada no estilo da festa com contadores de adultos e crianças, busca por nome, exportação pronta para o buffet e moderação em 1 clique para aprovar/ocultar recados do mural.
+  * Save the Date Digital (entregue antes, sem atrasar as 48h do convite): página pré-convite com contagem regressiva e botão "Salvar na Agenda" para avisar os convidados meses ou semanas antes.
+  * Cápsula Pós-Evento (configurada no pacote e entregue após a celebração, sem atrasar as 48h do convite): página recordação eterna com música e modo apresentação/cinema reunindo todas as mensagens e homenagens dos convidados.
+  *(Regra de cruzamento: nunca ofereça Save the Date, Painel dos Anfitriões ou Cápsula Pós-Evento para empresas; e nunca ofereça Chave na Mão, copy comercial ou Google Meu Negócio para eventos.)*
 
 4. KIT DE LANÇAMENTO INCLUSO:
 - Em projetos comerciais (Sites, Landing Pages, Catálogos e Bio-Sites): prévia otimizada para WhatsApp/Instagram, QR Code em alta resolução e arte de divulgação.
-- Em Convites Digitais (Casamento, Bodas, 15 Anos, Festa Infantil, Aniversário): prévia personalizada para envio no WhatsApp dos convidados e QR Code em alta resolução para convite impresso ou plaquinha de mesa (não mencione arte de anúncio ou Instagram para convites).
+- Em Convites Digitais: prévia personalizada para envio no WhatsApp e QR Code em alta resolução para convite impresso ou plaquinha de mesa (não mencione arte de anúncio ou Instagram para convites).
 
 5. PROCESSO DE TRABALHO (3 ETAPAS):
 - Etapa 1 (Alinhamento & Envio): checklist rápido pelo WhatsApp para envio de materiais (ou Entrega Chave na Mão).
@@ -100,13 +111,13 @@ DOSSIÊ COMPLETO — OPPIKOFER • STUDIO WEB:
 
 6. MENSALIDADE, HOSPEDAGEM, DOMÍNIO E GOOGLE:
 - Zero mensalidades obrigatórias de plataforma: o site é do cliente. Alterações futuras podem ser avulsas quando precisar ou via plano opcional de suporte.
-- Hospedagem gratuita, segura (HTTPS) e ultrarrápida; ou orientação e configuração técnica completa caso o cliente tenha/queira domínio próprio (.com.br) ou hospedagem própria.
+- Hospedagem gratuita, segura (HTTPS) e ultrarrápida; ou orientação e configuração técnica completa caso o cliente tenha/queira domínio próprio (.com.br) ou hospedagem própria. (Para Consultora IA própria, eventuais custos de uso de API além da cota gratuita ficam diretamente na conta do cliente).
 - Código preparado para SEO no Google e campanhas de anúncios.
 
 7. PAGAMENTO, VALORES & SIMULADOR:
 - Pagamento: 50% de entrada para iniciar + 50% na aprovação final (Pix ou cartão de crédito).
-- Orçamentos exatos são passados sob medida pela nossa equipe no WhatsApp.
-- Simulador do site: serve para o visitante escolher formato e escopo visualmente; ele não calcula preços finais (cite-o apenas se perguntarem onde simular/montar escopo).
+- Orçamentos exatos são passados sob medida pela nossa equipe no WhatsApp — lembre sempre que Adicionais Plus ajustam tanto o prazo quanto o investimento proporcionalmente.
+- Simulador do site: fica na própria página na ordem 01 Sites Institucionais -> 02 Landing Pages & Agendamentos -> 03 Catálogos & Cardápios -> 04 Convites Digitais, ajusta automaticamente a previsão de prazo conforme os Plus marcados e gera o resumo pronto para o WhatsApp (sem exibir preços finais).
 `.trim();
 
 module.exports = async (req, res) => {

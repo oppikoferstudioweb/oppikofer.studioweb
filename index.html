@@ -296,16 +296,48 @@
                 radial-gradient(circle at 15% 70%, rgba(6, 182, 212, 0.05) 0%, transparent 40%);
         }
 
-        /* MOLDURA E EFEITO SUSPENSO DO SMARTPHONE (APPLE STYLE) */
+        /* MOLDURA HARDWARE FLAGSHIP & EFEITO SUSPENSO DO SMARTPHONE */
         .floating-device {
             transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+            box-shadow:
+                0 22px 42px -14px rgba(15, 23, 42, 0.42),
+                0 8px 18px -8px rgba(15, 23, 42, 0.25),
+                inset 0 1px 0.5px rgba(255, 255, 255, 0.24);
+        }
+        /* Botões físicos laterais sutis (Power direita + Volume esquerda) */
+        .floating-device::before {
+            content: '';
+            position: absolute;
+            right: -3px;
+            top: 96px;
+            width: 2.5px;
+            height: 44px;
+            border-radius: 0 3px 3px 0;
+            background: linear-gradient(to bottom, #64748b, #334155);
+            pointer-events: none;
+        }
+        .floating-device::after {
+            content: '';
+            position: absolute;
+            left: -3px;
+            top: 78px;
+            width: 2.5px;
+            height: 28px;
+            border-radius: 3px 0 0 3px;
+            background: linear-gradient(to bottom, #64748b, #334155);
+            box-shadow: 0 36px 0 0 #475569;
+            pointer-events: none;
         }
         @media (hover: hover) {
             .group:hover .floating-device {
                 transform: translateY(-8px);
+                box-shadow:
+                    0 30px 54px -14px rgba(15, 23, 42, 0.45),
+                    0 12px 24px -8px rgba(29, 78, 216, 0.14),
+                    inset 0 1px 0.5px rgba(255, 255, 255, 0.3);
             }
             .group:hover .device-drop-shadow {
-                transform: scale(0.9) translateY(4px);
+                transform: scale(0.88) translateY(4px);
                 opacity: 0.35;
                 filter: blur(8px);
             }
@@ -601,31 +633,43 @@
                 </p>
             </div>
 
-            <!-- ABAS DE FILTRO MINIMALISTAS -->
-            <div class="w-full mb-7 sm:mb-10 border-b border-slate-300/70">
-                <div class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar">
-                    <button class="filter-pill touch-action active text-xs font-medium transition duration-200" data-filter="all">
+            <!-- ABAS DE FILTRO MINIMALISTAS (COM PISTA VISUAL DE ROLAGEM NO MOBILE) -->
+            <div class="w-full mb-7 sm:mb-10 border-b border-slate-300/70 relative">
+                <div id="portfolio-filters-scroll" class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar pr-8 sm:pr-0 scroll-smooth">
+                    <button class="filter-pill touch-action active text-xs font-medium transition duration-200 shrink-0" data-filter="all">
                         Todos (10)
                     </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200" data-filter="institucional">
+                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="institucional">
                         Institucional &amp; Escritórios
                     </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200" data-filter="saude">
+                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="saude">
                         Saúde &amp; Estética
                     </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200" data-filter="eventos">
+                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="eventos">
                         Convites &amp; Eventos
                     </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200" data-filter="gastronomia">
+                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="gastronomia">
                         Gastronomia
                     </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200" data-filter="servicos">
+                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="servicos">
                         Salões, Barbearia &amp; Serviços
                     </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200" data-filter="moda">
+                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="moda">
                         Moda &amp; Catálogo
                     </button>
                 </div>
+
+                <!-- Pista visual elegante de rolagem lateral dos filtros no mobile (somente seta sutil) -->
+                <button type="button" id="filter-scroll-hint-left" aria-label="Categorias anteriores" class="sm:hidden opacity-0 pointer-events-none absolute left-0 top-0 bottom-[1px] pr-3 pl-0.5 bg-gradient-to-r from-[#eef3f8] from-45% to-transparent flex items-center text-slate-600 hover:text-deep-cobalt transition-opacity duration-200 cursor-pointer z-10">
+                    <span class="w-6 h-6 rounded-full bg-white/95 border border-slate-300/80 shadow-sm flex items-center justify-center">
+                        <i class="fa-solid fa-chevron-left text-[9px]"></i>
+                    </span>
+                </button>
+                <button type="button" id="filter-scroll-hint-right" aria-label="Ver mais categorias" class="sm:hidden absolute right-0 top-0 bottom-[1px] pl-4 pr-0.5 bg-gradient-to-l from-[#eef3f8] from-50% to-transparent flex items-center text-deep-cobalt transition-opacity duration-200 cursor-pointer z-10">
+                    <span class="w-6 h-6 rounded-full bg-white/95 border border-blue-500/35 shadow-sm flex items-center justify-center">
+                        <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                    </span>
+                </button>
             </div>
 
             <!-- DICA VISUAL PARA MOBILE: FILTRO + ARRASTE PARA O LADO -->
@@ -634,21 +678,22 @@
                 <span id="mobile-model-count" class="text-[10px] bg-slate-200/80 px-2 py-0.5 rounded-full font-bold">10 Modelos</span>
             </div>
 
-            <!-- CARROSSEL TOUCH MOBILE / GRADE DESKTOP (CARD 100% CENTRALIZADO SEM SOBRA DO PRÓXIMO) -->
-            <div id="portfolio-carousel" class="flex overflow-x-auto sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 pb-4 sm:pb-0 snap-x snap-mandatory no-scrollbar w-full justify-items-stretch">
+            <!-- CARROSSEL TOUCH MOBILE / GRADE FLEX CENTRALIZADA DESKTOP -->
+            <div id="portfolio-carousel" class="flex flex-nowrap overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 sm:gap-8 pb-4 sm:pb-0 snap-x snap-mandatory no-scrollbar w-full">
 
                 <!-- CARD 1: CLÍNICA DE ESTÉTICA ÉLYSÉE -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:max-w-none bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="saude">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="saude">
                     <div>
                         <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
-                        <div class="relative py-6 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-6 flex flex-col items-center justify-center">
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
                             
-                            <!-- Celular Suspenso com Frame Realista -->
-                            <div class="floating-device w-[215px] bg-slate-950 p-2.5 rounded-[2.4rem] border-4 border-slate-900 shadow-2xl relative z-10">
-                                <div class="w-18 h-4 bg-slate-900 rounded-full mx-auto mb-2 flex items-center justify-center">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                            <!-- Celular Suspenso Flagship -->
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
                                 </div>
-                                <div class="aspect-[9/16] rounded-[1.7rem] overflow-hidden bg-slate-950 relative">
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-slate-950 relative ring-1 ring-white/10">
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/clinica-premium.jpeg" 
                                          alt="Projeto Clínica Élysée" 
@@ -669,29 +714,36 @@
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
                             Élysée • Dermatologia &amp; Longevidade
                         </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed font-normal">
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
                             Direção de arte editorial com catálogo modal interativo de protocolos corporais e faciais, e canal de triagem direto no WhatsApp.
                         </p>
                     </div>
 
-                    <a href="https://demo-clinica-premium.vercel.app/" target="_blank" 
-                       class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                        <span>Abrir Demonstração</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                    </a>
+                    <div>
+                        <a href="https://demo-clinica-premium.vercel.app/" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('landing', 'Élysée')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- CARD 9: VIANA & ALENCAR ADVOCACIA (INSTITUCIONAL MULTIPÁGINAS) -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:max-w-none bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="institucional">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="institucional">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
-                        <div class="relative py-6 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-6 flex flex-col items-center justify-center">
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
                             
-                            <div class="floating-device w-[215px] bg-slate-950 p-2.5 rounded-[2.4rem] border-4 border-slate-900 shadow-2xl relative z-10">
-                                <div class="w-18 h-4 bg-slate-900 rounded-full mx-auto mb-2 flex items-center justify-center">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
                                 </div>
-                                <div class="aspect-[9/16] rounded-[1.7rem] overflow-hidden bg-slate-900 relative">
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-slate-900 relative ring-1 ring-white/10">
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/advocacia-institucional.jpg" 
                                          alt="Projeto Viana & Alencar Advogados - Site Institucional Multipáginas" 
@@ -711,30 +763,37 @@
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
                             Viana &amp; Alencar • Advocacia
                         </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed font-normal">
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
                             Portal institucional multipáginas com triagem rápida no topo, atendimento multicanal (reunião online, presencial e recepção) e central de artigos.
                         </p>
                     </div>
 
-                    <a href="https://demo-advocacia-institucional.vercel.app" target="_blank" 
-                       class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                        <span>Abrir Demonstração</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                    </a>
+                    <div>
+                        <a href="https://demo-advocacia-institucional.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('institucional', 'Viana & Alencar')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- CARD 2: CONVITE DE CASAMENTO (LUCAS & ISABELLA) -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:max-w-none bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-rose-400/40 transition-all duration-300" data-category="eventos">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-rose-400/40 transition-all duration-300" data-category="eventos">
                     <div>
                         <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
-                        <div class="relative py-6 px-2 rounded-2xl bg-gradient-to-b from-rose-50/50 to-slate-100/90 border border-rose-200/50 mb-6 flex flex-col items-center justify-center">
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-rose-50/50 to-slate-100/90 border border-rose-200/50 mb-5 flex flex-col items-center justify-center">
                             
-                            <!-- Celular Suspenso com Frame Realista -->
-                            <div class="floating-device w-[215px] bg-slate-950 p-2.5 rounded-[2.4rem] border-4 border-slate-900 shadow-2xl relative z-10">
-                                <div class="w-18 h-4 bg-slate-900 rounded-full mx-auto mb-2 flex items-center justify-center">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                            <!-- Celular Suspenso Flagship -->
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
                                 </div>
-                                <div class="aspect-[9/16] rounded-[1.7rem] overflow-hidden bg-slate-950 relative">
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-slate-950 relative ring-1 ring-white/10">
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/casamento.jpeg" 
                                          alt="Convite Interativo de Casamento" 
@@ -758,30 +817,37 @@
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-rose-700 transition duration-200">
                             Lucas & Isabella • Casamento
                         </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed font-normal">
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
                             Convite interativo elegante com confirmação de presença (RSVP), trilha sonora com player, rota direta no Waze/Google Maps, lista de presentes e mural.
                         </p>
                     </div>
 
-                    <a href="https://demo-convite-casamento.vercel.app" target="_blank" 
-                       class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                        <span>Abrir Demonstração</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                    </a>
+                    <div>
+                        <a href="https://demo-convite-casamento.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('convite', 'Lucas & Isabella')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- CARD 3: CONVITE FESTA INFANTIL (LUCAS 5 ANOS) -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:max-w-none bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-blue-400/40 transition-all duration-300" data-category="eventos">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-blue-400/40 transition-all duration-300" data-category="eventos">
                     <div>
                         <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
-                        <div class="relative py-6 px-2 rounded-2xl bg-gradient-to-b from-blue-50/50 to-slate-100/90 border border-blue-200/50 mb-6 flex flex-col items-center justify-center">
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-blue-50/50 to-slate-100/90 border border-blue-200/50 mb-5 flex flex-col items-center justify-center">
                             
-                            <!-- Celular Suspenso com Frame Realista -->
-                            <div class="floating-device w-[215px] bg-slate-950 p-2.5 rounded-[2.4rem] border-4 border-slate-900 shadow-2xl relative z-10">
-                                <div class="w-18 h-4 bg-slate-900 rounded-full mx-auto mb-2 flex items-center justify-center">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                            <!-- Celular Suspenso Flagship -->
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
                                 </div>
-                                <div class="aspect-[9/16] rounded-[1.7rem] overflow-hidden bg-slate-950 relative">
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-slate-950 relative ring-1 ring-white/10">
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/festa-infantil.jpeg" 
                                          alt="Convite Interativo Festa Infantil" 
@@ -805,30 +871,37 @@
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-blue-700 transition duration-200">
                             Lucas 5 Anos • Alerta do Aranha
                         </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed font-normal">
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
                             Experiência temática em estilo HQ com álbum de fotos interativo em cards, contagem regressiva, RSVP, rota no GPS, dicas de presentes e mural de recados.
                         </p>
                     </div>
 
-                    <a href="https://demo-festa-infantil.vercel.app" target="_blank" 
-                       class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                        <span>Abrir Demonstração</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                    </a>
+                    <div>
+                        <a href="https://demo-festa-infantil.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('convite', 'Lucas 5 Anos')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- CARD 4: BARBEARIA VIKING -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:max-w-none bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos">
                     <div>
                         <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
-                        <div class="relative py-6 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-6 flex flex-col items-center justify-center">
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
                             
-                            <!-- Celular Suspenso com Frame Realista -->
-                            <div class="floating-device w-[215px] bg-slate-950 p-2.5 rounded-[2.4rem] border-4 border-slate-900 shadow-2xl relative z-10">
-                                <div class="w-18 h-4 bg-slate-900 rounded-full mx-auto mb-2 flex items-center justify-center">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                            <!-- Celular Suspenso Flagship -->
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
                                 </div>
-                                <div class="aspect-[9/16] rounded-[1.7rem] overflow-hidden bg-slate-950 relative">
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-slate-950 relative ring-1 ring-white/10">
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/barbearia-viking.jpeg" 
                                          alt="Projeto Barbearia Viking" 
@@ -849,29 +922,36 @@
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
                             Viking Blade Barber Club
                         </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed font-normal">
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
                             Agendamento formatado para WhatsApp com triagem interativa e catálogo visual de serviços em modo escuro.
                         </p>
                     </div>
 
-                    <a href="https://demo-barbearia-seven.vercel.app" target="_blank" 
-                       class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                        <span>Abrir Demonstração</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                    </a>
+                    <div>
+                        <a href="https://demo-barbearia-seven.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('landing', 'Viking Blade')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- CARD 10: ATELIER LUMIÈRE SALÃO DE BELEZA -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:max-w-none bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
-                        <div class="relative py-6 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-6 flex flex-col items-center justify-center">
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
                             
-                            <div class="floating-device w-[215px] bg-slate-950 p-2.5 rounded-[2.4rem] border-4 border-slate-900 shadow-2xl relative z-10">
-                                <div class="w-18 h-4 bg-slate-900 rounded-full mx-auto mb-2 flex items-center justify-center">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
                                 </div>
-                                <div class="aspect-[9/16] rounded-[1.7rem] overflow-hidden bg-stone-900 relative">
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-stone-900 relative ring-1 ring-white/10">
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/salao-beleza.jpg" 
                                          alt="Projeto Atelier Lumière - Salão de Beleza" 
@@ -891,29 +971,36 @@
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
                             Atelier Lumière • Salão de Beleza
                         </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed font-normal">
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
                             Menu interativo onde a cliente combina múltiplos serviços (cabelo, unhas, sobrancelhas), vê o tempo estimado e agenda direto no WhatsApp.
                         </p>
                     </div>
 
-                    <a href="https://demo-salao-beleza-lemon.vercel.app" target="_blank" 
-                       class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                        <span>Abrir Demonstração</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                    </a>
+                    <div>
+                        <a href="https://demo-salao-beleza-lemon.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('landing', 'Atelier Lumière')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- CARD 5: HAMBURGUERIA BULL & BUN -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:max-w-none bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="gastronomia">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="gastronomia">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
-                        <div class="relative py-6 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-6 flex flex-col items-center justify-center">
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
                             
-                            <div class="floating-device w-[215px] bg-slate-950 p-2.5 rounded-[2.4rem] border-4 border-slate-900 shadow-2xl relative z-10">
-                                <div class="w-18 h-4 bg-slate-900 rounded-full mx-auto mb-2 flex items-center justify-center">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
                                 </div>
-                                <div class="aspect-[9/16] rounded-[1.7rem] overflow-hidden bg-stone-100 relative">
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-stone-100 relative ring-1 ring-white/10">
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/hamb-bull.jpeg" 
                                          alt="Projeto Hamburgueria Bull & Bun" 
@@ -933,29 +1020,36 @@
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
                             Bull & Bun • Craft Burgers
                         </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed font-normal">
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
                             Cardápio horizontal no estilo aplicativo gourmet com carrinho dinâmico somando pedidos em tempo real.
                         </p>
                     </div>
 
-                    <a href="https://demo-hamburgueria-eight.vercel.app" target="_blank" 
-                       class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                        <span>Abrir Demonstração</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                    </a>
+                    <div>
+                        <a href="https://demo-hamburgueria-eight.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('catalogo', 'Bull & Bun')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- CARD 6: ORIGEM CAFÉ -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:max-w-none bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="gastronomia">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="gastronomia">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
-                        <div class="relative py-6 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-6 flex flex-col items-center justify-center">
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
                             
-                            <div class="floating-device w-[215px] bg-slate-950 p-2.5 rounded-[2.4rem] border-4 border-slate-900 shadow-2xl relative z-10">
-                                <div class="w-18 h-4 bg-slate-900 rounded-full mx-auto mb-2 flex items-center justify-center">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
                                 </div>
-                                <div class="aspect-[9/16] rounded-[1.7rem] overflow-hidden bg-stone-100 relative">
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-stone-100 relative ring-1 ring-white/10">
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/cafeteria.jpeg" 
                                          alt="Projeto Origem Café" 
@@ -975,29 +1069,36 @@
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
                             Origem • Café & Botânica
                         </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed font-normal">
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
                             Foco em visitação presencial com abas dinâmicas de cardápio e integração com rotas do Google Maps e Waze.
                         </p>
                     </div>
 
-                    <a href="https://demo-cafeteria-origem.vercel.app" target="_blank" 
-                       class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                        <span>Abrir Demonstração</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                    </a>
+                    <div>
+                        <a href="https://demo-cafeteria-origem.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('landing', 'Origem Café')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- CARD 8: CATÁLOGO SEMIJOIAS -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:max-w-none bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="moda">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="moda">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
-                        <div class="relative py-6 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-6 flex flex-col items-center justify-center">
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
                             
-                            <div class="floating-device w-[215px] bg-slate-950 p-2.5 rounded-[2.4rem] border-4 border-slate-900 shadow-2xl relative z-10">
-                                <div class="w-18 h-4 bg-slate-900 rounded-full mx-auto mb-2 flex items-center justify-center">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
                                 </div>
-                                <div class="aspect-[9/16] rounded-[1.7rem] overflow-hidden bg-stone-900 relative">
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-stone-900 relative ring-1 ring-white/10">
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/catalogo-biju.jpeg" 
                                          alt="Projeto Catálogo Semijoias" 
@@ -1017,29 +1118,36 @@
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
                             Aura • Semijoias & Acessórios
                         </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed font-normal">
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
                             Landing page e catálogo editorial com história da marca, escolha de banho (Ouro 18k / Prata 925), aro de anéis, bilhete de presente e sacola para WhatsApp.
                         </p>
                     </div>
 
-                    <a href="https://demo-catalogo-digital.vercel.app" target="_blank" 
-                       class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                        <span>Abrir Demonstração</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                    </a>
+                    <div>
+                        <a href="https://demo-catalogo-digital.vercel.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('catalogo', 'Aura Semijoias')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- CARD 7: DRA. MARIANA • NUTRIÇÃO & BIO SITE -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:max-w-none bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="saude">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="saude">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
-                        <div class="relative py-6 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-6 flex flex-col items-center justify-center">
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
                             
-                            <div class="floating-device w-[215px] bg-slate-950 p-2.5 rounded-[2.4rem] border-4 border-slate-900 shadow-2xl relative z-10">
-                                <div class="w-18 h-4 bg-slate-900 rounded-full mx-auto mb-2 flex items-center justify-center">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
                                 </div>
-                                <div class="aspect-[9/16] rounded-[1.7rem] overflow-hidden bg-slate-950 relative">
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-slate-950 relative ring-1 ring-white/10">
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/Bio-site-nutri.jpeg" 
                                          alt="Projeto Dra. Mariana Nutrição & Bio Site" 
@@ -1059,16 +1167,22 @@
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-deep-cobalt transition duration-200">
                             Dra. Mariana • Nutrição & Bio Site
                         </h3>
-                        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed font-normal">
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
                             Bio site em blocos modulares (Bento Grid) com autoridade imediata, prova social, agendamento de telemedicina e sticky CTA.
                         </p>
                     </div>
 
-                    <a href="https://demo-bio-site-nutri.netlify.app" target="_blank" 
-                       class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                        <span>Abrir Demonstração</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
-                    </a>
+                    <div>
+                        <a href="https://demo-bio-site-nutri.netlify.app" target="_blank" 
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Demonstração</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <button type="button" onclick="simularModelo('landing', 'Dra. Mariana')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                            <span>Simular projeto neste estilo</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
                 </div>
 
             </div>
@@ -1090,7 +1204,7 @@
             <div id="load-more-container" class="hidden sm:flex justify-center mt-8 mb-4">
                 <button id="load-more-btn" class="touch-action group px-8 py-3.5 rounded-full bg-white border border-slate-300 hover:border-slate-900 text-slate-800 font-bold text-xs sm:text-sm shadow-md hover:bg-slate-900 hover:text-white transition-all duration-300 flex items-center gap-2.5 active:scale-95 cursor-pointer">
                     <span class="w-2 h-2 rounded-full bg-deep-cobalt group-hover:bg-cyan-400 transition-colors"></span>
-                    <span id="load-more-text">Ver Mais Modelos (+2)</span>
+                    <span id="load-more-text">Ver Mais Modelos (+4)</span>
                     <i id="load-more-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300 group-hover:translate-y-0.5"></i>
                 </button>
             </div>
@@ -1239,7 +1353,7 @@
             <div class="min-w-0 lg:col-span-4 lg:sticky lg:top-28 reveal-up text-left">
                 <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-cyan-300/90 font-medium mb-3">
                     <span class="w-5 h-px bg-cyan-400/70"></span>
-                    <span>Orçamento Sob Medida</span>
+                    <span>03 · Orçamento Sob Medida</span>
                 </div>
                 <h2 class="text-2xl sm:text-4xl font-light text-white tracking-[-0.03em] leading-[1.15]">
                     Configure seu projeto <span class="font-editorial italic font-normal text-cyan-300">em um minuto.</span>
@@ -1293,31 +1407,31 @@
                 <!-- ETAPA 01: ESCOLHA DA SOLUÇÃO -->
                 <div id="wiz-step-1">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="simulador-solucoes">
-                        <button type="button" onclick="selecionarSolucao('landing', true)" id="solucao-landing" class="solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-cyan-400/60 bg-cyan-500/10 transition-all cursor-pointer">
+                        <button type="button" onclick="selecionarSolucao('institucional', true)" id="solucao-institucional" class="solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-cyan-400/60 bg-cyan-500/10 transition-all cursor-pointer">
                             <div class="flex items-center justify-between mb-1">
-                                <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-300">01 · Negócios</span>
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-300">01 · Corporativo</span>
                                 <i class="fa-solid fa-circle-check text-cyan-400 solucao-icon text-xs"></i>
                             </div>
+                            <h4 class="font-semibold text-white text-sm">Sites Institucionais</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Portais multipáginas para escritórios, advocacia e empresas.</p>
+                        </button>
+
+                        <button type="button" onclick="selecionarSolucao('landing', true)" id="solucao-landing" class="solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-cyan-400/35 transition-all cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">02 · Negócios</span>
+                                <i class="fa-regular fa-circle text-slate-500 solucao-icon text-xs"></i>
+                            </div>
                             <h4 class="font-semibold text-white text-sm">Landing Pages &amp; Agendamentos</h4>
-                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Clínicas, salões, barbearias, cafeterias e serviços locais.</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Clínicas, salões, barbearias, bio-sites e serviços locais.</p>
                         </button>
 
                         <button type="button" onclick="selecionarSolucao('catalogo', true)" id="solucao-catalogo" class="solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-cyan-400/35 transition-all cursor-pointer">
                             <div class="flex items-center justify-between mb-1">
-                                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">02 · Vendas</span>
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">03 · Vendas</span>
                                 <i class="fa-regular fa-circle text-slate-500 solucao-icon text-xs"></i>
                             </div>
                             <h4 class="font-semibold text-white text-sm">Catálogos &amp; Cardápios</h4>
                             <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Lojas, semijoias, delivery e pedidos direto no WhatsApp.</p>
-                        </button>
-
-                        <button type="button" onclick="selecionarSolucao('institucional', true)" id="solucao-institucional" class="solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-cyan-400/35 transition-all cursor-pointer">
-                            <div class="flex items-center justify-between mb-1">
-                                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">03 · Corporativo</span>
-                                <i class="fa-regular fa-circle text-slate-500 solucao-icon text-xs"></i>
-                            </div>
-                            <h4 class="font-semibold text-white text-sm">Sites Institucionais</h4>
-                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Portais multipáginas para escritórios, advocacia e empresas.</p>
                         </button>
 
                         <button type="button" onclick="selecionarSolucao('convite', true)" id="solucao-convite" class="solucao-btn text-left p-3.5 sm:p-4 rounded-xl border border-white/10 bg-slate-950/60 hover:border-cyan-400/35 transition-all cursor-pointer">
@@ -1461,7 +1575,7 @@
                 <div class="lg:col-span-7">
                     <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-cyan-300/90 font-medium mb-3">
                         <span class="w-5 h-px bg-cyan-400/70"></span>
-                        <span>03 · Processo Ágil &amp; Direto</span>
+                        <span>04 · Processo Ágil &amp; Direto</span>
                     </div>
                     <h2 class="text-2xl sm:text-4xl font-light text-white tracking-[-0.03em]">Como Tiramos sua Página do <span class="font-editorial italic font-normal text-cyan-300">Papel</span></h2>
                 </div>
@@ -1511,7 +1625,7 @@
             <div class="lg:col-span-4 reveal-up">
                 <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-cyan-300/90 font-medium mb-3">
                     <span class="w-5 h-px bg-cyan-400/70"></span>
-                    <span>Fundador &amp; Desenvolvedor</span>
+                    <span>05 · Fundador &amp; Desenvolvedor</span>
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-light text-white tracking-[-0.02em]">Wallace <span class="font-editorial italic font-normal text-cyan-300">Oppikofer</span></h2>
             </div>
@@ -1534,7 +1648,7 @@
             <div class="mb-12 reveal-up text-left">
                 <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-cyan-300/90 font-medium mb-3">
                     <span class="w-5 h-px bg-cyan-400/70"></span>
-                    <span>05 · Transparência Total</span>
+                    <span>06 · Transparência Total</span>
                 </div>
                 <h2 class="text-2xl sm:text-4xl font-light text-white tracking-[-0.03em]">Perguntas <span class="font-editorial italic font-normal text-cyan-300">Frequentes</span></h2>
                 <p class="text-slate-400 text-xs sm:text-sm mt-2 font-normal">Tudo o que você precisa saber sobre prazos, domínio, custos e funcionamento da sua página.</p>
@@ -1568,7 +1682,7 @@
                     </button>
                     <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-5 sm:px-6">
                         <p class="pb-5 sm:pb-6 text-xs sm:text-sm text-slate-300 font-normal leading-relaxed border-t border-white/5 pt-4">
-                            Nosso compromisso é de entrega expressa em <strong class="text-cyan-300 font-medium">até 48 horas úteis</strong> para landing pages, convites digitais e páginas diretas (contado após a aprovação do briefing e envio dos materiais essenciais). Já para <strong class="text-white font-medium">sites institucionais multipáginas</strong> ou catálogos mais extensos, o prazo dedicado é de <strong class="text-cyan-300 font-medium">5 a 7 dias úteis</strong>. Recursos Plus sob medida (como planilha automática, entrega Chave na Mão ou calculadora interativa) acrescentam 1 a 2 dias úteis ao prazo base.
+                            Nosso compromisso é de entrega expressa em <strong class="text-cyan-300 font-medium">até 48 horas úteis</strong> para landing pages, bio-sites, convites digitais e catálogos padrão de até 15 itens (contado após a aprovação do briefing e envio dos materiais essenciais). Já para <strong class="text-white font-medium">sites institucionais multipáginas</strong> ou catálogos extensos, o prazo base é de <strong class="text-cyan-300 font-medium">5 a 7 dias úteis</strong>. Trabalhamos em execução paralela: adicionais ágeis (como planilha automática, entrega Chave na Mão ou Painel dos Anfitriões) fecham entre <strong class="text-white font-medium">2 e 4 dias úteis</strong>; Simulador Interativo em <strong class="text-white font-medium">3 a 5 dias úteis</strong>; e projetos com <strong class="text-white font-medium">Consultora IA 24/7 exclusiva</strong> ficam prontos em <strong class="text-cyan-300 font-medium">4 a 6 dias úteis</strong> (página direta) ou <strong class="text-cyan-300 font-medium">7 a 9 dias úteis</strong> (site multipáginas).
                         </p>
                     </div>
                 </div>
@@ -1683,8 +1797,8 @@
                 <img src="Assets/imagens/logo-horiz-transp.png" alt="Oppikofer Studio Web" class="h-7 sm:h-8 w-auto opacity-90" onerror="this.style.display='none'">
             </div>
 
-            <!-- Link Limpo do Instagram Oficial -->
-            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8">
+            <!-- Link Limpo do Instagram Oficial (com margem direita no desktop para não colidir com a pílula da Maya IA) -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 sm:pr-48 lg:pr-56">
                 <a href="https://instagram.com/oppikofer_studioweb" target="_blank" rel="noopener noreferrer" 
                    class="touch-action inline-flex items-center gap-2 text-slate-300 hover:text-cyan-300 transition duration-200"
                    title="Siga no Instagram">
@@ -1774,14 +1888,14 @@
             let visibleCount = 0;
             let totalMatching = 0;
 
-            // Alternar estrutura entre Grade Vertical (PC em qualquer largura) e Carrossel Touch (Celular)
+            // Alternar estrutura entre Grade Centralizada (PC em qualquer largura) e Carrossel Touch (Celular)
             if (portfolioCarousel) {
                 if (isDesktop) {
-                    portfolioCarousel.classList.remove('flex', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'pb-4');
-                    portfolioCarousel.classList.add('grid', 'grid-cols-1');
+                    portfolioCarousel.classList.remove('flex-nowrap', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'pb-4');
+                    portfolioCarousel.classList.add('flex-wrap', 'justify-center', 'overflow-visible', 'pb-0');
                 } else {
-                    portfolioCarousel.classList.add('flex', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'pb-4');
-                    portfolioCarousel.classList.remove('grid', 'grid-cols-1');
+                    portfolioCarousel.classList.remove('flex-wrap', 'justify-center', 'overflow-visible', 'pb-0');
+                    portfolioCarousel.classList.add('flex-nowrap', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'pb-4');
                 }
             }
 
@@ -1878,20 +1992,55 @@
             });
         }
 
-        // Cliques nos filtros
+        // Cliques nos filtros + controle da pista de rolagem mobile
+        const filtersScrollEl = document.getElementById('portfolio-filters-scroll');
+        const filterHintLeft = document.getElementById('filter-scroll-hint-left');
+        const filterHintRight = document.getElementById('filter-scroll-hint-right');
+
+        function syncFilterScrollHints() {
+            if (!filtersScrollEl) return;
+            const maxLeft = filtersScrollEl.scrollWidth - filtersScrollEl.clientWidth;
+            const canScroll = maxLeft > 6;
+            if (filterHintLeft) {
+                const showLeft = canScroll && filtersScrollEl.scrollLeft > 8;
+                filterHintLeft.classList.toggle('opacity-0', !showLeft);
+                filterHintLeft.classList.toggle('pointer-events-none', !showLeft);
+            }
+            if (filterHintRight) {
+                const showRight = canScroll && filtersScrollEl.scrollLeft < (maxLeft - 8);
+                filterHintRight.classList.toggle('opacity-0', !showRight);
+                filterHintRight.classList.toggle('pointer-events-none', !showRight);
+            }
+        }
+
+        if (filtersScrollEl) {
+            filtersScrollEl.addEventListener('scroll', syncFilterScrollHints, { passive: true });
+            if (filterHintLeft) {
+                filterHintLeft.addEventListener('click', () => {
+                    filtersScrollEl.scrollBy({ left: -160, behavior: 'smooth' });
+                });
+            }
+            if (filterHintRight) {
+                filterHintRight.addEventListener('click', () => {
+                    filtersScrollEl.scrollBy({ left: 160, behavior: 'smooth' });
+                });
+            }
+            requestAnimationFrame(syncFilterScrollHints);
+        }
+
         filterPills.forEach(pill => {
             pill.addEventListener('click', () => {
-                filterPills.forEach(p => {
-                    p.classList.remove('bg-slate-900', 'text-white', 'active');
-                    p.classList.add('bg-white/95', 'lg:bg-transparent', 'text-slate-700', 'hover:bg-slate-100', 'hover:text-slate-900');
-                });
-                pill.classList.add('bg-slate-900', 'text-white', 'active');
-                pill.classList.remove('bg-white/95', 'lg:bg-transparent', 'text-slate-700', 'hover:bg-slate-100', 'hover:text-slate-900');
+                filterPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
 
                 currentFilter = pill.getAttribute('data-filter');
                 updatePortfolioView();
 
-                // No celular, ao trocar de categoria, reseta a rolagem suavemente para o 1º card
+                // No celular, centraliza suavemente a aba clicada na barra horizontal e reseta o carrossel para o 1º card
+                if (filtersScrollEl) {
+                    const targetLeft = Math.max(0, pill.offsetLeft - (filtersScrollEl.clientWidth / 2) + (pill.offsetWidth / 2));
+                    filtersScrollEl.scrollTo({ left: targetLeft, behavior: 'smooth' });
+                }
                 if (portfolioCarousel) {
                     portfolioCarousel.scrollTo({ left: 0, behavior: 'smooth' });
                 }
@@ -1902,7 +2051,30 @@
         updatePortfolioView();
         window.addEventListener('resize', () => {
             updatePortfolioView();
+            syncFilterScrollHints();
         });
+
+        function simularModelo(formato, nomeModelo) {
+            if (typeof selecionarSolucao === 'function') {
+                selecionarSolucao(formato, false);
+            }
+            if (typeof irPassoSimulador === 'function') {
+                irPassoSimulador(2, false);
+            }
+            trackStudioEvent('simular_do_card', { modelo: nomeModelo || formato, formato: formato });
+
+            const simEl = document.getElementById('simulador');
+            if (simEl) {
+                const headerEl = document.getElementById('main-header');
+                const offset = (headerEl ? headerEl.offsetHeight : 80) + 8;
+                const targetY = Math.max(0, Math.round(window.scrollY + simEl.getBoundingClientRect().top - offset));
+                if (typeof window.__irParaY === 'function') {
+                    window.__irParaY(targetY, 0.9);
+                } else {
+                    window.scrollTo({ top: targetY, behavior: 'smooth' });
+                }
+            }
+        }
 
         // 3. SINCRONIZAR NAVEGAÇÃO POR SETAS E ROLAGEM DO CARROSSEL MOBILE (< 1 / 10 >)
         const carousel = document.getElementById('portfolio-carousel');
@@ -1978,33 +2150,75 @@
         });
 
         // 5. SIMULADOR DE PROJETOS DINÂMICO POR NICHO
-        const PLUS_NEGOCIOS = [
+        const PLUS_INSTITUCIONAL = [
             {
-                label: 'Planilha Automática de Pedidos & Agendamentos',
-                desc: 'Registro no Google Sheets + aviso automático por e-mail, sem mensalidade de CRM.'
+                label: 'Registro Automático de Contatos & Reuniões (Google Sheets + E-mail)',
+                desc: 'Solicitações de atendimento e reuniões salvas automaticamente em planilha, sem mensalidade de CRM.'
             },
             {
-                label: 'Entrega "Chave na Mão" (Copy + SEO + Visuais)',
-                desc: 'Estruturação dos textos de venda, SEO local e visuais iniciais caso não tenha material pronto.'
+                label: 'Entrega "Chave na Mão" (Copy Corporativo, SEO & Visuais)',
+                desc: 'Redação institucional, SEO estruturado para o Google e visuais iniciais caso não tenha material pronto.'
             },
             {
-                label: 'Simulador / Calculadora Interativa no Site',
-                desc: 'Seu cliente configura o serviço ou orçamento na página e já envia pronto no seu WhatsApp.'
+                label: 'Google Meu Negócio + Domínio (.com.br) & E-mail Profissional',
+                desc: 'Otimização do perfil no Google Maps conectado ao site + configuração de domínio e e-mail corporativo.'
             },
             {
-                label: 'Google Meu Negócio + Domínio & E-mail Profissional',
-                desc: 'Otimização do perfil no Google Maps conectando seu site + domínio próprio (.com.br).'
+                label: 'Consultora IA 24/7 Integrada no Site (estilo Maya)',
+                desc: 'Assistente inteligente treinada nos seus serviços para tirar dúvidas e triar clientes antes do WhatsApp.'
+            }
+        ];
+
+        const PLUS_LANDING = [
+            {
+                label: 'Planilha Automática de Agendamentos & Contatos (Google Sheets + E-mail)',
+                desc: 'Pré-agendamentos e leads registrados automaticamente no Google Sheets + aviso por e-mail.'
+            },
+            {
+                label: 'Entrega "Chave na Mão" (Copy de Vendas, SEO Local & Visuais)',
+                desc: 'Textos focados em conversão, SEO local e visuais sob medida caso não tenha material pronto.'
+            },
+            {
+                label: 'Simulador / Calculadora Interativa na Página',
+                desc: 'Seu cliente configura o serviço ou orçamento na própria página e já envia tudo pronto no WhatsApp.'
+            },
+            {
+                label: 'Google Meu Negócio + Domínio (.com.br) & E-mail Profissional',
+                desc: 'Perfil otimizado no Google Maps conectando sua página + domínio próprio (.com.br) e e-mail.'
+            },
+            {
+                label: 'Consultora IA 24/7 Integrada na Página (estilo Maya)',
+                desc: 'Assistente inteligente treinada no seu negócio para responder dúvidas e qualificar interessados.'
+            }
+        ];
+
+        const PLUS_CATALOGO = [
+            {
+                label: 'Planilha Automática de Pedidos (Google Sheets + E-mail)',
+                desc: 'Pedidos finalizados na sacola salvos automaticamente no Google Sheets + aviso por e-mail.'
+            },
+            {
+                label: 'Entrega "Chave na Mão" (Descrições, SEO & Visuais de Produtos)',
+                desc: 'Textos persuasivos de itens/pratos, SEO local e preparação visual inicial para começar vendendo.'
+            },
+            {
+                label: 'Google Meu Negócio + Domínio (.com.br) & E-mail Profissional',
+                desc: 'Perfil otimizado no Google Maps conectado ao catálogo + domínio próprio (.com.br) e e-mail.'
+            },
+            {
+                label: 'Consultora IA / Atendente 24h Integrada (estilo Maya)',
+                desc: 'Assistente para ajudar o cliente a escolher variações, tamanhos ou sabores e fechar o pedido.'
             }
         ];
 
         const PLUS_CONVITE = [
             {
-                label: 'Lista de Presença Automática no Google Sheets',
-                desc: 'Confirmações de RSVP e recados salvos em planilha + aviso automático por e-mail.'
+                label: 'Lista de Presença Automática no Google Sheets + E-mail',
+                desc: 'Confirmações de RSVP e recados salvos em planilha organizada + aviso automático por e-mail.'
             },
             {
                 label: 'Painel dos Anfitriões (Busca, Buffet & Moderação)',
-                desc: 'Área protegida por senha com contadores (adultos/crianças), lista p/ buffet e aprovação de recados.'
+                desc: 'Área protegida por senha com contadores (adultos/crianças), exportação p/ buffet e aprovação de recados.'
             },
             {
                 label: 'Save the Date Digital (Pré-convite com Agenda)',
@@ -2017,35 +2231,35 @@
         ];
 
         const SOLUCOES_CONFIG = {
-            'convite': {
-                titulo: 'Convites Digitais Interativos',
-                nichoLabel: 'Nicho: Casamentos, Bodas, 15 Anos & Festas',
-                prazo: 'Em até 48 horas úteis*',
-                prazoObs: '*Inicia após aprovação do briefing e envio das fotos e dados do evento.',
+            'institucional': {
+                titulo: 'Sites Institucionais Multipáginas',
+                nichoLabel: 'Nicho: Escritórios, Advocacia & Empresas',
+                prazo: 'A partir de 5 a 7 dias úteis*',
+                prazoObs: '*Projetos corporativos completos com múltiplas páginas interligadas.',
                 adicionais: [
-                    { label: 'Confirmação de Presença (RSVP no WhatsApp)', checked: true },
-                    { label: 'Localização com 1 Clique (Waze & Google Maps)', checked: true },
-                    { label: 'Chave PIX & Lista de Presentes', checked: true },
-                    { label: 'Contagem Regressiva Interativa', checked: true },
-                    { label: 'Mural de Recados dos Convidados', checked: false },
-                    { label: 'Organização de Fotos & Textos do Evento', checked: false }
+                    { label: 'Estrutura Multipáginas (Início, Sobre, Áreas, Contato)', checked: true },
+                    { label: 'Atendimento Multicanal (Reunião Online, Presencial & WhatsApp)', checked: true },
+                    { label: 'Central de Artigos / Conteúdo com Busca e Filtros', checked: true },
+                    { label: 'SEO Estruturado para o Google & Pixel / Analytics', checked: true },
+                    { label: 'Localização e Mapa Integrado da Sede', checked: true },
+                    { label: 'Hospedagem Gratuita Segura (HTTPS) & Mobile-First', checked: true }
                 ],
-                plus: PLUS_CONVITE
+                plus: PLUS_INSTITUCIONAL
             },
             'landing': {
                 titulo: 'Landing Pages & Agendamentos',
-                nichoLabel: 'Nicho: Clínicas, Salões, Barbearias & Serviços',
+                nichoLabel: 'Nicho: Clínicas, Salões, Barbearias, Bio-Sites & Serviços',
                 prazo: 'Em até 48 horas úteis*',
                 prazoObs: '*Inicia após alinhamento de fotos, textos e público-alvo.',
                 adicionais: [
-                    { label: 'Agendamento Multi-Serviços (Salões / Barbearias)', checked: true },
-                    { label: 'Triagem de Pré-Atendimento no WhatsApp', checked: true },
-                    { label: 'Mapa Integrado & Horário de Funcionamento', checked: true },
-                    { label: 'Integração de Pixel (Meta Ads & Google)', checked: true },
-                    { label: 'FAQ Sanfona & Grade de Depoimentos', checked: true },
-                    { label: 'Otimização Extrema de Velocidade (PageSpeed 95+)', checked: true }
+                    { label: 'Agendamento / Reserva ou Triagem Direta no WhatsApp', checked: true },
+                    { label: 'Mapa Integrado, Rotas & Horário de Funcionamento', checked: true },
+                    { label: 'Integração de Pixel (Meta Ads) & Google Analytics', checked: true },
+                    { label: 'FAQ Sanfona, Prova Social & Velocidade Extrema (PageSpeed 95+)', checked: true },
+                    { label: 'Combinação Multi-Serviços com Cálculo (Salões / Clínicas)', checked: false },
+                    { label: 'Estrutura Modular de Autoridade (estilo Bio-Site / Bento)', checked: false }
                 ],
-                plus: PLUS_NEGOCIOS
+                plus: PLUS_LANDING
             },
             'catalogo': {
                 titulo: 'Catálogos & Cardápios Virtuais',
@@ -2054,28 +2268,28 @@
                 prazoObs: '*Para catálogos ou cardápios padrão com até 15 itens. Volumes maiores sob consulta.',
                 adicionais: [
                     { label: 'Sacola de Pedidos com Checkout no WhatsApp', checked: true },
-                    { label: 'Seleção de Variações, Acabamentos ou Tamanhos', checked: true },
-                    { label: 'Seção História da Marca + Busca Rápida', checked: true },
+                    { label: 'Variações, Tamanhos, Sabores ou Adicionais por Item', checked: true },
+                    { label: 'Busca Rápida & Filtros por Categorias da Loja/Cardápio', checked: true },
                     { label: 'Opção de Entrega (Delivery/Correios) ou Retirada', checked: true },
-                    { label: 'Forma de Pagamento (PIX, Cartão, Combinar)', checked: true },
-                    { label: 'Filtros por Categorias da Loja/Cardápio', checked: true }
+                    { label: 'Formas de Pagamento (PIX, Cartão, Combinar)', checked: true },
+                    { label: 'Integração de Pixel (Meta Ads) & Google Analytics', checked: true }
                 ],
-                plus: PLUS_NEGOCIOS
+                plus: PLUS_CATALOGO
             },
-            'institucional': {
-                titulo: 'Sites Institucionais Multipáginas',
-                nichoLabel: 'Nicho: Escritórios, Advocacia & Empresas',
-                prazo: 'A partir de 5 a 7 dias úteis*',
-                prazoObs: '*Projetos corporativos completos com múltiplas páginas interligadas.',
+            'convite': {
+                titulo: 'Convites Digitais Interativos',
+                nichoLabel: 'Nicho: Casamentos, Bodas, 15 Anos & Festas',
+                prazo: 'Em até 48 horas úteis*',
+                prazoObs: '*Inicia após aprovação do briefing e envio das fotos e dados do evento.',
                 adicionais: [
-                    { label: 'Estrutura Multipáginas (Início, Sobre, Áreas, Contato)', checked: true },
-                    { label: 'Triagem de Reunião (Online, Presencial ou E-mail)', checked: true },
-                    { label: 'Central de Artigos / Conteúdo com Busca', checked: true },
-                    { label: 'SEO Estruturado para o Google', checked: true },
-                    { label: 'Localização e Mapa Integrado da Sede', checked: true },
-                    { label: 'Design Adaptado para Celular e Desktop', checked: true }
+                    { label: 'Abertura Interativa (Envelope / Tema) & Trilha Sonora', checked: true },
+                    { label: 'Confirmação de Presença (RSVP no WhatsApp)', checked: true },
+                    { label: 'Localização com 1 Clique (Waze, Google Maps & Agenda)', checked: true },
+                    { label: 'Chave PIX & Lista de Presentes Interativa', checked: true },
+                    { label: 'Contagem Regressiva em Tempo Real', checked: true },
+                    { label: 'Mural de Recados & Álbum de Fotos dos Convidados', checked: false }
                 ],
-                plus: PLUS_NEGOCIOS
+                plus: PLUS_CONVITE
             },
             'outro': {
                 titulo: 'Projeto Sob Medida / Outro Formato',
@@ -2087,7 +2301,7 @@
             }
         };
 
-        let solucaoAtual = 'landing';
+        let solucaoAtual = 'institucional';
         let solucaoInicializada = false;
         let passoSimuladorAtual = 1;
         let adicionaisSelecionados = new Set();
@@ -2428,6 +2642,82 @@
             atualizarResumoSimulador();
         }
 
+        function calcularPrazoSimulador(chave, listaPlus) {
+            const config = SOLUCOES_CONFIG[chave];
+            if (!config) return { texto: 'A definir após alinhamento*', obsExtra: '' };
+            if (chave === 'outro') return { texto: config.prazo, obsExtra: '' };
+
+            if (!listaPlus || listaPlus.length === 0) {
+                return { texto: config.prazo, obsExtra: '' };
+            }
+
+            let levesEscopo = 0;
+            let temIA = false;
+            let temSimulador = false;
+            let temGMN = false;
+            let temSaveDate = false;
+            let temCapsula = false;
+
+            listaPlus.forEach(nome => {
+                if (nome.includes('Consultora IA')) {
+                    temIA = true;
+                } else if (nome.includes('Simulador') || nome.includes('Calculadora')) {
+                    temSimulador = true;
+                } else if (nome.includes('Save the Date')) {
+                    temSaveDate = true;
+                } else if (nome.includes('Cápsula Pós-Evento')) {
+                    temCapsula = true;
+                } else if (nome.includes('Google Meu Negócio')) {
+                    temGMN = true;
+                } else {
+                    // Planilha / Registro Google Sheets, Chave na Mão, Painel dos Anfitriões
+                    levesEscopo++;
+                }
+            });
+
+            let texto = config.prazo;
+
+            if (chave === 'institucional') {
+                if (temIA) {
+                    texto = '7 a 9 dias úteis*';
+                } else if (temSimulador || levesEscopo >= 3) {
+                    texto = '6 a 8 dias úteis*';
+                } else {
+                    texto = '5 a 7 dias úteis*';
+                }
+            } else {
+                // Base 48h (Landing Pages, Catálogos <=15 itens, Convites Digitais)
+                if (temIA) {
+                    texto = '4 a 6 dias úteis*';
+                } else if (temSimulador) {
+                    texto = '3 a 5 dias úteis*';
+                } else if (levesEscopo >= 2) {
+                    texto = '3 a 4 dias úteis*';
+                } else if (levesEscopo === 1) {
+                    texto = '2 a 3 dias úteis*';
+                } else {
+                    // Apenas GMN, Save the Date ou Cápsula não atrasam as 48h da página principal
+                    texto = config.prazo;
+                }
+            }
+
+            const notas = [];
+            if (temIA) {
+                notas.push('Execução paralela: inclui levantamento exclusivo do dossiê da sua Consultora IA + API e testes.');
+            } else if (temSimulador) {
+                notas.push('Execução paralela: inclui lógica personalizada da calculadora/simulador na página.');
+            } else if (levesEscopo > 0 && chave === 'institucional') {
+                notas.push('Adicionais leves executados em paralelo dentro do prazo institucional.');
+            } else if (levesEscopo > 0) {
+                notas.push('Adicionais executados em paralelo para manter entrega ágil.');
+            }
+            if (temGMN) notas.push('Configuração do Google Meu Negócio imediata; verificação no Maps segue o prazo do próprio Google.');
+            if (temSaveDate) notas.push('O Save the Date é entregue antes para pré-divulgação.');
+            if (temCapsula) notas.push('A Cápsula Pós-Evento é publicada após a celebração com os recados dos convidados.');
+
+            return { texto, obsExtra: notas.join(' ') };
+        }
+
         function atualizarResumoSimulador() {
             const config = SOLUCOES_CONFIG[solucaoAtual];
             if (!config) return;
@@ -2440,6 +2730,7 @@
 
             const listaArray = Array.from(adicionaisSelecionados);
             const listaPlus = Array.from(plusSelecionados);
+            const prazoInfo = calcularPrazoSimulador(solucaoAtual, listaPlus);
 
             if (tituloEl) tituloEl.textContent = config.titulo;
             if (kitTextoEl) {
@@ -2447,10 +2738,10 @@
                     ? 'Bônus incluso: <strong class="text-white font-medium">Kit de Lançamento</strong> (prévia personalizada no WhatsApp e QR Code em alta).'
                     : 'Bônus incluso: <strong class="text-white font-medium">Kit de Lançamento</strong> (prévia WhatsApp, QR Code em alta e arte de divulgação).';
             }
-            if (prazoEl) prazoEl.innerHTML = `<i class="fa-solid fa-bolt text-amber-400 text-sm"></i> <span>${config.prazo}</span>`;
+            if (prazoEl) prazoEl.innerHTML = `<i class="fa-solid fa-bolt text-amber-400 text-sm"></i> <span>${prazoInfo.texto}</span>`;
             if (prazoObsEl) {
-                prazoObsEl.textContent = listaPlus.length > 0
-                    ? `${config.prazoObs} Recursos Plus selecionados acrescentam 1 a 2 dias úteis ao prazo base.`
+                prazoObsEl.textContent = prazoInfo.obsExtra
+                    ? `${config.prazoObs} ${prazoInfo.obsExtra}`
                     : config.prazoObs;
             }
 
@@ -2488,7 +2779,7 @@
                 linhasMensagem.push(`👤 *Nome / Empresa:* ${nomeCliente}`);
             }
             linhasMensagem.push(`📌 *Solução Escolhida:* ${config.titulo}`);
-            linhasMensagem.push(`⏱️ *Previsão de Entrega:* ${config.prazo}${listaPlus.length > 0 ? ' (+1 a 2 dias úteis pelos Plus)' : ''}`);
+            linhasMensagem.push(`⏱️ *Previsão de Entrega:* ${prazoInfo.texto}`);
             linhasMensagem.push('━━━━━━━━━━━━━━━━━━━━━━');
 
             if (solucaoAtual === 'outro') {
@@ -2522,8 +2813,8 @@
             }
         }
 
-        // Inicializar Simulador na carga
-        selecionarSolucao('landing');
+        // Inicializar Simulador na carga (Sites Institucionais em 1º lugar)
+        selecionarSolucao('institucional');
 
         // 6. CONTROLE UNIFICADO DO CABEÇALHO FIXO, MENU MOBILE FLUTUANTE E ROLAGEM DE ÂNCORAS
         const mainHeader = document.getElementById('main-header');
@@ -2740,49 +3031,49 @@
                 gsap.ticker.lagSmoothing(0);
             }
 
-            // B. Reveals calibrados e contidos (estilo editorial minimalista)
+            // B. Reveals calibrados e rápidos (estilo editorial minimalista sem cards esmaecidos no scroll)
             gsap.utils.toArray('.reveal-up').forEach((el) => {
                 gsap.from(el, {
-                    y: 20,
+                    y: 12,
                     opacity: 0,
-                    duration: 0.65,
+                    duration: 0.42,
                     ease: 'power3.out',
                     clearProps: 'transform,opacity',
                     scrollTrigger: {
                         trigger: el,
-                        start: 'top 86%',
+                        start: 'top 94%',
                         once: true,
                     }
                 });
             });
 
-            // B2. Cards do Portfólio (Stagger em grade no Desktop, bloco único no Carrossel Mobile)
+            // B2. Cards do Portfólio (Stagger ágil no Desktop, bloco único no Carrossel Mobile)
             const mm = gsap.matchMedia();
             mm.add('(min-width: 640px)', () => {
                 gsap.from('.portfolio-item', {
-                    y: 22,
+                    y: 14,
                     opacity: 0,
-                    duration: 0.65,
-                    stagger: 0.08,
+                    duration: 0.38,
+                    stagger: 0.045,
                     ease: 'power3.out',
                     clearProps: 'transform,opacity',
                     scrollTrigger: {
                         trigger: '#portfolio-carousel',
-                        start: 'top 84%',
+                        start: 'top 94%',
                         once: true,
                     }
                 });
             });
             mm.add('(max-width: 639px)', () => {
                 gsap.from('#portfolio-carousel', {
-                    y: 18,
+                    y: 12,
                     opacity: 0,
-                    duration: 0.6,
+                    duration: 0.35,
                     ease: 'power3.out',
                     clearProps: 'transform,opacity',
                     scrollTrigger: {
                         trigger: '#portfolio-carousel',
-                        start: 'top 86%',
+                        start: 'top 95%',
                         once: true,
                     }
                 });
