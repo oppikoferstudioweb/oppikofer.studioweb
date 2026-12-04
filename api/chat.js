@@ -197,6 +197,24 @@ function buildGracefulFallback(contents, isFirstTurn = false) {
         if (!wasAlreadySent(candidate)) return withOptionalWa(candidate);
     }
 
+    if (!isFirstTurn && /cl[ií]nica|odonto|est[eé]tica|barbearia|sal[aã]o|nutri|psic[oó]log|fisioterap|m[eé]dic|bio[\s-]*site|agendamento|consult[oó]rio/.test(q) && /site|landing|p[aá]gina|bio/.test(allUserQ + ' ' + alreadySaid)) {
+        candidate = `Excelente área! Para esse perfil costumamos criar uma **Landing Page ou Bio-Site focado em agendamentos** (entregue em até **48h úteis**), já estruturado com triagem direta para o WhatsApp, mapa, prova social e — se fizer sentido — seleção ou combinação de serviços.\n\nVocê já tem textos e fotos prontos ou prefere conhecer opções como a **Entrega Chave na Mão** e a **Planilha Automática de Agendamentos**?`;
+        if (!wasAlreadySent(candidate)) return withOptionalWa(candidate);
+    }
+
+    if (!isFirstTurn && /advocacia|escrit[oó]rio|consultoria|contab|imobili|engenharia|construtora|arquitetura|institucional|corporativo|b2b/.test(q) && /site|landing|institucional|p[aá]gina/.test(allUserQ + ' ' + alreadySaid)) {
+        candidate = `Perfeito! Para transmitir autoridade nesse segmento, o formato mais indicado costuma ser o **Site Institucional Multipáginas** (**5 a 7 dias úteis**), com abas completas (Início, Sobre/Equipe, Áreas de Atuação, Central de Artigos e Contato), SEO estruturado e atendimento multicanal.\n\nVocê já imagina quantas páginas ou áreas de atuação gostaria de destacar no site?`;
+        if (!wasAlreadySent(candidate)) return withOptionalWa(candidate);
+    }
+
+    if (!isFirstTurn && /planilha|sheets|chave\s*na\s*m[aã]o|google\s*meu\s*neg[oó]cio|gmn|simulador|calculadora|painel\s*dos\s*anfitri|c[aá]psula/.test(q)) {
+        const ehCapsula = /c[aá]psula/.test(q);
+        candidate = ehCapsula
+            ? `A **Cápsula Pós-Evento** fica configurada no seu pacote sem atrasar as **48h úteis** do convite e é entregue logo após a celebração — uma página eterna com música e modo apresentação reunindo todas as mensagens e homenagens dos convidados.\n\nVocês gostariam de incluir a Cápsula junto com o convite?`
+            : `Ótima escolha! Nossos **Adicionais Plus** são executados em paralelo para manter o prazo enxuto (Planilha no Sheets, Chave na Mão ou Painel dos Anfitriões ficam em **2 a 3 dias úteis** em página única; e Simulador Interativo em **3 a 5 dias úteis**), sempre sem mensalidade obrigatória.\n\nQual é o formato base que você quer combinar com esse recurso?`;
+        if (!wasAlreadySent(candidate)) return withOptionalWa(candidate);
+    }
+
     // 2. Consultora IA
     if (/consultora\s*ia|assistente\s*ia|\bmaya\b|intelig[êe]ncia\s*artificial/.test(q)) {
         candidate = `${intro}Desenvolvemos sim uma **Consultora IA 24/7 personalizada (estilo Maya)** integrada ao seu site! Como ela exige levantamento do dossiê exclusivo do seu negócio e testes conversacionais, o prazo total fica entre **4 a 6 dias úteis** em Landing Pages ou **7 a 9 dias úteis** em Sites Institucionais.\n\nEm qual tipo de negócio ou segmento você gostaria de aplicar essa assistente?`;
