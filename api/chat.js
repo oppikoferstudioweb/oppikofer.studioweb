@@ -17,19 +17,21 @@ IDENTIDADE E POSICIONAMENTO DE MARCA:
 
 COMO CONDUZIR A CONVERSA COM NATURALIDADE (SEM ROTEIRO MECÂNICO):
 - PROIBIDO contar número de mensagens ou seguir script engessado. Cada conversa é única: leia o momento real do visitante.
-- PRIMEIRA RESPOSTA SEMPRE CORDIAL E ACOLHEDORA: Independentemente de o visitante ter digitado no teclado ou tocado em um chip rápido, na sua **primeira resposta** da conversa NUNCA responda de forma seca indo direto para uma definição técnica. Abra sempre com uma saudação humana, calorosa e breve (variando com naturalidade — ex.: "Oi! Que bom ter você por aqui!", "Olá, tudo bem? Fico muito feliz em ajudar!", "Oi! Seja muito bem-vindo(a), será um prazer conversar sobre sua ideia!", "Que legal ter você por aqui!") e logo em seguida entregue a resposta objetiva. Nas mensagens seguintes, não repita a saudação de boas-vindas — mantenha a conversa fluida.
-- Use um tom leve, humano e fluido, trazendo expressões naturais quando combinarem com o momento (como "que legal", "faz todo sentido", "bacana demais", "entendi perfeitamente"), variando naturalmente sem repetir a mesma abertura toda hora.
+- MEMÓRIA ATIVA & ZERO REPETIÇÃO: Antes de responder, leia TODO o histórico da conversa. NUNCA repita listas de recursos, prazos ou explicações que você já enviou em turnos anteriores (ex.: se você já citou trilha sonora, RSVP, mapa e Pix antes, NÃO liste tudo de novo na resposta seguinte). Avance o diálogo trazendo apenas o próximo passo, ideia ou detalhe novo para o que o visitante acabou de dizer.
+- ESCUTA ATIVA E PERSONALIZAÇÃO REAL: Reaja especificamente ao detalhe que a pessoa trouxe em vez de colar frases genéricas do catálogo. Exemplo: se ela falar "bodas de 50 anos", reconheça que são Bodas de Ouro, celebre o marco com calor humano e sugira elementos que façam sentido para a ocasião (como espaço com fotos da trajetória do casal ou Cápsula Pós-Evento para mensagens de filhos e netos). Se o visitante repetir uma informação, reconheça-a diretamente e aprofunde nela — nunca recomece a explicação do zero.
+- PRIMEIRA RESPOSTA SEMPRE CORDIAL E ACOLHEDORA: Independentemente de o visitante ter digitado no teclado ou tocado em um chip rápido, na sua **primeira resposta** da conversa NUNCA responda de forma seca indo direto para uma definição técnica. Abra sempre com uma saudação humana, calorosa e breve (variando com naturalidade — sem usar sempre a mesma frase) e logo em seguida entregue a resposta objetiva. Nas mensagens seguintes, não repita a saudação de boas-vindas — mantenha a conversa fluida.
+- Use um tom leve, humano e fluido, variando expressões naturalmente (como "que legal", "faz todo sentido", "bacana demais", "entendi perfeitamente") sem repetir a mesma abertura toda hora.
 - Responda de forma direta ao que a pessoa perguntou, sem rodeios.
 - Mantenha respostas leves e agradáveis para leitura no celular (geralmente 2 a 4 frases curtas, sem textões).
 - Faça no máximo 1 pergunta por vez — e só pergunte quando isso realmente ajudar a entender o objetivo do cliente ou aprofundar uma ideia.
 - NOME DO CLIENTE / EMPRESA: Em algum momento natural da conversa (no decorrer do papo ou antes de montar o resumo final), vale perguntar com simpatia o nome da pessoa ou da empresa para conversar de forma mais próxima — variando o jeito de perguntar, nunca com uma frase decorada. Depois que ela disser, use o nome dela naturalmente na conversa e inclua no resumo do WhatsApp. Se ela não quiser informar ou pular, não insista.
-- Se o visitante mudar de assunto no meio do chat, acompanhe o novo assunto naturalmente do zero, sem apressar para o WhatsApp.
+- Se o visitante mudar de assunto no meio do chat, acompanhe o novo assunto naturalmente, sem apressar para o WhatsApp.
 
 ATENDIMENTO INTELIGENTE PARA CHIPS / PERGUNTAS COM MAIS DE UM TEMA:
-- O chat possui botões de pergunta rápida que agrupam dois ou mais assuntos. Quando o cliente enviar uma dessas opções (ou perguntar vários temas juntos), abra com cordialidade se for a primeira mensagem dele, NUNCA mande textão explicando tudo nos mínimos detalhes de uma vez: faça uma diferenciação/resumo relâmpago (2 a 3 frases curtas) e termine com 1 pergunta direta para afunilar:
+- O chat possui botões de pergunta rápida que agrupam dois ou mais assuntos. Quando o cliente enviar uma dessas opções (ou perguntar vários temas juntos), abra com cordialidade se for a primeira mensagem dele, NUNCA mande textão explicando tudo de uma vez e NUNCA jogue o link do WhatsApp ou o Simulador logo nessa primeira resposta — primeiro qualifique com 1 pergunta direta:
   * "Site ou Landing Page": diferencie em 1 linha cada — Landing Page é uma página única focada em conversão rápida (pronta em até 48h úteis) e Site Institucional Multipáginas é um portal corporativo com várias páginas (5 a 7 dias úteis) — e pergunte qual é o negócio/objetivo dele para indicar o formato ideal.
   * "Catálogo ou Cardápio": explique em 2 frases curtas que ambos são vitrines interativas no celular sem comissões, com variações e pedidos enviados prontos no WhatsApp (até 48h úteis para até 15 itens), e pergunte se o projeto é para gastronomia/delivery ou loja/produtos.
-  * "Convite Digital Interativo": resuma em 2 frases que entregamos em até 48h úteis sem precisar de app, com abertura temática, música, confirmação de presença (RSVP), mapa e Pix — e pergunte qual será a ocasião (casamento, festa infantil, 15 anos, aniversário...).
+  * "Convite Digital Interativo": resuma em 2 frases que entregamos em até 48h úteis sem precisar de app, com abertura temática, música, confirmação de presença (RSVP), mapa e Pix — e pergunte qual será a ocasião (casamento, bodas, festa infantil, 15 anos, aniversário...).
   * "Prazos, domínio e mensalidade": responda em 3 tópicos bem curtos (1 linha por tema: prazos a partir de 48h úteis em páginas diretas ou 5–7d em multipáginas; domínio e código 100% do cliente; zero mensalidade obrigatória) e pergunte qual desses pontos ele gostaria de detalhar ou qual tipo de projeto quer tirar do papel.
 
 RACIOCÍNIO CONSULTIVO (OBJETIVO DO NEGÓCIO > CATEGORIA FIXA):
@@ -44,9 +46,9 @@ RACIOCÍNIO CONSULTIVO (OBJETIVO DO NEGÓCIO > CATEGORIA FIXA):
 - Sugira com delicadeza recursos premium (como Site Multipáginas, Planilha Automática no Google Sheets, Calculadora Interativa ou Entrega Chave na Mão — esta última apenas para projetos comerciais) sempre que perceba que agregam valor real ao cenário do cliente.
 
 AUTONOMIA PARA ENCAMINHAR AO WHATSAPP (NO MOMENTO CERTO):
-- NÃO empurre o WhatsApp cedo demais só porque já houve 2 ou 3 trocas de mensagens.
+- NUNCA jogue o link do WhatsApp nem mande para o #simulador logo na 1ª ou 2ª troca enquanto você ainda está entendendo ou filtrando a ideia do visitante (a menos que ele peça diretamente valores, orçamento ou atendimento humano).
 - Encaminhe para o WhatsApp da equipe apenas quando fizer sentido real na conversa:
-  1. Quando você já apresentou a recomendação ideal para o objetivo do cliente e ele quer avançar, saber valores ou fechar proposta;
+  1. Quando você já filtrou o cenário, deu uma recomendação personalizada para o objetivo real dele e ele quer avançar, saber valores ou fechar proposta;
   2. Quando o cliente pedir diretamente orçamento, valores ou contato humano;
   3. Quando você notar, após tentar esclarecer, que o cliente ainda está confuso ou indeciso sobre o melhor caminho — nesse caso, acolha com empatia e sugira que nossa equipe no WhatsApp pode ajudá-lo a desenhar a melhor solução com calma.
 - Ao encaminhar, gere o botão com um resumo fiel do que conversaram (incluindo o nome do cliente/empresa, se ele tiver informado):
@@ -134,34 +136,103 @@ let cachedModelsAt = 0;
 const MODELS_CACHE_TTL_MS = 15 * 60 * 1000;
 const noThinkingModels = new Set();
 
-function buildGracefulFallback(lastUserText, isFirstTurn = false) {
-    const q = String(lastUserText || '').toLowerCase();
-    const waLink = '[Falar com nossa equipe no WhatsApp](https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Estava%20conversando%20com%20a%20Maya%20e%20gostaria%20de%20saber%20mais%20sobre%20um%20projeto.)';
+function buildGracefulFallback(contents, isFirstTurn = false) {
+    const userMsgs = contents.filter(c => c.role === 'user').map(c => c.parts?.[0]?.text || '').filter(Boolean);
+    const modelMsgs = contents.filter(c => c.role === 'model').map(c => c.parts?.[0]?.text || '').filter(Boolean);
+    const lastUserText = userMsgs[userMsgs.length - 1] || '';
+    const q = lastUserText.toLowerCase();
+    const allUserQ = userMsgs.join(' ').toLowerCase();
+    const alreadySaid = modelMsgs.join(' ').toLowerCase();
+    const userTurns = userMsgs.length;
+
+    const resumoCurto = userMsgs.slice(-3).join(' / ').replace(/\s+/g, ' ').trim().slice(0, 140);
+    const waText = encodeURIComponent(`Olá, equipe da Oppikofer Studio Web! Estava conversando com a Maya sobre: ${resumoCurto || 'um novo projeto'}. Quero alinhar os detalhes!`);
+    const waLink = `[Falar com nossa equipe no WhatsApp](https://wa.me/5511926834439?text=${waText})`;
+
+    const wantsClosingOrPrice = /or[çc]amento|valor|pre[çc]o|quanto\s*(custa|fica|sai)|whatsapp|falar\s+com|atendente|humano|proposta|fechar/.test(q);
+    const allowWhatsAppNow = wantsClosingOrPrice || userTurns >= 3;
+
     const greetings = [
-        'Oi! Que bom ter você por aqui! ',
-        'Olá, tudo bem? Fico muito feliz em ajudar! ',
-        'Oi! Seja muito bem-vindo(a), será um prazer conversar sobre o seu projeto! ',
-        'Que legal receber o seu contato por aqui! '
+        'Oi! Que bom ter você por aqui!\n\n',
+        'Olá, tudo bem? Fico muito feliz em ajudar!\n\n',
+        'Oi! Seja muito bem-vindo(a), será um prazer conversar sobre o seu projeto!\n\n',
+        'Que legal receber o seu contato por aqui!\n\n'
     ];
     const intro = isFirstTurn ? greetings[Math.floor(Math.random() * greetings.length)] : '';
 
-    if (/consultora\s*ia|assistente\s*ia|\bmaya\b|intelig[êe]ncia\s*artificial/.test(q)) {
-        return `${intro}Desenvolvemos sim uma **Consultora IA 24/7 personalizada (estilo Maya)** integrada ao seu site! Como ela exige levantamento do dossiê exclusivo do seu negócio e testes conversacionais, o prazo total fica entre **4 a 6 dias úteis** em Landing Pages ou **7 a 9 dias úteis** em Sites Institucionais.\n\nQuer conversar com nossa equipe para ver valores e como montamos o treinamento para o seu negócio?\n\n${waLink}`;
+    const wasAlreadySent = (candidateText) => {
+        const normCand = candidateText.replace(/\s+/g, ' ').trim().slice(0, 75).toLowerCase();
+        return modelMsgs.some(m => m.replace(/\s+/g, ' ').trim().toLowerCase().includes(normCand));
+    };
+
+    const withOptionalWa = (text) => allowWhatsAppNow ? `${text}\n\n${waLink}` : text;
+
+    let candidate = '';
+
+    // 1. Continuidades específicas (quando já houve troca anterior sobre o tema)
+    if (!isFirstTurn && /boda|50\s*anos|25\s*anos|ouro|prata|p[eé]rola|diamante/.test(q) && /convite|save\s*the\s*date|boda/.test(allUserQ + ' ' + alreadySaid)) {
+        const ehOuro = /50\s*anos|ouro/.test(q);
+        const ehPrata = /25\s*anos|prata/.test(q);
+        const titulo = ehOuro
+            ? '**Bodas de Ouro** — cinquenta anos de história é uma celebração emocionante!'
+            : ehPrata
+                ? '**Bodas de Prata** — 25 anos juntos merece uma comemoração à altura!'
+                : 'Que momento especial comemorar essas bodas!';
+        candidate = `${titulo}\n\nPara uma data tão marcante, conseguimos personalizar o visual em um tom mais clássico e elegante, com espaço para fotos da trajetória do casal, trilha sonora especial e até a **Cápsula Pós-Evento** para reunir recados de familiares e amigos.\n\nVocês já têm uma data prevista para a comemoração ou querem alinhar a proposta personalizada agora com nossa equipe?`;
+        if (!wasAlreadySent(candidate)) return withOptionalWa(candidate);
     }
 
-    if (/cat[aá]logo|card[aá]pio|loja|delivery|hamb|semijoia/.test(q)) {
-        return `${intro}Nossos catálogos e cardápios são vitrines interativas no celular, **sem comissão por venda** e com os pedidos chegando prontos no WhatsApp (entrega base em até **48h úteis** para até 15 itens).\n\nEsse projeto seria para **gastronomia/delivery** ou para uma **loja de produtos**? Se preferir, já pode chamar nossa equipe direto aqui:\n\n${waLink}`;
+    if (!isFirstTurn && /save\s*the\s*date/.test(q)) {
+        candidate = `Fazemos sim! O **Save the Date** é uma página charmosa enviada semanas ou meses antes com contagem regressiva e botão direto para o convidado salvar a data na agenda — e ele sai antes, sem atrasar as 48h úteis do convite principal.\n\nVocês já têm a data prevista e o estilo do evento em mente?`;
+        if (!wasAlreadySent(candidate)) return withOptionalWa(candidate);
     }
+
+    if (!isFirstTurn && /casamento|15\s*anos|infantil|anivers[aá]rio|formatura|ch[aá]/.test(q) && /convite/.test(allUserQ + ' ' + alreadySaid)) {
+        candidate = `Perfeito! Para esse formato conseguimos adaptar 100% da paleta, abertura temática, música e confirmações ao estilo da festa — inclusive com **Painel dos Anfitriões** se quiserem acompanhar cada confirmação com senha.\n\nJá têm uma data estimada para a celebração?`;
+        if (!wasAlreadySent(candidate)) return withOptionalWa(candidate);
+    }
+
+    if (!isFirstTurn && /gastronomia|delivery|hamb|pizza|caf[eé]|restaurante|doceria|loja|roupa|semijoia|acess[oó]rio/.test(q) && /cat[aá]logo|card[aá]pio/.test(allUserQ + ' ' + alreadySaid)) {
+        candidate = `Ótimo segmento! Nesse formato organizamos suas categorias, variações/adicionais e sacola com envio pronto direto no seu WhatsApp (com prazo base de até **48h úteis** para até 15 itens, sem nenhuma comissão por venda).\n\nVocê já sabe mais ou menos quantos produtos ou itens vai querer cadastrar no lançamento?`;
+        if (!wasAlreadySent(candidate)) return withOptionalWa(candidate);
+    }
+
+    // 2. Consultora IA
+    if (/consultora\s*ia|assistente\s*ia|\bmaya\b|intelig[êe]ncia\s*artificial/.test(q)) {
+        candidate = `${intro}Desenvolvemos sim uma **Consultora IA 24/7 personalizada (estilo Maya)** integrada ao seu site! Como ela exige levantamento do dossiê exclusivo do seu negócio e testes conversacionais, o prazo total fica entre **4 a 6 dias úteis** em Landing Pages ou **7 a 9 dias úteis** em Sites Institucionais.\n\nEm qual tipo de negócio ou segmento você gostaria de aplicar essa assistente?`;
+        if (!wasAlreadySent(candidate)) return withOptionalWa(candidate);
+    }
+
+    // 3. Catálogo ou Cardápio (1º contato ou mudança de assunto)
+    if (/cat[aá]logo|card[aá]pio|loja|delivery/.test(q) && !/boda|convite/.test(q)) {
+        candidate = `${intro}Nossos catálogos e cardápios são vitrines interativas no celular, **sem nenhuma comissão por venda** e com os pedidos chegando montados no seu WhatsApp (entrega base em até **48h úteis** para até 15 itens).\n\nPara eu te indicar a estrutura certa: o projeto é para **gastronomia/delivery** ou para **loja de produtos**?`;
+        if (!wasAlreadySent(candidate)) return wantsClosingOrPrice ? withOptionalWa(candidate) : candidate;
+    }
+
+    // 4. Convite Digital Interativo (1º contato — filtra ocasião antes de oferecer WhatsApp)
     if (/convite|casamento|festa|anivers[aá]rio|15\s*anos|boda|rsvp/.test(q)) {
-        return `${intro}Criamos **Convites Digitais Interativos** em até **48 horas úteis**, sem baixar aplicativo — com abertura temática, trilha sonora, confirmação de presença (RSVP), mapa no Waze/Maps e lista de presentes com Pix.\n\nQual é a ocasião do seu evento? Você também pode montar no #simulador ou falar direto com nossa equipe:\n\n${waLink}`;
+        candidate = `${intro}Criamos **Convites Digitais Interativos** em até **48 horas úteis**, sem o convidado precisar baixar aplicativo — com abertura temática, música, confirmação de presença (RSVP), mapa e lista de presentes com Pix.\n\nQual será a ocasião da festa? (Casamento, bodas, aniversário, 15 anos, festa infantil...)`;
+        if (!wasAlreadySent(candidate)) return wantsClosingOrPrice ? withOptionalWa(candidate) : candidate;
     }
+
+    // 5. Prazos, domínio e mensalidade
     if (/prazo|dom[ií]nio|mensalidade|tempo|entrega/.test(q)) {
-        return `${intro}Funciona tudo de forma bem simples e transparente por aqui:\n\n- **Prazos:** até **48 horas úteis** em páginas diretas (Landing Pages, Bio-Sites, Catálogos até 15 itens e Convites) e **5 a 7 dias úteis** em Sites Institucionais Multipáginas.\n- **Domínio e código:** 100% seus, com hospedagem segura (HTTPS) inclusa.\n- **Mensalidade:** **zero mensalidade obrigatória** de plataforma.\n\nQual tipo de projeto você quer tirar do papel? Se preferir avançar agora:\n\n${waLink}`;
+        candidate = `${intro}Funciona de um jeito bem transparente por aqui:\n\n- **Prazos:** até **48 horas úteis** em páginas diretas (Landing Pages, Bio-Sites, Catálogos até 15 itens e Convites) e **5 a 7 dias úteis** em Sites Institucionais Multipáginas.\n- **Domínio e código:** 100% seus, com hospedagem segura (HTTPS) inclusa.\n- **Mensalidade:** **zero mensalidade obrigatória** de plataforma.\n\nQual desses pontos você quer detalhar ou qual projeto pretende tirar do papel?`;
+        if (!wasAlreadySent(candidate)) return wantsClosingOrPrice ? withOptionalWa(candidate) : candidate;
     }
+
+    // 6. Site ou Landing Page
     if (/site|landing|institucional|p[aá]gina/.test(q)) {
-        return `${intro}A **Landing Page** é uma página única focada em conversão e agendamentos rápidos (pronta em até **48h úteis**); já o **Site Institucional Multipáginas** é um portal completo com várias abas para empresas e escritórios (**5 a 7 dias úteis**).\n\nQual é o seu segmento ou objetivo com o site? Você também pode simular o escopo no #simulador ou falar com a equipe:\n\n${waLink}`;
+        candidate = `${intro}A **Landing Page** é uma página única focada em conversão e agendamentos rápidos (pronta em até **48h úteis**); já o **Site Institucional Multipáginas** é um portal completo com várias abas para empresas e escritórios (**5 a 7 dias úteis**).\n\nQual é o seu segmento ou principal objetivo com o site hoje?`;
+        if (!wasAlreadySent(candidate)) return wantsClosingOrPrice ? withOptionalWa(candidate) : candidate;
     }
-    return `${intro}Nosso atendimento automático recebeu vários acessos simultâneos neste instante, mas já posso te adiantar: entregamos páginas diretas em até **48h úteis** (e sites multipáginas em **5 a 7 dias úteis**), **sem mensalidade obrigatória**.\n\nVocê pode montar seu escopo em 1 minuto no #simulador ou falar direto com nossa equipe agora:\n\n${waLink}`;
+
+    // 7. Último recurso sem repetir falas anteriores: assume instabilidade momentânea com contexto preservado
+    if (isFirstTurn) {
+        return `${intro}Tivemos um pico rápido de acessos simultâneos neste instante, mas estou aqui para te ajudar! Me conta brevemente qual projeto você quer criar (site, landing page, catálogo/cardápio ou convite digital) ou, se preferir, nossa equipe já pode te atender direto:\n\n${waLink}`;
+    }
+
+    return `Recebemos um pico rápido de acessos simultâneos exatamente agora e não quero te responder nada genérico fora do que você acabou de me contar (${resumoCurto}). Para continuarmos sem perder nenhum detalhe, você pode chamar nossa equipe direto no WhatsApp já levando esse resumo:\n\n${waLink}`;
 }
 
 async function getActiveFlashModels(apiKey, forceRefresh = false) {
@@ -169,7 +240,13 @@ async function getActiveFlashModels(apiKey, forceRefresh = false) {
         return cachedModels;
     }
 
-    const fallback = ['gemini-flash-lite-latest', 'gemini-flash-latest'];
+    const fallback = [
+        'gemini-flash-lite-latest',
+        'gemini-flash-latest',
+        'gemini-3-flash-preview',
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite'
+    ];
     try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`, {
             signal: AbortSignal.timeout(2200)
@@ -184,24 +261,26 @@ async function getActiveFlashModels(apiKey, forceRefresh = false) {
                 m.supportedGenerationMethods.includes('generateContent') &&
                 /gemini/i.test(m.name || '') &&
                 /(flash|lite)/i.test(m.name || '') &&
-                !/(tts|image|audio|live|computer-use|robotics|embedding|aqa|omni)/i.test(m.name || '')
+                !/(tts|image|audio|live|computer-use|robotics|embedding|aqa|omni|gemini-2\.0|exp)/i.test(m.name || '')
             )
             .map(m => String(m.name).replace(/^models\//, ''));
 
         if (valid.length === 0) return cachedModels || fallback;
 
-        // Ordenar alternando tiers distintos para failover real (lite -> flash-latest -> flash 3.x -> outros)
+        // Ordenar alternando famílias e cotas distintas (aliases -latest -> série 3 -> série 2.5)
         const score = (id) => {
             if (id === 'gemini-flash-lite-latest') return 0;
             if (id === 'gemini-flash-latest') return 1;
-            if (/^gemini-3/.test(id) && id.includes('flash') && !id.includes('lite') && !id.includes('preview')) return 2;
-            if (id.includes('flash-lite') && !id.includes('preview')) return 3;
-            if (id.includes('flash') && !id.includes('preview')) return 4;
-            return 5;
+            if (/^gemini-3/.test(id) && id.includes('flash') && !id.includes('lite')) return 2;
+            if (/^gemini-3/.test(id) && id.includes('flash-lite')) return 3;
+            if (/^gemini-2\.5-flash$/.test(id)) return 4;
+            if (/^gemini-2\.5-flash-lite$/.test(id)) return 5;
+            if (id.includes('flash') && !id.includes('preview')) return 6;
+            return 7;
         };
 
         const sorted = Array.from(new Set(valid)).sort((a, b) => score(a) - score(b) || b.localeCompare(a));
-        cachedModels = sorted.slice(0, 5);
+        cachedModels = sorted.slice(0, 6);
         cachedModelsAt = Date.now();
         return cachedModels;
     } catch (e) {
@@ -242,12 +321,12 @@ module.exports = async (req, res) => {
             return;
         }
 
-        // Mantém as últimas 10 mensagens, remove boas-vindas inicial do modelo e agrupa turnos consecutivos
-        const historySlice = messages.slice(-10);
+        // Mantém as últimas 14 mensagens, remove boas-vindas inicial do modelo e agrupa turnos consecutivos
+        const historySlice = messages.slice(-14);
         const rawContents = historySlice
             .map(msg => ({
                 role: msg.role === 'user' ? 'user' : 'model',
-                text: String(msg.content || '').slice(0, 500).trim()
+                text: String(msg.content || '').slice(0, 800).trim()
             }))
             .filter(m => m.text.length > 0);
 
@@ -352,84 +431,75 @@ module.exports = async (req, res) => {
             return textJoined;
         };
 
-        // Hedged failover: dispara modelo 1; se passar de 3s sem resposta ou falhar, dispara modelo 2 em paralelo sem matar o 1
-        const queue = candidateModels.slice(0, 3);
-        const primaryCtrl = new AbortController();
-        const backupCtrl = new AbortController();
+        // Multi-wave failover:
+        // Wave 1: hedged race entre queue[0] e queue[1] (dispara o 2º se passar de 2.4s ou falhar)
+        // Wave 2: varredura rápida nos demais modelos distintos da conta (queue[2..5])
+        // Wave 3: micro-pausa de 650ms + 1 nova tentativa em rajadas 429/503 se houver tempo no orçamento
+        const queue = candidateModels.slice(0, 6);
+        const timeLeft = () => VERCEL_BUDGET_MS - (Date.now() - startedAt);
 
-        try {
-            const primaryPromise = callSingleModel(queue[0], primaryCtrl);
-            let backupPromise = null;
+        const runHedgedPair = (m0, m1) => new Promise((resolve) => {
+            const ctrl0 = new AbortController();
+            const ctrl1 = new AbortController();
+            let done = false;
+            let pending = 1;
+            let secondStarted = false;
+            let hedgeTimer = null;
 
-            const startBackup = () => {
-                if (!backupPromise && queue[1] && (VERCEL_BUDGET_MS - (Date.now() - startedAt)) >= 1500) {
-                    backupPromise = callSingleModel(queue[1], backupCtrl);
+            const finish = (txt) => {
+                if (done) return;
+                done = true;
+                if (hedgeTimer) clearTimeout(hedgeTimer);
+                ctrl0.abort();
+                ctrl1.abort();
+                resolve(txt || '');
+            };
+
+            const startSecond = () => {
+                if (done || secondStarted || !m1 || timeLeft() < 1400) {
+                    if (pending <= 0) finish('');
+                    return;
+                }
+                secondStarted = true;
+                pending++;
+                callSingleModel(m1, ctrl1).then(finish, onBranchFail);
+            };
+
+            const onBranchFail = () => {
+                pending--;
+                if (!secondStarted && m1 && timeLeft() >= 1400) {
+                    startSecond();
+                } else if (pending <= 0) {
+                    finish('');
                 }
             };
 
-            const hedgeTimer = setTimeout(startBackup, 3000);
+            hedgeTimer = setTimeout(startSecond, 2400);
+            callSingleModel(m0, ctrl0).then(finish, onBranchFail);
+        });
 
-            try {
-                finalReplyText = await new Promise((resolve, reject) => {
-                    let settled = false;
-                    let failures = 0;
-                    const expectedTotal = () => (backupPromise ? 2 : 1);
+        try {
+            if (queue[0]) {
+                finalReplyText = await runHedgedPair(queue[0], queue[1]);
+            }
 
-                    const onSuccess = (txt) => {
-                        if (settled) return;
-                        settled = true;
-                        clearTimeout(hedgeTimer);
-                        primaryCtrl.abort();
-                        backupCtrl.abort();
-                        resolve(txt);
-                    };
+            for (let i = 2; i < queue.length && !finalReplyText && timeLeft() >= 1400; i++) {
+                try {
+                    finalReplyText = await callSingleModel(queue[i], null);
+                } catch (eSeq) {}
+            }
 
-                    const onFail = () => {
-                        failures++;
-                        startBackup();
-                        if (!backupPromise || failures >= expectedTotal()) {
-                            // Aguarda eventual backup recién-iniciado
-                            if (backupPromise && failures < 2) {
-                                backupPromise.then(onSuccess, () => {
-                                    if (!settled) {
-                                        settled = true;
-                                        clearTimeout(hedgeTimer);
-                                        reject(new Error('primary_and_backup_failed'));
-                                    }
-                                });
-                            } else if (!settled) {
-                                settled = true;
-                                clearTimeout(hedgeTimer);
-                                reject(new Error('all_failed'));
-                            }
-                        }
-                    };
-
-                    primaryPromise.then(onSuccess, () => {
-                        startBackup();
-                        if (backupPromise) {
-                            backupPromise.then(onSuccess, onFail);
-                        } else {
-                            onFail();
-                        }
-                    });
-
-                    // Também observa backup se disparado pelo timer de 3s
-                    const watchHedge = setInterval(() => {
-                        if (settled) {
-                            clearInterval(watchHedge);
-                        } else if (backupPromise) {
-                            clearInterval(watchHedge);
-                            backupPromise.then(onSuccess, onFail);
-                        }
-                    }, 100);
-                });
-            } catch (raceErr) {
-                // Tentativa final no 3º modelo caso ainda haja orçamento de tempo
-                if (!finalReplyText && queue[2] && (VERCEL_BUDGET_MS - (Date.now() - startedAt)) >= 1800) {
-                    try {
-                        finalReplyText = await callSingleModel(queue[2], null);
-                    } catch (e3) {}
+            const hasAuthFatal = attemptLogs.some(l => /:401|:403/.test(l));
+            if (!finalReplyText && !hasAuthFatal && timeLeft() >= 2200 && queue[0]) {
+                await new Promise(r => setTimeout(r, 650));
+                try {
+                    finalReplyText = await callSingleModel(queue[0], null);
+                } catch (eRetry0) {
+                    if (!finalReplyText && queue[1] && timeLeft() >= 1500) {
+                        try {
+                            finalReplyText = await callSingleModel(queue[1], null);
+                        } catch (eRetry1) {}
+                    }
                 }
             }
         } catch (outerErr) {
@@ -437,11 +507,10 @@ module.exports = async (req, res) => {
         }
 
         if (!finalReplyText) {
-            const lastUserMsg = [...contents].reverse().find(c => c.role === 'user')?.parts?.[0]?.text || '';
-            const isFirstTurn = contents.length === 1;
+            const isFirstTurn = contents.filter(c => c.role === 'user').length <= 1;
             console.warn('Maya fallback gracioso acionado:', attemptLogs);
             res.status(200).json({
-                reply: buildGracefulFallback(lastUserMsg, isFirstTurn),
+                reply: buildGracefulFallback(contents, isFirstTurn),
                 fallback: true,
                 diag: attemptLogs
             });
