@@ -1807,6 +1807,9 @@
                 </a>
 
                 <p class="text-[11px] text-slate-500">© 2026 Oppikofer • Studio Web. Todos os direitos reservados.</p>
+                <button type="button" onclick="abrirPreferenciasCookies()" class="text-[11px] text-slate-500 hover:text-cyan-300 underline underline-offset-4 transition cursor-pointer">
+                    Preferências de Cookies
+                </button>
             </div>
         </div>
     </footer>
@@ -3216,14 +3219,51 @@
     </div>
 
     <script>
+        let cookieAutoHideTimer = null;
+
+        function ocultarBannerCookies() {
+            if (cookieAutoHideTimer) {
+                clearTimeout(cookieAutoHideTimer);
+                cookieAutoHideTimer = null;
+            }
+            const banner = document.getElementById('cookie-consent-banner');
+            if (!banner || banner.classList.contains('hidden')) return;
+            banner.classList.add('opacity-0', 'translate-y-3');
+            setTimeout(() => banner.classList.add('hidden'), 300);
+        }
+
+        function abrirPreferenciasCookies() {
+            const banner = document.getElementById('cookie-consent-banner');
+            if (!banner) return;
+            banner.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                banner.classList.remove('opacity-0', 'translate-y-3');
+            });
+        }
+
         (function initCookieBanner() {
             const banner = document.getElementById('cookie-consent-banner');
             if (!banner || localStorage.getItem('oppikofer_cookie_consent')) return;
+
             setTimeout(() => {
+                if (localStorage.getItem('oppikofer_cookie_consent') || mayaBalaoVisivel) return;
                 banner.classList.remove('hidden');
                 requestAnimationFrame(() => {
                     banner.classList.remove('opacity-0', 'translate-y-3');
                 });
+
+                // No mobile, recolhe visualmente após 9.5s ou >25% de scroll para não competir com o balão da Maya (sem alterar o consentimento)
+                if (window.innerWidth < 640) {
+                    cookieAutoHideTimer = setTimeout(ocultarBannerCookies, 9500);
+                    const onCookieScroll = () => {
+                        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                        if ((window.scrollY / maxScroll) >= 0.25) {
+                            ocultarBannerCookies();
+                            window.removeEventListener('scroll', onCookieScroll);
+                        }
+                    };
+                    window.addEventListener('scroll', onCookieScroll, { passive: true });
+                }
             }, 900);
         })();
 
@@ -3232,14 +3272,7 @@
             if (typeof window.fbq === 'function') {
                 window.fbq('consent', status === 'accepted' ? 'grant' : 'revoke');
             }
-            const banner = document.getElementById('cookie-consent-banner');
-            if (banner) {
-                banner.classList.add('opacity-0', 'translate-y-3');
-                setTimeout(() => banner.classList.add('hidden'), 300);
-            }
-            if (window.innerWidth < 640 && typeof mostrarBalaoMaya === 'function' && window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight) >= 0.45) {
-                setTimeout(mostrarBalaoMaya, 650);
-            }
+            ocultarBannerCookies();
         }
     </script>
 
@@ -3400,7 +3433,14 @@
         let historicoConversaIA = [];
         let aguardandoRespostaIA = false;
 
-        const MENSAGEM_BOAS_VINDAS = "Olá! Sou a **Maya**, consultora digital do **Oppikofer • Studio Web**.\n\nMe conte sobre o seu negócio ou evento — eu te indico a solução ideal (com entregas expressas em até 48h úteis) e tiro suas dúvidas sobre nossos formatos e processos.\n\nO que você tem em mente hoje?";
+        const MENSAGEM_BOAS_VINDAS = "Olá! Sou a **Maya**, consultora digital do **Oppikofer • Studio Web**.\n\nMe conte sobre o seu negócio ou evento — eu te indico a solução ideal e tiro suas dúvidas sobre nossos formatos, prazos e processos.\n\nPor onde prefere começar?";
+
+        const CHIPS_PERGUNTAS_MAYA = [
+            'Site ou Landing Page',
+            'Catálogo ou Cardápio',
+            'Convite Digital Interativo',
+            'Prazos, domínio e mensalidade'
+        ];
 
         function getChatElements() {
             return {
@@ -3527,6 +3567,24 @@
                 el.messages.appendChild(msgEl);
             });
 
+            // Chips de pergunta rápida exibidos apenas no início da conversa (antes do 1º envio do visitante)
+            if (historicoConversaIA.length === 1 && historicoConversaIA[0].role === 'model' && !aguardandoRespostaIA) {
+                const chipsWrap = document.createElement('div');
+                chipsWrap.id = 'ai-chat-quick-replies';
+                chipsWrap.className = 'flex flex-wrap gap-2 pt-1';
+
+                CHIPS_PERGUNTAS_MAYA.forEach((label) => {
+                    const chipBtn = document.createElement('button');
+                    chipBtn.type = 'button';
+                    chipBtn.className = 'touch-action text-left px-3 py-1.5 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 text-cyan-200 hover:text-white text-[11px] sm:text-xs font-medium transition active:scale-95 cursor-pointer';
+                    chipBtn.textContent = label;
+                    chipBtn.addEventListener('click', () => enviarPerguntaRapidaIA(label));
+                    chipsWrap.appendChild(chipBtn);
+                });
+
+                el.messages.appendChild(chipsWrap);
+            }
+
             setTimeout(() => {
                 const elUpdated = getChatElements();
                 if (elUpdated.messages) {
@@ -3592,9 +3650,9 @@
         function mostrarBalaoMaya() {
             if (chatAberto || mayaBalaoVisivel || mayaBalaoJaMostrado) return;
 
-            // No mobile, aguarda o usuário responder ao aviso de cookies antes de exibir o balão
-            if (window.innerWidth < 640 && !localStorage.getItem('oppikofer_cookie_consent')) {
-                return;
+            // Garante que o aviso discreto de cookies nunca divida tela com o balão no mobile
+            if (window.innerWidth < 640 && typeof ocultarBannerCookies === 'function') {
+                ocultarBannerCookies();
             }
 
             // No mobile, não abre exatamente sobre os cards da vitrine #portfolio
@@ -3742,16 +3800,25 @@
             }
         }
 
+        function enviarPerguntaRapidaIA(textoChip) {
+            if (!textoChip || aguardandoRespostaIA) return;
+            enviarMensagemTextoIA(textoChip);
+        }
+
         async function enviarMensagemIA(e) {
             if (e) e.preventDefault();
-            if (aguardandoRespostaIA) return;
             const el = getChatElements();
             if (!el.input) return;
-
             const texto = el.input.value.trim();
             if (!texto) return;
-
             el.input.value = '';
+            await enviarMensagemTextoIA(texto);
+        }
+
+        async function enviarMensagemTextoIA(texto) {
+            if (aguardandoRespostaIA || !texto) return;
+            const el = getChatElements();
+
             historicoConversaIA.push({ role: 'user', content: texto });
             trackStudioEvent('maya_mensagem_enviada', { total_mensagens: historicoConversaIA.length });
             salvarHistoricoIA();
