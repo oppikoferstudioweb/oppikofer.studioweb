@@ -137,6 +137,10 @@ function buildGracefulFallback(lastUserText) {
     const q = String(lastUserText || '').toLowerCase();
     const waLink = '[Falar com nossa equipe no WhatsApp](https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Estava%20conversando%20com%20a%20Maya%20e%20gostaria%20de%20saber%20mais%20sobre%20um%20projeto.)';
 
+    if (/consultora\s*ia|assistente\s*ia|\bmaya\b|intelig[êe]ncia\s*artificial/.test(q)) {
+        return `Desenvolvemos sim uma **Consultora IA 24/7 personalizada (estilo Maya)** integrada ao seu site! Como ela exige levantamento do dossiê exclusivo do seu negócio e testes conversacionais, o prazo total fica entre **4 a 6 dias úteis** em Landing Pages ou **7 a 9 dias úteis** em Sites Institucionais.\n\nQuer conversar com nossa equipe para ver valores e como montamos o treinamento para o seu negócio?\n\n${waLink}`;
+    }
+
     if (/cat[aá]logo|card[aá]pio|loja|delivery|hamb|semijoia/.test(q)) {
         return `Nossos catálogos e cardápios são vitrines interativas no celular, **sem comissão por venda** e com os pedidos chegando prontos no WhatsApp (entrega base em até **48h úteis** para até 15 itens).\n\nEsse projeto seria para **gastronomia/delivery** ou para uma **loja de produtos**? Se preferir, já pode chamar nossa equipe direto aqui:\n\n${waLink}`;
     }
