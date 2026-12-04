@@ -1,0 +1,39 @@
+name: Maya Healthcheck (06:00 BRT)
+
+on:
+  schedule:
+    # 09:00 UTC = 06:00 BRT (America/Sao_Paulo)
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  verify-maya-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testar fluxo completo da Maya em produção
+        run: |
+          node -e "
+          (async () => {
+            const url = 'https://oppikoferstudioweb.vercel.app/api/chat';
+            const ask = async (messages, label) => {
+              const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages })
+              });
+              if (!res.ok) throw new Error(label + ' HTTP ' + res.status);
+              const data = await res.json();
+              if (!data.reply || data.reply.length < 20) throw new Error(label + ' resposta curta');
+              if (data.fallback) throw new Error(label + ' caiu em fallback: ' + JSON.stringify(data.diag || []));
+              console.log('OK -> ' + label + ' (' + data.reply.slice(0, 70).replace(/\n/g, ' ') + '...)');
+              return data.reply;
+            };
+
+            const welcome = { role: 'model', content: 'Olá! Sou a Maya, consultora digital do Oppikofer Studio Web.' };
+            const r1 = await ask([welcome, { role: 'user', content: 'Site ou Landing Page' }], 'T1 Site/LP');
+            const r2 = await ask([welcome, { role: 'user', content: 'Site ou Landing Page' }, { role: 'model', content: r1 }, { role: 'user', content: 'É para uma clínica odontológica' }], 'T2 Clinica');
+            const c1 = await ask([welcome, { role: 'user', content: 'Convite Digital Interativo' }], 'T3 Convite');
+            await ask([welcome, { role: 'user', content: 'Convite Digital Interativo' }, { role: 'model', content: c1 }, { role: 'user', content: 'Bodas de 50 anos' }], 'T4 Bodas 50');
+            console.log('HEALTHCHECK MAYA: TODOS OS 4 TURNOS PASSARAM SEM FALLBACK!');
+          })().catch(err => { console.error(err); process.exit(1); });
+          "

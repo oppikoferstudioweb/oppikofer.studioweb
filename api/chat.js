@@ -372,6 +372,7 @@ module.exports = async (req, res) => {
 
         const startedAt = Date.now();
         const VERCEL_BUDGET_MS = 9200;
+        const GEMINI_BUDGET_MS = process.env.GROQ_API_KEY ? 6800 : VERCEL_BUDGET_MS;
         let finalReplyText = '';
         let lastStatus = 503;
         const attemptLogs = [];
@@ -397,7 +398,7 @@ module.exports = async (req, res) => {
             const defaultMinimal = /^gemini-3/.test(model) && !noThinkingModels.has(model);
 
             const execFetch = async (withMinimal) => {
-                const rem = VERCEL_BUDGET_MS - (Date.now() - startedAt);
+                const rem = GEMINI_BUDGET_MS - (Date.now() - startedAt);
                 if (rem < 800) throw new Error('budget_exhausted');
                 const timeoutSignal = AbortSignal.timeout(rem);
                 const combinedSignal = controller
@@ -455,6 +456,7 @@ module.exports = async (req, res) => {
         // Wave 3: micro-pausa de 650ms + 1 nova tentativa em rajadas 429/503 se houver tempo no orçamento
         const queue = candidateModels.slice(0, 6);
         const timeLeft = () => VERCEL_BUDGET_MS - (Date.now() - startedAt);
+        const geminiTimeLeft = () => GEMINI_BUDGET_MS - (Date.now() - startedAt);
 
         const runHedgedPair = (m0, m1) => new Promise((resolve) => {
             const ctrl0 = new AbortController();
@@ -474,7 +476,7 @@ module.exports = async (req, res) => {
             };
 
             const startSecond = () => {
-                if (done || secondStarted || !m1 || timeLeft() < 1400) {
+                if (done || secondStarted || !m1 || geminiTimeLeft() < 1200) {
                     if (pending <= 0) finish('');
                     return;
                 }
@@ -485,14 +487,14 @@ module.exports = async (req, res) => {
 
             const onBranchFail = () => {
                 pending--;
-                if (!secondStarted && m1 && timeLeft() >= 1400) {
+                if (!secondStarted && m1 && geminiTimeLeft() >= 1200) {
                     startSecond();
                 } else if (pending <= 0) {
                     finish('');
                 }
             };
 
-            hedgeTimer = setTimeout(startSecond, 2400);
+            hedgeTimer = setTimeout(startSecond, 2200);
             callSingleModel(m0, ctrl0).then(finish, onBranchFail);
         });
 
@@ -501,19 +503,19 @@ module.exports = async (req, res) => {
                 finalReplyText = await runHedgedPair(queue[0], queue[1]);
             }
 
-            for (let i = 2; i < queue.length && !finalReplyText && timeLeft() >= 1400; i++) {
+            for (let i = 2; i < queue.length && !finalReplyText && geminiTimeLeft() >= 1200; i++) {
                 try {
                     finalReplyText = await callSingleModel(queue[i], null);
                 } catch (eSeq) {}
             }
 
             const hasAuthFatal = attemptLogs.some(l => /:401|:403/.test(l));
-            if (!finalReplyText && !hasAuthFatal && timeLeft() >= 2200 && queue[0]) {
-                await new Promise(r => setTimeout(r, 650));
+            if (!finalReplyText && !hasAuthFatal && geminiTimeLeft() >= 1800 && queue[0]) {
+                await new Promise(r => setTimeout(r, 550));
                 try {
                     finalReplyText = await callSingleModel(queue[0], null);
                 } catch (eRetry0) {
-                    if (!finalReplyText && queue[1] && timeLeft() >= 1500) {
+                    if (!finalReplyText && queue[1] && geminiTimeLeft() >= 1200) {
                         try {
                             finalReplyText = await callSingleModel(queue[1], null);
                         } catch (eRetry1) {}
