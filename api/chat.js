@@ -188,42 +188,38 @@ module.exports = async (req, res) => {
             return;
         }
 
-        // Prioriza modelos rápidos com cotas distintas (2.5 Lite -> 2.5 Flash sem thinking -> 2.0 Flash)
+        // Prioriza modelos rápidos e estáveis com folga de timeout suficiente para não abortar respostas normais
         const candidateModels = [
             'gemini-2.5-flash-lite',
-            'gemini-2.5-flash',
-            'gemini-2.0-flash'
+            'gemini-flash-lite-latest',
+            'gemini-flash-latest',
+            'gemini-2.5-flash'
         ];
 
         const startedAt = Date.now();
-        const VERCEL_BUDGET_MS = 8800;
+        const VERCEL_BUDGET_MS = 9200;
         let response = null;
-        let lastErrorText = '';
+        const attemptLogs = [];
 
         for (const model of candidateModels) {
             const remainingMs = VERCEL_BUDGET_MS - (Date.now() - startedAt);
             if (remainingMs < 1800) break;
-
-            const genConfig = {
-                temperature: 0.72,
-                topP: 0.95,
-                maxOutputTokens: 700
-            };
-            if (model.startsWith('gemini-2.5')) {
-                genConfig.thinkingConfig = { thinkingBudget: 0 };
-            }
 
             const geminiPayload = {
                 system_instruction: {
                     parts: [{ text: SYSTEM_PROMPT }]
                 },
                 contents: contents,
-                generationConfig: genConfig
+                generationConfig: {
+                    temperature: 0.72,
+                    topP: 0.95,
+                    maxOutputTokens: 700
+                }
             };
 
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
             try {
-                const attemptTimeout = Math.min(5500, remainingMs);
+                const attemptTimeout = Math.min(7200, remainingMs);
                 response = await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -234,18 +230,20 @@ module.exports = async (req, res) => {
                 if (response.ok) {
                     break;
                 } else {
-                    lastErrorText = await response.text();
-                    console.error(`Falha no modelo ${model}:`, response.status, lastErrorText);
+                    const errBody = await response.text();
+                    attemptLogs.push(`${model}:${response.status}`);
+                    console.error(`Falha no modelo ${model}:`, response.status, errBody);
                 }
             } catch (netErr) {
-                lastErrorText = String(netErr);
-                console.error(`Timeout/erro de rede no modelo ${model}:`, lastErrorText);
+                attemptLogs.push(`${model}:ERR(${netErr && netErr.name ? netErr.name : 'net'})`);
+                console.error(`Timeout/erro de rede no modelo ${model}:`, String(netErr));
             }
         }
 
         if (!response || !response.ok) {
-            res.status(response ? response.status : 500).json({ 
-                error: 'Não foi possível gerar a resposta no momento. Tente novamente ou converse diretamente com nossa equipe no WhatsApp.'
+            res.status(response ? response.status : 504).json({ 
+                error: 'Não foi possível gerar a resposta no momento. Tente novamente ou converse diretamente com nossa equipe no WhatsApp.',
+                diag: attemptLogs
             });
             return;
         }
