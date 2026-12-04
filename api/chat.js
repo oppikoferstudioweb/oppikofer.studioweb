@@ -160,45 +160,75 @@ module.exports = async (req, res) => {
             return;
         }
 
-        // Mantém as últimas 10 mensagens para sustentar conversas consultivas naturais
+        // Mantém as últimas 10 mensagens, remove boas-vindas inicial do modelo e agrupa turnos consecutivos
         const historySlice = messages.slice(-10);
+        const rawContents = historySlice
+            .map(msg => ({
+                role: msg.role === 'user' ? 'user' : 'model',
+                text: String(msg.content || '').slice(0, 500).trim()
+            }))
+            .filter(m => m.text.length > 0);
 
-        // Mapeia o histórico para o formato da Gemini API
-        const contents = historySlice.map(msg => ({
-            role: msg.role === 'user' ? 'user' : 'model',
-            parts: [{ text: String(msg.content || '').slice(0, 500) }]
-        }));
+        while (rawContents.length > 0 && rawContents[0].role === 'model') {
+            rawContents.shift();
+        }
 
-        const geminiPayload = {
-            system_instruction: {
-                parts: [{ text: SYSTEM_PROMPT }]
-            },
-            contents: contents,
-            generationConfig: {
-                temperature: 0.72,
-                topP: 0.95,
-                maxOutputTokens: 900
+        const contents = [];
+        for (const item of rawContents) {
+            const last = contents[contents.length - 1];
+            if (last && last.role === item.role) {
+                last.parts[0].text += '\n' + item.text;
+            } else {
+                contents.push({ role: item.role, parts: [{ text: item.text }] });
             }
-        };
+        }
 
-        // Prioriza modelos ultrarrápidos (lite) e limita tentativas para responder dentro do timeout da Vercel
+        if (contents.length === 0) {
+            res.status(400).json({ error: 'Nenhuma mensagem de usuário válida encontrada.' });
+            return;
+        }
+
+        // Prioriza modelos rápidos com cotas distintas (2.5 Lite -> 2.5 Flash sem thinking -> 2.0 Flash)
         const candidateModels = [
             'gemini-2.5-flash-lite',
-            'gemini-flash-lite-latest',
-            'gemini-2.5-flash'
+            'gemini-2.5-flash',
+            'gemini-2.0-flash'
         ];
 
+        const startedAt = Date.now();
+        const VERCEL_BUDGET_MS = 8800;
         let response = null;
         let lastErrorText = '';
 
         for (const model of candidateModels) {
+            const remainingMs = VERCEL_BUDGET_MS - (Date.now() - startedAt);
+            if (remainingMs < 1800) break;
+
+            const genConfig = {
+                temperature: 0.72,
+                topP: 0.95,
+                maxOutputTokens: 700
+            };
+            if (model.startsWith('gemini-2.5')) {
+                genConfig.thinkingConfig = { thinkingBudget: 0 };
+            }
+
+            const geminiPayload = {
+                system_instruction: {
+                    parts: [{ text: SYSTEM_PROMPT }]
+                },
+                contents: contents,
+                generationConfig: genConfig
+            };
+
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
             try {
+                const attemptTimeout = Math.min(5500, remainingMs);
                 response = await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(geminiPayload),
-                    signal: AbortSignal.timeout(4200)
+                    signal: AbortSignal.timeout(attemptTimeout)
                 });
 
                 if (response.ok) {
@@ -209,6 +239,7 @@ module.exports = async (req, res) => {
                 }
             } catch (netErr) {
                 lastErrorText = String(netErr);
+                console.error(`Timeout/erro de rede no modelo ${model}:`, lastErrorText);
             }
         }
 

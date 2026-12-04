@@ -3829,20 +3829,35 @@
             if (el.sendBtn) el.sendBtn.disabled = true;
 
             try {
-                const payloadMessages = historicoConversaIA.map(m => ({
-                    role: m.role,
-                    content: m.content
-                }));
+                const payloadMessages = historicoConversaIA
+                    .filter(m => !(m.role === 'model' && (String(m.content || '').includes('Não foi possível') || String(m.content || '').includes('instabilidade momentânea'))))
+                    .map(m => ({
+                        role: m.role,
+                        content: m.content
+                    }));
 
-                const res = await fetch('/api/chat', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ messages: payloadMessages })
-                });
+                const tentarRequisicaoChat = async () => {
+                    return await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ messages: payloadMessages })
+                    });
+                };
+
+                let res;
+                try {
+                    res = await tentarRequisicaoChat();
+                } catch (firstNetErr) {
+                    res = null;
+                }
+                if (!res || !res.ok) {
+                    await new Promise(r => setTimeout(r, 450));
+                    res = await tentarRequisicaoChat();
+                }
 
                 if (!res.ok) {
                     const erroJson = await res.json().catch(() => ({}));
-                    const mensagemErro = erroJson.error || 'Não foi possível conectar ao assistente no momento. Você pode tirar sua dúvida diretamente com nossa equipe no WhatsApp!';
+                    const mensagemErro = (erroJson.error || 'Não foi possível conectar ao assistente no momento.') + '\n\n[Falar no WhatsApp agora](https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Gostaria%20de%20conversar%20sobre%20um%20projeto.)';
                     historicoConversaIA.push({ role: 'model', content: mensagemErro });
                 } else {
                     const data = await res.json();
@@ -3851,7 +3866,7 @@
             } catch (err) {
                 historicoConversaIA.push({ 
                     role: 'model', 
-                    content: 'Houve uma instabilidade momentânea na conexão. Você pode tirar sua dúvida diretamente com nossa equipe pelo WhatsApp clicando no link abaixo!' 
+                    content: 'Houve uma instabilidade momentânea na conexão. Você pode falar diretamente com nossa equipe agora mesmo:\n\n[Falar no WhatsApp agora](https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Gostaria%20de%20conversar%20sobre%20um%20projeto.)' 
                 });
             } finally {
                 aguardandoRespostaIA = false;
