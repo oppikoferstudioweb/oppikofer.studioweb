@@ -81,9 +81,6 @@
     /></noscript>
     <!-- End Meta Pixel Code -->
     
-    <!-- Tailwind CSS Pré-compilado (Zero bloqueio de JS no mobile) -->
-    <link rel="stylesheet" href="Assets/css/tailwind.min.css">
-
     <!-- Preload da imagem Hero por viewport -->
     <link rel="preload" as="image" href="Assets/imagens/hero-studio-mobile.webp" media="(max-width: 639px)">
     <link rel="preload" as="image" href="Assets/imagens/hero-studio-desktop.webp" media="(min-width: 640px)">
@@ -410,6 +407,9 @@
             }
         }
     </style>
+
+    <!-- Tailwind CSS Pré-compilado (após <style> para preservar a exata ordem de cascata da CDN) -->
+    <link rel="stylesheet" href="Assets/css/tailwind.min.css">
 </head>
 <body class="pt-20 bg-deep-base text-slate-200 font-sans antialiased selection:bg-deep-cobalt selection:text-white relative min-h-screen">
 
