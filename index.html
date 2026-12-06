@@ -81,45 +81,21 @@
     /></noscript>
     <!-- End Meta Pixel Code -->
     
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        deep: {
-                            base: '#050C1A',       /* Fundo Noturno Ultra Profundo */
-                            surface: '#0B1528',    /* Superfície de Card Escuro */
-                            border: 'rgba(255, 255, 255, 0.08)',
-                            borderLight: 'rgba(255, 255, 255, 0.15)',
-                            cobalt: '#1D4ED8',     /* Azul Royal Sólido da Marca */
-                            cyan: '#06B6D4',       /* Ciano Elétrico da Logo */
-                        },
-                        studio: {
-                            bg: '#F1F5F9',         /* Base Claro Estilo Apple Studio */
-                            surface: '#FFFFFF',
-                            border: '#E2E8F0',
-                            text: '#0F172A',
-                            muted: '#64748B',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-                        editorial: ['"Instrument Serif"', 'Georgia', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind CSS Pré-compilado (Zero bloqueio de JS no mobile) -->
+    <link rel="stylesheet" href="Assets/css/tailwind.min.css">
+
+    <!-- Preload da imagem Hero por viewport -->
+    <link rel="preload" as="image" href="Assets/imagens/hero-studio-mobile.webp" media="(max-width: 639px)">
+    <link rel="preload" as="image" href="Assets/imagens/hero-studio-desktop.webp" media="(min-width: 640px)">
 
     <!-- Google Fonts: Plus Jakarta Sans + Instrument Serif -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Awesome Icons (Carregamento assíncrono não bloqueante) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     
     <style>
         /* Travar qualquer transbordo horizontal no mobile preservando sticky */
@@ -253,7 +229,7 @@
             height: 68%;
             background-image: 
                 radial-gradient(ellipse at 50% 42%, rgba(5, 12, 26, 0.62) 0%, rgba(5, 12, 26, 0.34) 60%, rgba(5, 12, 26, 0.76) 100%),
-                url('Assets/imagens/hero-studio-mobile.jpg');
+                url('Assets/imagens/hero-studio-mobile.webp');
             background-size: cover;
             background-position: center 42%;
             background-repeat: no-repeat;
@@ -268,7 +244,7 @@
                 height: 75%;
                 background-image: 
                     radial-gradient(ellipse at 50% 42%, rgba(5, 12, 26, 0.68) 0%, rgba(5, 12, 26, 0.36) 55%, rgba(5, 12, 26, 0.76) 100%),
-                    url('Assets/imagens/hero-studio-desktop.jpg');
+                    url('Assets/imagens/hero-studio-desktop.webp');
                 background-position: center 40%;
                 opacity: 0.38;
             }
@@ -443,10 +419,12 @@
             <!-- BLOCO ESQUERDO: LOGO OFICIAL COM LEITURA NÍTIDA -->
             <div class="flex-1 flex items-center justify-start">
                 <a href="#" class="flex items-center touch-action">
-                    <img src="Assets/imagens/logo-horiz-transp.png" 
+                    <img src="Assets/imagens/logo-horiz-transp.webp" 
                          alt="Oppikofer Studio Web" 
+                         fetchpriority="high"
+                         decoding="async"
                          class="h-7 sm:h-10 w-auto object-contain transition duration-200 hover:opacity-90"
-                         onerror="this.onerror=null; this.src='Assets/imagens/logo-horizontal.png';">
+                         onerror="this.onerror=null; this.src='Assets/imagens/logo-horizontal.webp';">
                 </a>
             </div>
 
@@ -750,6 +728,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/clinica-premium.jpeg" 
                                          alt="Projeto Clínica Élysée" 
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -800,6 +779,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/catalogo-biju.jpeg" 
                                          alt="Projeto Catálogo Semijoias" 
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -849,6 +829,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/advocacia-institucional.jpg" 
                                          alt="Projeto Viana & Alencar Advogados - Site Institucional Multipáginas" 
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -898,6 +879,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/salao-beleza.jpg" 
                                          alt="Projeto Atelier Lumière - Salão de Beleza" 
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -948,6 +930,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/barbearia-viking.jpeg" 
                                          alt="Projeto Barbearia Viking" 
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -999,6 +982,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/casamento.jpeg" 
                                          alt="Convite Interativo de Casamento" 
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -1052,6 +1036,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/hamb-bull.jpeg" 
                                          alt="Projeto Hamburgueria Bull & Bun" 
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -1102,6 +1087,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/festa-infantil.jpeg" 
                                          alt="Convite Interativo Festa Infantil" 
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -1155,6 +1141,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/cafeteria.jpeg" 
                                          alt="Projeto Origem Café" 
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -1204,6 +1191,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/Bio-site-nutri.jpeg" 
                                          alt="Projeto Dra. Mariana Nutrição & Bio Site" 
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -1847,7 +1835,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
             <!-- Logo Marca Discreta -->
             <div class="flex items-center">
-                <img src="Assets/imagens/logo-horiz-transp.png" alt="Oppikofer Studio Web" class="h-7 sm:h-8 w-auto opacity-90" onerror="this.style.display='none'">
+                <img src="Assets/imagens/logo-horiz-transp.webp" alt="Oppikofer Studio Web" loading="lazy" decoding="async" class="h-7 sm:h-8 w-auto opacity-90" onerror="this.style.display='none'">
             </div>
 
             <!-- Link Limpo do Instagram Oficial (com margem direita no desktop para não colidir com a pílula da Maya IA) -->
