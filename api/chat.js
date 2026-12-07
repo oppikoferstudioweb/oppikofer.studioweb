@@ -528,7 +528,7 @@ module.exports = async (req, res) => {
         }
 
         if (!finalReplyText && process.env.GROQ_API_KEY && timeLeft() >= 1400) {
-            const groqKey = process.env.GROQ_API_KEY;
+            const groqKey = String(process.env.GROQ_API_KEY || '').trim();
             const groqMessages = [
                 { role: 'system', content: SYSTEM_PROMPT },
                 ...contents.map(c => ({
@@ -536,8 +536,37 @@ module.exports = async (req, res) => {
                     content: c.parts?.[0]?.text || ''
                 }))
             ];
-            for (const groqModel of ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant']) {
-                if (finalReplyText || timeLeft() < 1200) break;
+
+            let groqModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'meta-llama/llama-4-scout-17b-16e-instruct', 'openai/gpt-oss-20b'];
+            try {
+                const gmRes = await fetch('https://api.groq.com/openai/v1/models', {
+                    headers: { 'Authorization': `Bearer ${groqKey}` },
+                    signal: AbortSignal.timeout(Math.min(1200, Math.max(500, timeLeft() - 1200)))
+                });
+                if (gmRes.ok) {
+                    const gmData = await gmRes.json();
+                    const active = (gmData.data || [])
+                        .map(m => m.id)
+                        .filter(id => id && !/whisper|guard|tts|embedding|playai|orpheus|safeguard|prompt-guard|vision/i.test(id));
+                    if (active.length) {
+                        const score = (id) => {
+                            if (/llama-3\.3-70b/i.test(id)) return 1;
+                            if (/llama-4|gpt-oss-120b|qwen/i.test(id)) return 2;
+                            if (/70b|gpt-oss-20b/i.test(id)) return 3;
+                            if (/llama-3\.1-8b|instant/i.test(id)) return 4;
+                            return 5;
+                        };
+                        groqModels = active.sort((a, b) => score(a) - score(b)).slice(0, 4);
+                    }
+                } else {
+                    attemptLogs.push(`groq-list:${gmRes.status}`);
+                }
+            } catch (eGm) {
+                attemptLogs.push('groq-list:ERR');
+            }
+
+            for (const groqModel of groqModels) {
+                if (finalReplyText || timeLeft() < 1100) break;
                 try {
                     const gRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
                         method: 'POST',
