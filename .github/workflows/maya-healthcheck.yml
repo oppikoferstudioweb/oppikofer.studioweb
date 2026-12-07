@@ -2,8 +2,8 @@ name: Maya Healthcheck (06:00 BRT)
 
 on:
   schedule:
-    # 09:00 UTC = 06:00 BRT (America/Sao_Paulo)
-    - cron: '0 9 * * *'
+    # A cada 3 horas (06:00, 09:00, 12:00, 15:00, 18:00, 21:00, 00:00, 03:00 BRT)
+    - cron: '0 */3 * * *'
   workflow_dispatch:
 
 jobs:

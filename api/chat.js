@@ -373,8 +373,13 @@ module.exports = async (req, res) => {
 
         const startedAt = Date.now();
         const VERCEL_BUDGET_MS = 9200;
-        const hasBackupProvider = Boolean((process.env.GROQ_API_KEY || '').trim() || (process.env.OPENAI_API_KEY || '').trim());
-        const GEMINI_BUDGET_MS = hasBackupProvider ? 4500 : VERCEL_BUDGET_MS;
+        const hasBackupProvider = Boolean(
+            (process.env.GROQ_API_KEY || '').trim() ||
+            (process.env.CEREBRAS_API_KEY || '').trim() ||
+            (process.env.OPENROUTER_API_KEY || '').trim() ||
+            (process.env.OPENAI_API_KEY || '').trim()
+        );
+        const GEMINI_BUDGET_MS = hasBackupProvider ? 4200 : VERCEL_BUDGET_MS;
         let finalReplyText = '';
         let lastStatus = 503;
         const attemptLogs = [];
@@ -505,22 +510,25 @@ module.exports = async (req, res) => {
                 finalReplyText = await runHedgedPair(queue[0], queue[1]);
             }
 
-            for (let i = 2; i < queue.length && !finalReplyText && geminiTimeLeft() >= 1200; i++) {
-                try {
-                    finalReplyText = await callSingleModel(queue[i], null);
-                } catch (eSeq) {}
-            }
+            // Se já há provedor backup (Groq/Cerebras/OpenRouter) e os 2 principais do Gemini falharam, pula direto para o backup sem gastar mais 3s em fila 503
+            if (!finalReplyText && !hasBackupProvider) {
+                for (let i = 2; i < queue.length && !finalReplyText && geminiTimeLeft() >= 1200; i++) {
+                    try {
+                        finalReplyText = await callSingleModel(queue[i], null);
+                    } catch (eSeq) {}
+                }
 
-            const hasAuthFatal = attemptLogs.some(l => /:401|:403/.test(l));
-            if (!finalReplyText && !hasAuthFatal && geminiTimeLeft() >= 1800 && queue[0]) {
-                await new Promise(r => setTimeout(r, 550));
-                try {
-                    finalReplyText = await callSingleModel(queue[0], null);
-                } catch (eRetry0) {
-                    if (!finalReplyText && queue[1] && geminiTimeLeft() >= 1200) {
-                        try {
-                            finalReplyText = await callSingleModel(queue[1], null);
-                        } catch (eRetry1) {}
+                const hasAuthFatal = attemptLogs.some(l => /:401|:403/.test(l));
+                if (!finalReplyText && !hasAuthFatal && geminiTimeLeft() >= 1800 && queue[0]) {
+                    await new Promise(r => setTimeout(r, 550));
+                    try {
+                        finalReplyText = await callSingleModel(queue[0], null);
+                    } catch (eRetry0) {
+                        if (!finalReplyText && queue[1] && geminiTimeLeft() >= 1200) {
+                            try {
+                                finalReplyText = await callSingleModel(queue[1], null);
+                            } catch (eRetry1) {}
+                        }
                     }
                 }
             }
@@ -528,115 +536,129 @@ module.exports = async (req, res) => {
             attemptLogs.push(`OUTER:${String(outerErr)}`);
         }
 
-        if (!finalReplyText && process.env.GROQ_API_KEY && timeLeft() >= 1400) {
-            const groqKey = String(process.env.GROQ_API_KEY || '').trim();
-            const groqMessages = [
+        const runOpenAICompatFailover = async ({ name, modelsUrl, chatUrl, key, defaultModels, filterFn, scoreFn, extraHeaders }) => {
+            if (finalReplyText || !key || timeLeft() < 1200) return;
+            const oaiMessages = [
                 { role: 'system', content: SYSTEM_PROMPT },
                 ...contents.map(c => ({
                     role: c.role === 'model' ? 'assistant' : 'user',
                     content: c.parts?.[0]?.text || ''
                 }))
             ];
-
-            let groqModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'meta-llama/llama-4-scout-17b-16e-instruct', 'openai/gpt-oss-20b'];
-            try {
-                const gmRes = await fetch('https://api.groq.com/openai/v1/models', {
-                    headers: { 'Authorization': `Bearer ${groqKey}` },
-                    signal: AbortSignal.timeout(Math.min(1200, Math.max(500, timeLeft() - 1200)))
-                });
-                if (gmRes.ok) {
-                    const gmData = await gmRes.json();
-                    const active = (gmData.data || [])
-                        .map(m => m.id)
-                        .filter(id => id && !/whisper|guard|tts|embedding|playai|orpheus|safeguard|prompt-guard|vision/i.test(id));
-                    if (active.length) {
-                        const score = (id) => {
-                            if (/llama-3\.3-70b/i.test(id)) return 1;
-                            if (/llama-4|gpt-oss-120b|qwen/i.test(id)) return 2;
-                            if (/70b|gpt-oss-20b/i.test(id)) return 3;
-                            if (/llama-3\.1-8b|instant/i.test(id)) return 4;
-                            return 5;
-                        };
-                        groqModels = active.sort((a, b) => score(a) - score(b)).slice(0, 4);
+            let models = defaultModels;
+            if (modelsUrl) {
+                try {
+                    const mRes = await fetch(modelsUrl, {
+                        headers: { 'Authorization': `Bearer ${key}`, ...(extraHeaders || {}) },
+                        signal: AbortSignal.timeout(Math.min(1100, Math.max(500, timeLeft() - 1100)))
+                    });
+                    if (mRes.ok) {
+                        const mData = await mRes.json();
+                        const active = (mData.data || []).map(m => m.id).filter(filterFn);
+                        if (active.length) {
+                            models = active.sort((a, b) => scoreFn(a) - scoreFn(b)).slice(0, 3);
+                        }
+                    } else {
+                        attemptLogs.push(`${name}-list:${mRes.status}`);
                     }
-                } else {
-                    attemptLogs.push(`groq-list:${gmRes.status}`);
+                } catch (eList) {
+                    attemptLogs.push(`${name}-list:ERR`);
                 }
-            } catch (eGm) {
-                attemptLogs.push('groq-list:ERR');
             }
 
-            for (const groqModel of groqModels) {
-                if (finalReplyText || timeLeft() < 1100) break;
+            for (const m of models) {
+                if (finalReplyText || timeLeft() < 1000) break;
                 try {
-                    const gRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    const cRes = await fetch(chatUrl, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${groqKey}`
+                            'Authorization': `Bearer ${key}`,
+                            ...(extraHeaders || {})
                         },
                         body: JSON.stringify({
-                            model: groqModel,
-                            messages: groqMessages,
+                            model: m,
+                            messages: oaiMessages,
                             temperature: 0.72,
                             max_tokens: 900
                         }),
                         signal: AbortSignal.timeout(timeLeft())
                     });
-                    if (!gRes.ok) {
-                        attemptLogs.push(`groq/${groqModel}:${gRes.status}`);
+                    if (!cRes.ok) {
+                        attemptLogs.push(`${name}/${m}:${cRes.status}`);
                         continue;
                     }
-                    const gData = await gRes.json();
-                    const gText = String(gData.choices?.[0]?.message?.content || '').trim();
-                    if (gText.length >= 15) {
-                        finalReplyText = gText;
+                    const cData = await cRes.json();
+                    const txt = String(cData.choices?.[0]?.message?.content || '').trim();
+                    if (txt.length >= 15) {
+                        finalReplyText = txt;
                     } else {
-                        attemptLogs.push(`groq/${groqModel}:SHORT(${gText.length})`);
+                        attemptLogs.push(`${name}/${m}:SHORT(${txt.length})`);
                     }
-                } catch (eGroq) {
-                    attemptLogs.push(`groq/${groqModel}:ERR`);
+                } catch (eCall) {
+                    attemptLogs.push(`${name}/${m}:ERR`);
                 }
             }
-        }
+        };
 
-        if (!finalReplyText && process.env.OPENAI_API_KEY && timeLeft() >= 1400) {
-            const openaiKey = String(process.env.OPENAI_API_KEY || '').trim();
-            const openaiMessages = [
-                { role: 'system', content: SYSTEM_PROMPT },
-                ...contents.map(c => ({
-                    role: c.role === 'model' ? 'assistant' : 'user',
-                    content: c.parts?.[0]?.text || ''
-                }))
-            ];
-            try {
-                const oRes = await fetch('https://api.openai.com/v1/chat/completions', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${openaiKey}`
-                    },
-                    body: JSON.stringify({
-                        model: 'gpt-4o-mini',
-                        messages: openaiMessages,
-                        temperature: 0.72,
-                        max_tokens: 900
-                    }),
-                    signal: AbortSignal.timeout(timeLeft())
-                });
-                if (!oRes.ok) {
-                    attemptLogs.push(`openai/gpt-4o-mini:${oRes.status}`);
-                } else {
-                    const oData = await oRes.json();
-                    const oText = String(oData.choices?.[0]?.message?.content || '').trim();
-                    if (oText.length >= 15) {
-                        finalReplyText = oText;
-                    } else {
-                        attemptLogs.push(`openai/gpt-4o-mini:SHORT(${oText.length})`);
+        // 2º Provedor (Gratuito): Groq com descoberta dinâmica de modelos
+        await runOpenAICompatFailover({
+            name: 'groq',
+            modelsUrl: 'https://api.groq.com/openai/v1/models',
+            chatUrl: 'https://api.groq.com/openai/v1/chat/completions',
+            key: String(process.env.GROQ_API_KEY || '').trim(),
+            defaultModels: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'meta-llama/llama-4-scout-17b-16e-instruct'],
+            filterFn: (id) => Boolean(id && !/whisper|guard|tts|embedding|playai|orpheus|safeguard|prompt-guard|vision/i.test(id)),
+            scoreFn: (id) => (/llama-3\.3-70b/i.test(id) ? 1 : /llama-4|gpt-oss-120b|qwen/i.test(id) ? 2 : /70b|gpt-oss-20b/i.test(id) ? 3 : /8b|instant/i.test(id) ? 4 : 5)
+        });
+
+        // 3º Provedor (Gratuito sem cartão): Cerebras (1M tokens/dia grátis)
+        await runOpenAICompatFailover({
+            name: 'cerebras',
+            modelsUrl: 'https://api.cerebras.ai/v1/models',
+            chatUrl: 'https://api.cerebras.ai/v1/chat/completions',
+            key: String(process.env.CEREBRAS_API_KEY || '').trim(),
+            defaultModels: ['llama-3.3-70b', 'llama3.1-8b', 'qwen-3-32b'],
+            filterFn: (id) => Boolean(id),
+            scoreFn: (id) => (/70b/i.test(id) ? 1 : /qwen|32b/i.test(id) ? 2 : 3)
+        });
+
+        // 4º Provedor (Gratuito sem cartão): OpenRouter (:free pool)
+        await runOpenAICompatFailover({
+            name: 'openrouter',
+            modelsUrl: null,
+            chatUrl: 'https://openrouter.ai/api/v1/chat/completions',
+            key: String(process.env.OPENROUTER_API_KEY || '').trim(),
+            defaultModels: ['meta-llama/llama-3.3-70b-instruct:free', 'google/gemma-3-27b-it:free', 'mistralai/mistral-small-3.1-24b-instruct:free'],
+            extraHeaders: { 'HTTP-Referer': 'https://oppikoferstudioweb.vercel.app', 'X-Title': 'Oppikofer Studio Web - Maya' }
+        });
+
+        // 5º Provedor (Opcional): OpenAI gpt-4o-mini
+        await runOpenAICompatFailover({
+            name: 'openai',
+            modelsUrl: null,
+            chatUrl: 'https://api.openai.com/v1/chat/completions',
+            key: String(process.env.OPENAI_API_KEY || '').trim(),
+            defaultModels: ['gpt-4o-mini']
+        });
+
+        // Última tentativa em modelos secundários do Gemini caso todos os backups também tenham falhado
+        if (!finalReplyText && hasBackupProvider && timeLeft() >= 1200) {
+            for (let i = 2; i < queue.length && !finalReplyText && timeLeft() >= 1000; i++) {
+                try {
+                    const remLast = timeLeft();
+                    const resLast = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${queue[i]}:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(buildPayload(true)),
+                        signal: AbortSignal.timeout(remLast)
+                    });
+                    if (resLast.ok) {
+                        const dLast = await resLast.json();
+                        const tLast = String(dLast.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+                        if (tLast.length >= 15) finalReplyText = tLast;
                     }
-                }
-            } catch (eOpenai) {
-                attemptLogs.push('openai/gpt-4o-mini:ERR');
+                } catch (eLast) {}
             }
         }
 
