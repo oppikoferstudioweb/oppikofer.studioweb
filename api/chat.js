@@ -629,7 +629,7 @@ module.exports = async (req, res) => {
             modelsUrl: null,
             chatUrl: 'https://openrouter.ai/api/v1/chat/completions',
             key: String(process.env.OPENROUTER_API_KEY || '').trim(),
-            defaultModels: ['meta-llama/llama-3.3-70b-instruct:free', 'google/gemma-3-27b-it:free', 'mistralai/mistral-small-3.1-24b-instruct:free'],
+            defaultModels: ['openrouter/free', 'meta-llama/llama-3.3-70b-instruct:free', 'google/gemma-3-27b-it:free'],
             extraHeaders: { 'HTTP-Referer': 'https://oppikoferstudioweb.vercel.app', 'X-Title': 'Oppikofer Studio Web - Maya' }
         });
 
