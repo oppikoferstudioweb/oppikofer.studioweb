@@ -373,7 +373,8 @@ module.exports = async (req, res) => {
 
         const startedAt = Date.now();
         const VERCEL_BUDGET_MS = 9200;
-        const GEMINI_BUDGET_MS = process.env.GROQ_API_KEY ? 6800 : VERCEL_BUDGET_MS;
+        const hasBackupProvider = Boolean((process.env.GROQ_API_KEY || '').trim() || (process.env.OPENAI_API_KEY || '').trim());
+        const GEMINI_BUDGET_MS = hasBackupProvider ? 4500 : VERCEL_BUDGET_MS;
         let finalReplyText = '';
         let lastStatus = 503;
         const attemptLogs = [];
@@ -596,6 +597,46 @@ module.exports = async (req, res) => {
                 } catch (eGroq) {
                     attemptLogs.push(`groq/${groqModel}:ERR`);
                 }
+            }
+        }
+
+        if (!finalReplyText && process.env.OPENAI_API_KEY && timeLeft() >= 1400) {
+            const openaiKey = String(process.env.OPENAI_API_KEY || '').trim();
+            const openaiMessages = [
+                { role: 'system', content: SYSTEM_PROMPT },
+                ...contents.map(c => ({
+                    role: c.role === 'model' ? 'assistant' : 'user',
+                    content: c.parts?.[0]?.text || ''
+                }))
+            ];
+            try {
+                const oRes = await fetch('https://api.openai.com/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${openaiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-4o-mini',
+                        messages: openaiMessages,
+                        temperature: 0.72,
+                        max_tokens: 900
+                    }),
+                    signal: AbortSignal.timeout(timeLeft())
+                });
+                if (!oRes.ok) {
+                    attemptLogs.push(`openai/gpt-4o-mini:${oRes.status}`);
+                } else {
+                    const oData = await oRes.json();
+                    const oText = String(oData.choices?.[0]?.message?.content || '').trim();
+                    if (oText.length >= 15) {
+                        finalReplyText = oText;
+                    } else {
+                        attemptLogs.push(`openai/gpt-4o-mini:SHORT(${oText.length})`);
+                    }
+                }
+            } catch (eOpenai) {
+                attemptLogs.push('openai/gpt-4o-mini:ERR');
             }
         }
 
