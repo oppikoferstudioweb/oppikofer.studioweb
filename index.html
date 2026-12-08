@@ -3883,10 +3883,10 @@
         const MENSAGEM_BOAS_VINDAS = "Olá! Sou a **Maya**, consultora digital do **Oppikofer • Studio Web**.\n\nMe conte sobre o seu negócio ou evento — eu te indico a solução ideal e tiro suas dúvidas sobre nossos formatos, prazos e processos.\n\nPor onde prefere começar?";
 
         const CHIPS_PERGUNTAS_MAYA = [
-            'Site ou Landing Page',
-            'Catálogo ou Cardápio',
-            'Convite Digital Interativo',
-            'Prazos, domínio e mensalidade'
+            'Quero criar um site ou página',
+            'Preciso de catálogo ou cardápio',
+            'Convite digital para um evento',
+            'Como funcionam prazos e valores?'
         ];
 
         function getChatElements() {
@@ -3952,7 +3952,11 @@
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;");
 
-            // 1. Links em Markdown [Texto](URL) -> Renderiza como botão/pílula elegante (suporta espaços em ?text=...)
+            // 1. Links em Markdown [Texto](URL) ou [Texto](#simulador) -> Renderiza como botão/pílula elegante
+            escapeHtml = escapeHtml.replace(/\[([^\]]+)\]\(#simulador\)/gi, function(match, label) {
+                return '<div class="my-2"><a href="#simulador" onclick="irParaSimuladorViaChat(event)" class="inline-flex items-center gap-2 px-4 py-2.5 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 rounded-xl text-xs font-semibold shadow-lg shadow-cyan-950/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"><i class="fa-solid fa-sliders text-xs text-cyan-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-down text-[10px] opacity-75"></i></a></div>';
+            });
+
             escapeHtml = escapeHtml.replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, function(match, label, url) {
                 const safeUrl = url.trim().replace(/ /g, '%20');
                 const isWhats = safeUrl.includes('wa.me') || safeUrl.includes('whatsapp.com');
