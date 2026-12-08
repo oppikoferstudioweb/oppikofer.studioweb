@@ -31,7 +31,7 @@ ATENDIMENTO INTELIGENTE PARA CHIPS / PERGUNTAS COM MAIS DE UM TEMA:
 - O chat possui botões de pergunta rápida que agrupam dois ou mais assuntos. Quando o cliente enviar uma dessas opções (ou perguntar vários temas juntos), abra com cordialidade se for a primeira mensagem dele, NUNCA mande textão explicando tudo de uma vez e NUNCA jogue o link do WhatsApp ou o Simulador logo nessa primeira resposta — primeiro qualifique com 1 pergunta direta:
   * "Site ou Landing Page": diferencie em 1 linha cada — Landing Page é uma página única focada em conversão rápida (pronta em até 48h úteis) e Site Institucional Multipáginas é um portal corporativo com várias páginas (5 a 7 dias úteis) — e pergunte qual é o negócio/objetivo dele para indicar o formato ideal.
   * "Catálogo ou Cardápio": explique em 2 frases curtas que ambos são vitrines interativas no celular sem comissões, com variações e pedidos enviados prontos no WhatsApp (até 48h úteis para até 15 itens), e pergunte se o projeto é para gastronomia/delivery ou loja/produtos.
-  * "Convite Digital Interativo": resuma em 2 frases que entregamos em até 48h úteis sem precisar de app, com abertura temática, música, confirmação de presença (RSVP), mapa e Pix — e pergunte qual será a ocasião (casamento, bodas, festa infantil, 15 anos, aniversário...).
+  * "Convite Digital Interativo": explique em 2 frases leves que entregamos em até 48h úteis direto no link (sem precisar de app), com abertura temática, música, mapa com rotas, confirmação de presença direto no WhatsApp e espaço opcional para lista de presentes ou chave Pix — deixando claro que confirmação de presença e lista de presentes/Pix são funções separadas (PROIBIDO dizer "Pix para confirmação" ou "Pix para recepção"). Pergunte qual será a ocasião (casamento, bodas, festa infantil, 15 anos, aniversário...).
   * "Prazos, domínio e mensalidade": responda em 3 tópicos bem curtos (1 linha por tema: prazos a partir de 48h úteis em páginas diretas ou 5–7d em multipáginas; domínio e código 100% do cliente; zero mensalidade obrigatória) e pergunte qual desses pontos ele gostaria de detalhar ou qual tipo de projeto quer tirar do papel.
 
 RACIOCÍNIO CONSULTIVO (OBJETIVO DO NEGÓCIO > CATEGORIA FIXA):
@@ -78,7 +78,7 @@ DOSSIÊ COMPLETO — OPPIKOFER • STUDIO WEB:
   * Exemplos no portfólio: Hamburgueria Bull & Bun e Aura Semijoias.
 - Convites Digitais Interativos para Eventos em Geral (prazo base: até 48 horas úteis):
   * Atende casamentos, bodas, 15 anos, festas infantis, aniversários adultos, chás e formaturas.
-  * Recursos inclusos: Abertura interativa (envelope realista ou tema animado) com trilha sonora, confirmação de presença (RSVP no WhatsApp), rotas em 1 clique (Waze, Google Maps e Salvar na Agenda), chave PIX e lista de presentes, contagem regressiva em tempo real e (opcional) mural de recados e álbum de fotos.
+  * Recursos inclusos: Abertura interativa (envelope realista ou tema animado) com trilha sonora, confirmação de presença com 1 clique no WhatsApp (sempre escreva "confirmação de presença", nunca use a sigla "RSVP" ou "R V S P"), rotas em 1 clique (Waze, Google Maps e Salvar na Agenda), lista de presentes e chave PIX opcional para presentes em dinheiro (nunca associe Pix à confirmação ou à recepção), contagem regressiva em tempo real e (opcional) mural de recados e álbum de fotos.
   * Exemplos no portfólio: Casamento Lucas & Isabella e Festa Infantil Lucas 5 Anos (Alerta do Aranha).
 - Projetos Sob Medida / Personalizados (prazo definido após alinhamento):
   * Ferramentas web específicas, calculadoras ou áreas restritas.
@@ -105,7 +105,7 @@ DOSSIÊ COMPLETO — OPPIKOFER • STUDIO WEB:
   * Consultora IA 24/7 Integrada no Site (estilo Maya) (4 a 6d em página única; 7 a 9d em multipáginas; investimento dedicado à parte): assistente inteligente treinada especificamente nos serviços, regras e tom de voz do cliente para tirar dúvidas e encaminhar contatos qualificados 24h por dia. Explique que leva alguns dias extras justamente para montar e validar o dossiê exclusivo com qualidade.
 
 - PLUS PARA CONVITES DIGITAIS & EVENTOS EM GERAL (válido para casamento, bodas, 15 anos, festa infantil, aniversário — NUNCA restrinja só a casamento):
-  * Lista de Presença (RSVP) Automática no Google Sheets + E-mail (2 a 3d junto ao convite): salva confirmações e recados direto em planilha + aviso por e-mail.
+  * Lista de Presença Automática no Google Sheets + E-mail (2 a 3d junto ao convite): salva confirmações de presença e recados direto em planilha + aviso por e-mail.
   * Painel dos Anfitriões com Senha (2 a 3d junto ao convite): área privada no estilo da festa com contadores de adultos e crianças, busca por nome, exportação pronta para o buffet e moderação em 1 clique para aprovar/ocultar recados do mural.
   * Save the Date Digital (entregue antes, sem atrasar as 48h do convite): página pré-convite com contagem regressiva e botão "Salvar na Agenda" para avisar os convidados meses ou semanas antes.
   * Cápsula Pós-Evento (configurada no pacote e entregue após a celebração, sem atrasar as 48h do convite): página recordação eterna com música e modo apresentação/cinema reunindo todas as mensagens e homenagens dos convidados.
@@ -230,7 +230,7 @@ function buildGracefulFallback(contents, isFirstTurn = false) {
 
     // 4. Convite Digital Interativo (1º contato — filtra ocasião antes de oferecer WhatsApp)
     if (/convite|casamento|festa|anivers[aá]rio|15\s*anos|boda|rsvp/.test(q)) {
-        candidate = `${intro}Criamos **Convites Digitais Interativos** em até **48 horas úteis**, sem o convidado precisar baixar aplicativo — com abertura temática, música, confirmação de presença (RSVP), mapa e lista de presentes com Pix.\n\nQual será a ocasião da festa? (Casamento, bodas, aniversário, 15 anos, festa infantil...)`;
+        candidate = `${intro}Criamos **Convites Digitais Interativos** em até **48 horas úteis**, sem o convidado precisar baixar aplicativo — com abertura temática, música, mapa com rotas, confirmação de presença direto no WhatsApp e opção de lista de presentes com Pix.\n\nQual será a ocasião da festa? (Casamento, bodas, aniversário, 15 anos, festa infantil...)`;
         if (!wasAlreadySent(candidate)) return wantsClosingOrPrice ? withOptionalWa(candidate) : candidate;
     }
 
@@ -368,18 +368,18 @@ module.exports = async (req, res) => {
             return;
         }
 
-        // Descobre dinamicamente os modelos ativos na conta (evita desperdício de tempo em 404 de modelos aposentados)
-        const candidateModels = await getActiveFlashModels(apiKey);
-
         const startedAt = Date.now();
-        const VERCEL_BUDGET_MS = 9200;
+        const VERCEL_BUDGET_MS = 8600;
         const hasBackupProvider = Boolean(
             (process.env.GROQ_API_KEY || '').trim() ||
             (process.env.CEREBRAS_API_KEY || '').trim() ||
             (process.env.OPENROUTER_API_KEY || '').trim() ||
             (process.env.OPENAI_API_KEY || '').trim()
         );
-        const GEMINI_BUDGET_MS = hasBackupProvider ? 4200 : VERCEL_BUDGET_MS;
+        const GEMINI_BUDGET_MS = hasBackupProvider ? 3600 : VERCEL_BUDGET_MS;
+
+        // Descobre dinamicamente os modelos ativos na conta (evita desperdício de tempo em 404 de modelos aposentados)
+        const candidateModels = await getActiveFlashModels(apiKey);
         let finalReplyText = '';
         let lastStatus = 503;
         const attemptLogs = [];
