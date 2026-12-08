@@ -53,6 +53,8 @@
                     window.fbq('trackCustom', 'MayaChatAberto');
                 } else if (eventName === 'maya_mensagem_enviada') {
                     window.fbq('track', 'Lead', { content_name: 'Maya IA' });
+                } else if (eventName === 'simulador_lead_enviado') {
+                    window.fbq('track', 'Lead', { content_name: (params && params.solucao) || 'simulador' });
                 } else if (eventName === 'simulador_etapa' && params && params.etapa === 3) {
                     window.fbq('track', 'InitiateCheckout', { content_name: params.solucao || 'simulador' });
                 }
@@ -405,6 +407,33 @@
             .solucao-btn:hover {
                 transform: translateY(-1px);
             }
+        }
+        .sim-contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        @media (min-width: 640px) {
+            .sim-contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .sim-field-invalid {
+            border-color: rgba(251, 113, 133, 0.75) !important;
+            box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.14);
+        }
+        .sim-error-banner {
+            border: 1px solid rgba(251, 113, 133, 0.35);
+            background: rgba(244, 63, 94, 0.08);
+            color: #fecdd3;
+        }
+        .sim-hp-field {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
         }
     </style>
 
@@ -1584,9 +1613,25 @@
                         </div>
                     </div>
 
-                    <div class="mt-4">
-                        <label for="simulador-nome-cliente" class="block text-[11px] text-slate-400 mb-1.5">Seu nome ou empresa (opcional)</label>
-                        <input id="simulador-nome-cliente" type="text" oninput="atualizarResumoSimulador()" placeholder="Ex: Maria • Studio Bela" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                    <div class="mt-4 relative">
+                        <div class="sim-contact-grid">
+                            <div>
+                                <label for="simulador-nome-cliente" class="block text-[11px] text-slate-400 mb-1.5">Seu nome ou empresa <span class="text-cyan-400">*</span></label>
+                                <input id="simulador-nome-cliente" type="text" autocomplete="name" oninput="onEditarContatoSimulador()" placeholder="Ex: Maria • Studio Bela" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                            </div>
+                            <div>
+                                <label for="simulador-whatsapp-cliente" class="block text-[11px] text-slate-400 mb-1.5">Seu WhatsApp (com DDD) <span class="text-cyan-400">*</span></label>
+                                <input id="simulador-whatsapp-cliente" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" oninput="onInputWhatsAppSimulador(this)" placeholder="(11) 99123-4567" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                            </div>
+                        </div>
+                        <input id="simulador-website-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="sim-hp-field">
+                        <p class="text-[11px] text-slate-400 mt-2 leading-snug">
+                            Usamos seu contato apenas para enviar o resumo do projeto e garantir atendimento caso o app não abra.
+                        </p>
+                        <div id="simulador-erro-contato" role="alert" class="hidden sim-error-banner mt-2.5 px-3.5 py-2 rounded-xl text-[11px] leading-snug flex items-center gap-2">
+                            <i class="fa-solid fa-circle-exclamation text-rose-400 shrink-0"></i>
+                            <span id="simulador-erro-contato-texto"></span>
+                        </div>
                     </div>
 
                     <div class="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
@@ -2275,8 +2320,9 @@
         });
 
         function simularModelo(formato, nomeModelo) {
+            modeloReferenciaAtual = String(nomeModelo || '').trim();
             if (typeof selecionarSolucao === 'function') {
-                selecionarSolucao(formato, false);
+                selecionarSolucao(formato, false, true);
             }
             if (typeof irPassoSimulador === 'function') {
                 irPassoSimulador(2, false);
@@ -2528,6 +2574,33 @@
         let plusSelecionados = new Set();
         let wizAdvanceTimer = null;
         let wizAnimToken = 0;
+        let modeloReferenciaAtual = '';
+        let ultimaCapturaSimulador = { key: '', at: 0 };
+        const UTM_STORAGE_KEY = 'oppikofer_utms';
+
+        function obterUTMsSessao() {
+            try {
+                const raw = sessionStorage.getItem(UTM_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        (function capturarUTMsSessao() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+                const novos = {};
+                keys.forEach(k => {
+                    const v = (params.get(k) || '').trim();
+                    if (v) novos[k] = v.slice(0, 120);
+                });
+                if (Object.keys(novos).length > 0) {
+                    sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify({ ...obterUTMsSessao(), ...novos }));
+                }
+            } catch (e) {}
+        })();
 
         const WIZ_STEPS_META = {
             1: { num: '01 / 03', title: 'Escolha o formato', pct: '33.33%' },
@@ -2734,10 +2807,13 @@
             }
         }
 
-        function selecionarSolucao(chave, avancarAuto = false) {
+        function selecionarSolucao(chave, avancarAuto = false, manterModeloRef = false) {
             const mesmaSolucao = solucaoInicializada && chave === solucaoAtual;
             solucaoAtual = chave;
             solucaoInicializada = true;
+            if (!manterModeloRef && !mesmaSolucao) {
+                modeloReferenciaAtual = '';
+            }
             const config = SOLUCOES_CONFIG[chave];
             if (!config) return;
 
@@ -2998,6 +3074,9 @@
             if (nomeCliente) {
                 linhasMensagem.push(`👤 *Nome / Empresa:* ${nomeCliente}`);
             }
+            if (modeloReferenciaAtual) {
+                linhasMensagem.push(`🎯 *Modelo de Inspiração:* ${modeloReferenciaAtual}`);
+            }
             linhasMensagem.push(`📌 *Solução Escolhida:* ${config.titulo}`);
             linhasMensagem.push(`⏱️ *Previsão de Entrega:* ${prazoInfo.texto}`);
             linhasMensagem.push('━━━━━━━━━━━━━━━━━━━━━━');
@@ -3031,6 +3110,157 @@
             if (btnZap) {
                 btnZap.href = `https://wa.me/5511926834439?text=${encodeURIComponent(mensagemCompleta)}`;
             }
+        }
+
+        function formatarTelefoneBRInput(valor) {
+            let digits = String(valor || '').replace(/\D/g, '');
+            if (digits.startsWith('55') && digits.length >= 12) {
+                digits = digits.slice(2);
+            }
+            digits = digits.slice(0, 11);
+            if (digits.length === 0) return '';
+            if (digits.length <= 2) return `(${digits}`;
+            if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+            if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+            return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+        }
+
+        function validarWhatsAppSimulador(valor) {
+            let digits = String(valor || '').replace(/\D/g, '');
+            if (digits.startsWith('55') && (digits.length === 12 || digits.length === 13)) {
+                digits = digits.slice(2);
+            }
+            if (digits.length !== 10 && digits.length !== 11) {
+                return { valid: false, msg: 'Informe seu WhatsApp com DDD (10 ou 11 dígitos).' };
+            }
+            const ddd = parseInt(digits.slice(0, 2), 10);
+            const assinante = digits.slice(2);
+            if (ddd < 11 || ddd > 99) {
+                return { valid: false, msg: 'O DDD informado parece inválido. Confira os dois primeiros números.' };
+            }
+            if (/^(\d)\1+$/.test(digits) || /^(\d)\1+$/.test(assinante)) {
+                return { valid: false, msg: 'Por favor, informe um número de WhatsApp real para contato.' };
+            }
+            if (['123456789', '987654321', '12345678', '87654321'].includes(assinante) || assinante === '912345678') {
+                return { valid: false, msg: 'Por favor, informe um número de WhatsApp válido.' };
+            }
+            if (digits.length === 11 && assinante[0] !== '9') {
+                return { valid: false, msg: 'Celulares com 11 dígitos devem começar com 9 após o DDD.' };
+            }
+            return { valid: true, digits };
+        }
+
+        function limparErroContatoSimulador() {
+            const nomeEl = document.getElementById('simulador-nome-cliente');
+            const whatsEl = document.getElementById('simulador-whatsapp-cliente');
+            const errBox = document.getElementById('simulador-erro-contato');
+            if (nomeEl) nomeEl.classList.remove('sim-field-invalid');
+            if (whatsEl) whatsEl.classList.remove('sim-field-invalid');
+            if (errBox) errBox.classList.add('hidden');
+        }
+
+        function mostrarErroContatoSimulador(msg, inputEl) {
+            const errBox = document.getElementById('simulador-erro-contato');
+            const errTxt = document.getElementById('simulador-erro-contato-texto');
+            if (errTxt) errTxt.textContent = msg;
+            if (errBox) errBox.classList.remove('hidden');
+            if (inputEl) {
+                inputEl.classList.add('sim-field-invalid');
+                inputEl.focus();
+            }
+        }
+
+        function onEditarContatoSimulador() {
+            limparErroContatoSimulador();
+            atualizarResumoSimulador();
+        }
+
+        function onInputWhatsAppSimulador(inputEl) {
+            if (!inputEl) return;
+            inputEl.value = formatarTelefoneBRInput(inputEl.value);
+            onEditarContatoSimulador();
+        }
+
+        function dispararCapturaSilenciosaSimulador(payload) {
+            const bodyStr = JSON.stringify(payload);
+            const dedupKey = `${payload.whatsapp}|${payload.solucaoKey}|${payload.nome}`;
+            const agora = Date.now();
+            if (ultimaCapturaSimulador.key === dedupKey && (agora - ultimaCapturaSimulador.at) < 4000) {
+                return;
+            }
+            ultimaCapturaSimulador = { key: dedupKey, at: agora };
+
+            try {
+                if (typeof fetch === 'function') {
+                    fetch('/api/lead', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: bodyStr,
+                        keepalive: true
+                    }).catch(() => {
+                        if (navigator.sendBeacon) {
+                            navigator.sendBeacon('/api/lead', new Blob([bodyStr], { type: 'application/json' }));
+                        }
+                    });
+                    return;
+                }
+            } catch (e) {}
+
+            try {
+                if (navigator.sendBeacon) {
+                    navigator.sendBeacon('/api/lead', new Blob([bodyStr], { type: 'application/json' }));
+                }
+            } catch (e) {}
+        }
+
+        const btnEnvioSimulador = document.getElementById('btn-enviar-simulacao-whatsapp');
+        if (btnEnvioSimulador) {
+            btnEnvioSimulador.addEventListener('click', (e) => {
+                limparErroContatoSimulador();
+
+                const nomeEl = document.getElementById('simulador-nome-cliente');
+                const whatsEl = document.getElementById('simulador-whatsapp-cliente');
+                const hpEl = document.getElementById('simulador-website-hp');
+                const outroEl = document.getElementById('simulador-outro-texto');
+
+                const nomeVal = (nomeEl?.value || '').trim();
+                const whatsVal = (whatsEl?.value || '').trim();
+
+                if (nomeVal.length < 2) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    mostrarErroContatoSimulador('Por favor, informe seu nome ou empresa para continuarmos.', nomeEl);
+                    return;
+                }
+
+                const checkWhats = validarWhatsAppSimulador(whatsVal);
+                if (!checkWhats.valid) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    mostrarErroContatoSimulador(checkWhats.msg, whatsEl);
+                    return;
+                }
+
+                atualizarResumoSimulador();
+
+                const payload = {
+                    nome: nomeVal,
+                    whatsapp: whatsVal,
+                    website: (hpEl?.value || '').trim(),
+                    solucaoKey: solucaoAtual,
+                    modeloReferencia: modeloReferenciaAtual,
+                    adicionais: Array.from(adicionaisSelecionados),
+                    plus: Array.from(plusSelecionados),
+                    outroTexto: (outroEl?.value || '').trim(),
+                    utms: obterUTMsSessao()
+                };
+
+                dispararCapturaSilenciosaSimulador(payload);
+                trackStudioEvent('simulador_lead_enviado', {
+                    solucao: solucaoAtual,
+                    modelo: modeloReferenciaAtual || 'nenhum'
+                });
+            });
         }
 
         // Inicializar Simulador na carga (Sites Institucionais em 1º lugar)
@@ -4148,6 +4378,7 @@
 
             // Rastreamento global de cliques no WhatsApp para o Google Analytics 4
             document.addEventListener('click', (e) => {
+                if (e.defaultPrevented) return;
                 const waLink = e.target.closest('a[href*="wa.me"]');
                 if (!waLink) return;
                 let origem = 'outro';
