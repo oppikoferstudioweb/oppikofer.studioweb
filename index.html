@@ -435,6 +435,24 @@
             opacity: 0;
             pointer-events: none;
         }
+        .brand-logo-nav {
+            height: 23px;
+            width: auto;
+        }
+        .brand-logo-footer {
+            height: 19px;
+            width: auto;
+        }
+        .nav-cta-desktop {
+            display: none;
+        }
+        @media (min-width: 640px) {
+            .brand-logo-nav { height: 26px; }
+            .brand-logo-footer { height: 22px; }
+        }
+        @media (min-width: 1024px) {
+            .nav-cta-desktop { display: inline-flex; }
+        }
     </style>
 
     <!-- Tailwind CSS Pré-compilado (após <style> para preservar a exata ordem de cascata da CDN) -->
@@ -448,12 +466,12 @@
             <!-- BLOCO ESQUERDO: LOGO OFICIAL COM LEITURA NÍTIDA -->
             <div class="flex-1 flex items-center justify-start">
                 <a href="#" class="flex items-center touch-action">
-                    <img src="Assets/imagens/logo-horiz-transp.webp" 
+                    <img src="Assets/imagens/logo-horiz-sw.webp" 
                          alt="Oppikofer Studio Web" 
                          fetchpriority="high"
                          decoding="async"
-                         class="h-7 sm:h-10 w-auto object-contain transition duration-200 hover:opacity-90"
-                         onerror="this.onerror=null; this.src='Assets/imagens/logo-horizontal.webp';">
+                         class="brand-logo-nav object-contain transition duration-200 hover:opacity-90"
+                         onerror="this.onerror=null; this.src='Assets/imagens/logo-horiz-transp.webp';">
                 </a>
             </div>
 
@@ -474,7 +492,7 @@
             <div class="flex-1 flex items-center justify-end gap-2">
                 <a href="https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Acessei%20o%20site%20e%20gostaria%20de%20um%20orçamento." 
                    target="_blank" 
-                   class="touch-action bg-deep-cobalt/15 hover:bg-deep-cobalt/25 border border-blue-500/60 text-cyan-200 lg:border-transparent lg:bg-deep-cobalt lg:hover:bg-blue-600 lg:text-white font-medium px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs transition duration-300 flex items-center gap-1.5 sm:gap-2 shrink-0 active:scale-95">
+                   class="nav-cta-desktop touch-action bg-deep-cobalt/15 hover:bg-deep-cobalt/25 border border-blue-500/60 text-cyan-200 lg:border-transparent lg:bg-deep-cobalt lg:hover:bg-blue-600 lg:text-white font-medium px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs transition duration-300 items-center gap-1.5 sm:gap-2 shrink-0 active:scale-95">
                     <span>Iniciar Projeto</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
@@ -1880,7 +1898,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
             <!-- Logo Marca Discreta -->
             <div class="flex items-center">
-                <img src="Assets/imagens/logo-horiz-transp.webp" alt="Oppikofer Studio Web" loading="lazy" decoding="async" class="h-7 sm:h-8 w-auto opacity-90" onerror="this.style.display='none'">
+                <img src="Assets/imagens/logo-horiz-sw.webp" alt="Oppikofer Studio Web" loading="lazy" decoding="async" class="brand-logo-footer opacity-90" onerror="this.style.display='none'">
             </div>
 
             <!-- Link Limpo do Instagram Oficial (com margem direita no desktop para não colidir com a pílula da Maya IA) -->
