@@ -1,21 +1,16 @@
-# Oppikofer • Studio Web — Portfólio & Simulador Interativo
+# Oppikofer • Studio Web — Portfólio, Simulador & Consultora IA
 
-Portfólio oficial de **Wallace Oppikofer** (Desenvolvedor Frontend), reunindo 10 aplicações web responsivas Mobile-First, comparativo interativo, simulador dinâmico de projetos por nicho e visualizador executivo de propostas comerciais.
+Site oficial do **Oppikofer • Studio Web**, reunindo vitrine interativa de projetos web Mobile-First, simulador dinâmico de escopo integrado ao CRM e a consultora digital **Maya IA**.
 
 🔗 **Acesse ao vivo:** [oppikoferstudioweb.vercel.app](https://oppikoferstudioweb.vercel.app)
 
 ## ✨ Funcionalidades Principais
-- **Vitrine de 10 Projetos Reais:** Agrupamento por nicho, filtros por segmento e navegador compacto no mobile (`< 1 / 10 >`).
-- **Simulador Dinâmico de Projetos (`#simulador`):** Seleção de escopo por nicho (Landing Pages, Catálogos, Sites Institucionais, Convites e Demanda Personalizada) com montagem automática de resumo estruturado para WhatsApp.
-- **Visualizador de Propostas (`proposta.html`):** Decodificação de links compactos (`Base64URL` / `LZString`) com fluxo de aprovação e checklist técnico.
-- **Experiência & Animações:** Rolagem suave com **Lenis** e animações **GSAP ScrollTrigger** (incluindo efeito *word-scrub* na seção Sobre).
+- **Vitrine de Modelos Interativos:** Prévia responsiva com alternância **Celular / Computador** e filtros por segmento.
+- **Simulador Sob Medida (`#simulador`):** Configura formato, recursos adicionais, previsão dinâmica de entrega e captura o lead com validação e envio direto para o WhatsApp.
+- **Consultora Virtual (Maya IA):** Assistente conversacional 24/7 via API serverless com failover multi-provedor para orientar visitantes sobre formatos e prazos.
+- **Visualizador de Propostas & Entrega (`proposta.html` / `entrega.html`):** Links compactos compartilháveis com checklist técnico e aprovação.
 
-## 🛠️ Tecnologias Utilizadas
-- HTML5 Semântico
-- Tailwind CSS
-- JavaScript (ES6+)
-- GSAP + ScrollTrigger & Lenis Smooth Scroll
-- LZ-String (compressão de URLs)
-
----
-Desenvolvido por **Wallace Oppikofer** • [LinkedIn / Portfólio](https://oppikoferstudioweb.vercel.app)
+## 🛠️ Stack
+- HTML5 Semântico · Tailwind CSS (build estático otimizado) · JavaScript (ES6+)
+- GSAP + ScrollTrigger · Lenis Smooth Scroll · LZ-String
+- Vercel Serverless Functions (Node.js) · Supabase · Resend
