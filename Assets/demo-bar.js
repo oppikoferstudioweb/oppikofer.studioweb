@@ -8,7 +8,7 @@
   const modelo = (scriptEl && scriptEl.getAttribute('data-modelo')) || document.title || 'Projeto Demonstrativo';
   const customMsg = scriptEl && scriptEl.getAttribute('data-mensagem');
   const whatsapp = (scriptEl && scriptEl.getAttribute('data-whatsapp')) || '5511926834439';
-  const portfolioBase = (scriptEl && scriptEl.getAttribute('data-portfolio')) || 'https://oppikoferstudioweb.vercel.app/';
+  const portfolioBase = (scriptEl && scriptEl.getAttribute('data-portfolio')) || 'https://oppikoferstudioweb.com.br/';
 
   const slug = modelo
     .toLowerCase()

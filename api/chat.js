@@ -610,7 +610,7 @@ module.exports = async (req, res) => {
             chatUrl: 'https://openrouter.ai/api/v1/chat/completions',
             key: String(process.env.OPENROUTER_API_KEY || '').trim(),
             defaultModels: ['openrouter/free', 'meta-llama/llama-3.3-70b-instruct:free', 'google/gemma-3-27b-it:free'],
-            extraHeaders: { 'HTTP-Referer': 'https://oppikoferstudioweb.vercel.app', 'X-Title': 'Oppikofer Studio Web - Maya' }
+            extraHeaders: { 'HTTP-Referer': 'https://oppikoferstudioweb.com.br', 'X-Title': 'Oppikofer Studio Web - Maya' }
         });
 
         // 5º Provedor (Opcional): OpenAI gpt-4o-mini

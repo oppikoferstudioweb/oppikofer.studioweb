@@ -10,7 +10,7 @@
  */
 
 const ORIGINS_PERMITIDAS = new Set([
-    'https://oppikoferstudioweb.vercel.app',
+    'https://oppikoferstudioweb.com.br',
     'http://localhost:3000',
     'http://127.0.0.1:3000',
     'http://localhost:5500',
@@ -523,7 +523,7 @@ async function handler(req, res) {
     if (ORIGINS_PERMITIDAS.has(origin)) {
         res.setHeader('Access-Control-Allow-Origin', origin);
     } else {
-        res.setHeader('Access-Control-Allow-Origin', 'https://oppikoferstudioweb.vercel.app');
+        res.setHeader('Access-Control-Allow-Origin', 'https://oppikoferstudioweb.com.br');
     }
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');

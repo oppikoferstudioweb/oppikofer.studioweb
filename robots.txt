@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /proposta.html
+Disallow: /entrega.html
+
+Sitemap: https://oppikoferstudioweb.com.br/sitemap.xml

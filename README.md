@@ -2,7 +2,7 @@
 
 Site oficial do **Oppikofer • Studio Web**, reunindo vitrine interativa de projetos web Mobile-First, simulador dinâmico de escopo integrado ao CRM e a consultora digital **Maya IA**.
 
-🔗 **Acesse ao vivo:** [oppikoferstudioweb.vercel.app](https://oppikoferstudioweb.vercel.app)
+🔗 **Acesse ao vivo:** [oppikoferstudioweb.vercel.app](https://oppikoferstudioweb.com.br)
 
 ## ✨ Funcionalidades Principais
 - **Vitrine de Modelos Interativos:** Prévia responsiva com alternância **Celular / Computador** e filtros por segmento.

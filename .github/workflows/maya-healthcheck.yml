@@ -15,7 +15,7 @@ jobs:
           node -e "
           const sleep = (ms) => new Promise(r => setTimeout(r, ms));
           (async () => {
-            const url = 'https://oppikoferstudioweb.vercel.app/api/chat';
+            const url = 'https://oppikoferstudioweb.com.br/api/chat';
             const ask = async (messages, label) => {
               let lastErr = null;
               for (let attempt = 1; attempt <= 2; attempt++) {
