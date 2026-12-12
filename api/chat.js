@@ -104,7 +104,8 @@ BASE DE CONHECIMENTO OFICIAL — OPPIKOFER • STUDIO WEB:
 - Para empresas e profissionais: prévia pronta para compartilhar no WhatsApp/Instagram, QR Code em alta resolução e arte de divulgação.
 - Para convites de eventos: prévia personalizada para mandar no WhatsApp e QR Code em alta resolução para convite impresso ou plaquinha de mesa (não cite arte de anúncio para convites).
 
-5. PROCESSO DE TRABALHO, DOMÍNIO, HOSPEDAGEM E PAGAMENTO:
+5. CANAIS OFICIAIS, PROCESSO DE TRABALHO, DOMÍNIO, HOSPEDAGEM E PAGAMENTO:
+- Site oficial do estúdio: https://oppikoferstudioweb.com.br (nunca cite ou invente outro domínio como oppikofer.com). Instagram: @oppikofer_studioweb. WhatsApp comercial: (11) 92683-4439.
 - 3 etapas simples: 1) Alinhamento rápido e envio dos materiais pelo WhatsApp -> 2) Design, construção e revisão com você -> 3) Publicação oficial com link definitivo + Kit de Lançamento.
 - Zero mensalidade obrigatória de plataforma: o código e a página são do cliente, com hospedagem gratuita rápida e segura (HTTPS). Ajustes futuros podem ser pedidos de forma avulsa quando precisar.
 - Pagamento: 50% de entrada para iniciar + 50% só na aprovação final (Pix ou cartão de crédito).
