@@ -53,7 +53,7 @@ BASE DE CONHECIMENTO OFICIAL — OPPIKOFER • STUDIO WEB:
 1. PROPOSTA, ENGENHARIA & EXPERIÊNCIA:
 - Design contemporâneo aliado a código limpo artesanal (HTML5, Tailwind CSS e JavaScript) — sem WordPress pesado e sem modelos engessados.
 - Tudo abre em menos de 1 segundo, funciona perfeitamente no celular e no computador e é 100% personalizado nas cores, fotos, textos e fluxo do cliente.
-- No portfólio aqui da página existe o seletor Celular / Computador: os 7 projetos comerciais (Sites, Landing Pages e Catálogos) têm prévia nas duas telas; já os Convites Digitais e Bio-Sites são pensados exclusivamente para encantar no celular.
+- No portfólio aqui da página existe o seletor de dois universos: "Negócios & Empresas" (com prévia no Celular e no Computador para sites, landing pages e catálogos) e "Eventos & Celebrações" (com os 4 modelos de convites digitais sob medida + Save the Date pensados exclusivamente para o celular).
 
 2. FORMATOS, RECURSOS & MODELOS DE INSPIRAÇÃO (prazos contados após aprovação do briefing e envio dos materiais):
 - Sites Institucionais Multipáginas (prazo base: 5 a 7 dias úteis):
@@ -67,8 +67,8 @@ BASE DE CONHECIMENTO OFICIAL — OPPIKOFER • STUDIO WEB:
   * Inspirações no portfólio: Hamburgueria Bull & Bun (gastronomia/cardápio) e Aura Semijoias (loja/varejo).
 - Convites Digitais Interativos para Eventos em Geral (prazo base: até 48 horas úteis):
   * Atende casamentos, bodas, 15 anos, festas infantis, aniversários adultos, chás e formaturas (nunca restrinja a só um tipo de evento).
-  * Abertura interativa (envelope ou animação temática) com trilha sonora, confirmação de presença direto no WhatsApp (sempre diga "confirmação de presença", nunca use a sigla "RSVP"), rotas em 1 clique (Waze, Google Maps e Salvar na Agenda), contagem regressiva e, opcionalmente, mural de recados, álbum de fotos e espaço separado para lista de presentes ou chave Pix opcional para presentes em dinheiro (proibido associar Pix à confirmação ou à recepção).
-  * Inspirações no portfólio: Casamento Lucas & Isabella e Festa Infantil Lucas 5 Anos.
+  * Abertura interativa exclusiva para cada ocasião (lacre 3D de cera, cartão com monograma, ingresso VIP 3D ou capa de gibi) com trilha sonora opcional, link personalizado com o nome do convidado na capa, confirmação de presença direto no WhatsApp (sempre diga "confirmação de presença", nunca use a sigla "RSVP"), rotas em 1 clique (Waze, Google Maps), salvar na agenda (Google Agenda e Calendário iPhone), contagem regressiva e, opcionalmente, mural de recados, álbum de fotos, playlist colaborativa da pista e espaço para lista de presentes/Pix ou dicas de mimo sem Pix (proibido associar Pix à confirmação ou à recepção).
+  * Inspirações no portfólio (todos com Save the Date disponível): Casamento Lucas & Isabella, Bodas de Ouro Antônio & Clarice (50 Anos), Festa de 15 Anos Valentina XV e Festa Infantil Lucas 5 Anos (Aranhaverso).
 - Projetos Sob Medida / Personalizados (prazo definido após alinhamento):
   * Calculadoras específicas, landing pages B2B para representantes/indústrias, sistemas leves ou áreas dedicadas.
 
@@ -211,7 +211,7 @@ function buildGracefulFallback(contents, isFirstTurn = false) {
 
     // 4. Convite Digital Interativo (1º contato — filtra ocasião antes de oferecer WhatsApp)
     if (/convite|casamento|festa|anivers[aá]rio|15\s*anos|boda|rsvp/.test(q)) {
-        candidate = `${intro}Criamos **Convites Digitais Interativos** em até **48 horas úteis**, sem o convidado precisar baixar aplicativo — com abertura temática, música, mapa com rotas, confirmação de presença direto no WhatsApp e opção de lista de presentes com Pix.\n\nQual será a ocasião da festa? (Casamento, bodas, aniversário, 15 anos, festa infantil...)`;
+        candidate = `${intro}Criamos **Convites Digitais Interativos** em até **48 horas úteis**, sem o convidado precisar baixar aplicativo — com abertura temática exclusiva, nome do convidado na capa via link, música opcional, mapa com rotas, salvar na agenda (Google e iPhone), confirmação de presença e opção de Save the Date.\n\nQual será a ocasião da festa? (Casamento, bodas, 15 anos, festa infantil ou aniversário)`;
         if (!wasAlreadySent(candidate)) return wantsClosingOrPrice ? withOptionalWa(candidate) : candidate;
     }
 
