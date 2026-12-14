@@ -347,16 +347,139 @@
                     inset 0 1px 0.5px rgba(255, 255, 255, 0.3);
             }
         }
+        /* Seletor Secundário: Toggle Pílula Deslizante Celular / Computador */
+        .device-pill-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 3px;
+            border-radius: 9999px;
+            background: rgba(226, 232, 240, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+        }
+        .device-pill-indicator {
+            position: absolute;
+            top: 3px;
+            bottom: 3px;
+            left: 3px;
+            border-radius: 9999px;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.06);
+            transition: transform 0.38s cubic-bezier(0.34, 1.32, 0.64, 1), width 0.38s cubic-bezier(0.34, 1.32, 0.64, 1);
+            will-change: transform, width;
+            pointer-events: none;
+        }
         .device-mode-btn {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
             color: #475569;
+            white-space: nowrap;
+            transition: color 0.22s ease, transform 0.15s ease;
+            cursor: pointer;
         }
         .device-mode-btn:hover {
             color: #0f172a;
         }
+        .device-mode-btn:active {
+            transform: scale(0.96);
+        }
         .device-mode-btn.active {
-            background: #ffffff;
             color: #0f172a;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(15, 23, 42, 0.06);
+        }
+
+        /* Seletor Principal de Universo (Nível 1 — Sliding Pill com Spring Fluido) */
+        .universe-switcher {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 5px;
+            border-radius: 9999px;
+            background: rgba(226, 232, 240, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.07);
+            max-width: 100%;
+        }
+        .universe-indicator {
+            position: absolute;
+            top: 5px;
+            bottom: 5px;
+            left: 5px;
+            border-radius: 9999px;
+            background: #0f172a;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+            transition: transform 0.46s cubic-bezier(0.34, 1.28, 0.64, 1), width 0.46s cubic-bezier(0.34, 1.28, 0.64, 1);
+            will-change: transform, width;
+            pointer-events: none;
+        }
+        .universe-tab {
+            position: relative;
+            z-index: 2;
+            padding: 9px 20px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            white-space: nowrap;
+            transition: color 0.26s ease, transform 0.15s ease;
+            cursor: pointer;
+        }
+        .universe-tab:hover {
+            color: #0f172a;
+        }
+        .universe-tab:active {
+            transform: scale(0.97);
+        }
+        .universe-tab.active {
+            color: #ffffff;
+        }
+        @media (max-width: 639px) {
+            .universe-switcher {
+                width: 100%;
+            }
+            .universe-tab {
+                flex: 1 1 0%;
+                padding: 9px 10px;
+                font-size: 12px;
+                text-align: center;
+            }
+        }
+
+        /* Grade 2x2 simétrica no Desktop para Eventos & Celebrações */
+        @media (min-width: 1024px) {
+            #portfolio-carousel.is-eventos-grid {
+                max-width: 780px;
+                margin-inline: auto;
+            }
+            #portfolio-carousel.is-eventos-grid > .portfolio-item {
+                width: calc((100% - 2rem) / 2);
+            }
+        }
+
+        /* Cascata GPU-only ao alternar de universo */
+        @keyframes portfolioCardIn {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 14px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+        .portfolio-card-enter {
+            animation: portfolioCardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(var(--stagger-i, 0) * 55ms);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .portfolio-card-enter { animation: none; }
         }
 
         /* Reflexo de Vidro Físico na Tela */
@@ -673,7 +796,7 @@
         <div class="max-w-6xl mx-auto relative z-10">
             
             <!-- Cabeçalho do Portfólio -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 reveal-up">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 reveal-up">
                 <div>
                     <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] text-deep-cobalt font-semibold mb-2">
                         <span class="w-5 h-px bg-deep-cobalt/70"></span>
@@ -683,61 +806,81 @@
                         Portfólio de <span class="font-editorial italic font-normal text-blue-700">Soluções</span>
                     </h2>
                 </div>
-                <div class="flex flex-col sm:items-end gap-3">
-                    <p class="text-slate-600 text-xs sm:text-sm max-w-sm md:text-right font-normal leading-relaxed">
-                        Projetos mobile-first sob medida: cada cor, tipografia, seção e interação é adaptável à sua marca.
-                    </p>
-                    <!-- Alternador de Visualização: Celular (Mobile-First) / Computador (Studio Display) -->
-                    <div class="inline-flex self-start sm:self-end items-center p-1 rounded-xl bg-slate-200/85 border border-slate-300/80 shadow-inner" role="group" aria-label="Alternar visualização entre Celular e Computador">
-                        <button type="button" data-device-mode="mobile" class="device-mode-btn touch-action active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                            <i class="fa-solid fa-mobile-screen-button text-[11px]"></i>
-                            <span>Celular</span>
-                        </button>
-                        <button type="button" data-device-mode="desktop" class="device-mode-btn touch-action flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                            <i class="fa-solid fa-desktop text-[11px]"></i>
-                            <span>Computador</span>
-                        </button>
-                    </div>
+                <p class="text-slate-600 text-xs sm:text-sm max-w-sm md:text-right font-normal leading-relaxed">
+                    Projetos mobile-first sob medida: cada cor, tipografia, seção e interação é adaptável à sua marca.
+                </p>
+            </div>
+
+            <!-- NÍVEL 1 (PROTAGONISTA): SELETOR DE UNIVERSO -->
+            <div class="mb-6 flex justify-start md:justify-center">
+                <div id="universe-switcher" class="universe-switcher" role="tablist" aria-label="Universo do portfólio">
+                    <span id="universe-indicator" class="universe-indicator" aria-hidden="true"></span>
+                    <button type="button" role="tab" aria-selected="true" data-universe-tab="negocios" class="universe-tab touch-action active">
+                        Negócios &amp; Empresas
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" data-universe-tab="eventos" class="universe-tab touch-action">
+                        Eventos &amp; Celebrações
+                    </button>
                 </div>
             </div>
 
-            <!-- ABAS DE FILTRO MINIMALISTAS (COM PISTA VISUAL DE ROLAGEM NO MOBILE) -->
-            <div class="w-full mb-7 sm:mb-10 border-b border-slate-300/70 relative">
-                <div id="portfolio-filters-scroll" class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar pr-8 sm:pr-0 scroll-smooth">
-                    <button id="filter-pill-all" class="filter-pill touch-action active text-xs font-medium transition duration-200 shrink-0" data-filter="all">
-                        Todos (10)
+            <!-- NÍVEL 2A: SUBFILTROS DE NEGÓCIOS + TOGGLE CELULAR/COMPUTADOR NA MESMA LINHA -->
+            <div id="negocios-controls-row" class="w-full mb-7 sm:mb-9 border-b border-slate-300/70 relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-1 sm:pb-0">
+                <div class="relative flex-1 min-w-0">
+                    <div id="portfolio-filters-scroll" class="flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar pr-8 sm:pr-0 scroll-smooth">
+                        <button id="filter-pill-all" class="filter-pill touch-action active text-xs font-medium transition duration-200 shrink-0" data-filter="all">
+                            Todos (8)
+                        </button>
+                        <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="institucional">
+                            Institucional &amp; Escritórios
+                        </button>
+                        <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="saude">
+                            Saúde &amp; Estética
+                        </button>
+                        <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="gastronomia">
+                            Gastronomia
+                        </button>
+                        <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="servicos">
+                            Serviços &amp; Profissionais
+                        </button>
+                        <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="moda">
+                            Moda &amp; Catálogo
+                        </button>
+                    </div>
+
+                    <!-- Pista visual elegante de rolagem lateral dos filtros no mobile (somente seta sutil) -->
+                    <button type="button" id="filter-scroll-hint-left" aria-label="Categorias anteriores" class="sm:hidden opacity-0 pointer-events-none absolute left-0 top-0 bottom-[1px] pr-3 pl-0.5 bg-gradient-to-r from-[#eef3f8] from-45% to-transparent flex items-center text-slate-600 hover:text-deep-cobalt transition-opacity duration-200 cursor-pointer z-10">
+                        <span class="w-6 h-6 rounded-full bg-white/95 border border-slate-300/80 shadow-sm flex items-center justify-center">
+                            <i class="fa-solid fa-chevron-left text-[9px]"></i>
+                        </span>
                     </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="institucional">
-                        Institucional &amp; Escritórios
-                    </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="saude">
-                        Saúde &amp; Estética
-                    </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="eventos">
-                        Convites &amp; Eventos
-                    </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="gastronomia">
-                        Gastronomia
-                    </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="servicos">
-                        Serviços &amp; Profissionais
-                    </button>
-                    <button class="filter-pill touch-action text-xs font-medium transition duration-200 shrink-0" data-filter="moda">
-                        Moda &amp; Catálogo
+                    <button type="button" id="filter-scroll-hint-right" aria-label="Ver mais categorias" class="sm:hidden absolute right-0 top-0 bottom-[1px] pl-4 pr-0.5 bg-gradient-to-l from-[#eef3f8] from-50% to-transparent flex items-center text-deep-cobalt transition-opacity duration-200 cursor-pointer z-10">
+                        <span class="w-6 h-6 rounded-full bg-white/95 border border-blue-500/35 shadow-sm flex items-center justify-center">
+                            <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                        </span>
                     </button>
                 </div>
 
-                <!-- Pista visual elegante de rolagem lateral dos filtros no mobile (somente seta sutil) -->
-                <button type="button" id="filter-scroll-hint-left" aria-label="Categorias anteriores" class="sm:hidden opacity-0 pointer-events-none absolute left-0 top-0 bottom-[1px] pr-3 pl-0.5 bg-gradient-to-r from-[#eef3f8] from-45% to-transparent flex items-center text-slate-600 hover:text-deep-cobalt transition-opacity duration-200 cursor-pointer z-10">
-                    <span class="w-6 h-6 rounded-full bg-white/95 border border-slate-300/80 shadow-sm flex items-center justify-center">
-                        <i class="fa-solid fa-chevron-left text-[9px]"></i>
-                    </span>
-                </button>
-                <button type="button" id="filter-scroll-hint-right" aria-label="Ver mais categorias" class="sm:hidden absolute right-0 top-0 bottom-[1px] pl-4 pr-0.5 bg-gradient-to-l from-[#eef3f8] from-50% to-transparent flex items-center text-deep-cobalt transition-opacity duration-200 cursor-pointer z-10">
-                    <span class="w-6 h-6 rounded-full bg-white/95 border border-blue-500/35 shadow-sm flex items-center justify-center">
-                        <i class="fa-solid fa-chevron-right text-[9px]"></i>
-                    </span>
-                </button>
+                <!-- Toggle Pílula Deslizante Celular / Computador alinhado à direita -->
+                <div id="device-pill-switch" class="device-pill-switch self-start sm:self-auto shrink-0 mb-1.5 sm:mb-2" role="group" aria-label="Alternar visualização entre Celular e Computador">
+                    <span id="device-pill-indicator" class="device-pill-indicator" aria-hidden="true"></span>
+                    <button type="button" data-device-mode="mobile" class="device-mode-btn touch-action active">
+                        <i class="fa-solid fa-mobile-screen-button text-[10px]"></i>
+                        <span>Celular</span>
+                    </button>
+                    <button type="button" data-device-mode="desktop" class="device-mode-btn touch-action">
+                        <i class="fa-solid fa-desktop text-[10px]"></i>
+                        <span>Computador</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- NÍVEL 2B: LEGENDA LIMPA PARA EVENTOS & CELEBRAÇÕES -->
+            <div id="eventos-subtitle-bar" class="hidden mb-7 sm:mb-9 pb-3 border-b border-slate-300/70 items-center justify-between gap-3 text-xs text-slate-600">
+                <span class="inline-flex items-center gap-2 font-medium text-slate-700">
+                    <i class="fa-solid fa-mobile-screen-button text-deep-cobalt"></i>
+                    <span>4 convites digitais sob medida + Save the Date · Experiência exclusiva Mobile-First para WhatsApp</span>
+                </span>
             </div>
 
             <!-- AVISO DISCRETO PARA MODO COMPUTADOR (EXPLICA EXCLUSIVIDADE MOBILE DE CONVITES E BIO-SITE) -->
@@ -761,7 +904,7 @@
             <div id="portfolio-carousel" class="flex flex-nowrap overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible gap-6 sm:gap-8 pb-4 sm:pb-0 snap-x snap-mandatory no-scrollbar w-full">
 
                 <!-- CARD 1: CLÍNICA DE ESTÉTICA ÉLYSÉE -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="saude" data-desktop-src="Assets/imagens/desktop/clinica-premium.jpg">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-universe="negocios" data-category="saude" data-desktop-src="Assets/imagens/desktop/clinica-premium.jpg">
                     <div>
                         <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -776,7 +919,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/clinica-premium.jpeg" 
                                          alt="Projeto Clínica Élysée" 
-                                         loading="lazy" decoding="async"
+                                         loading="eager" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -827,7 +970,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/catalogo-biju.jpeg" 
                                          alt="Projeto Catálogo Semijoias" 
-                                         loading="lazy" decoding="async"
+                                         loading="eager" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -877,7 +1020,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/advocacia-institucional.jpg" 
                                          alt="Projeto Viana & Alencar Advogados - Site Institucional Multipáginas" 
-                                         loading="lazy" decoding="async"
+                                         loading="eager" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -927,7 +1070,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/salao-beleza.jpg" 
                                          alt="Projeto Atelier Lumière - Salão de Beleza" 
-                                         loading="lazy" decoding="async"
+                                         loading="eager" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -977,7 +1120,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/hamb-bull.jpeg" 
                                          alt="Projeto Hamburgueria Bull & Bun" 
-                                         loading="lazy" decoding="async"
+                                         loading="eager" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -1027,7 +1170,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/cafeteria.jpeg" 
                                          alt="Projeto Origem Café" 
-                                         loading="lazy" decoding="async"
+                                         loading="eager" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -1078,7 +1221,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/barbearia-viking.jpeg" 
                                          alt="Projeto Barbearia Viking" 
-                                         loading="lazy" decoding="async"
+                                         loading="eager" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -1115,7 +1258,7 @@
                 </div>
 
                 <!-- CARD 2: CONVITE DE CASAMENTO (LUCAS & ISABELLA) -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-rose-400/40 transition-all duration-300" data-category="eventos" data-desktop-hidden="true">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-rose-400/40 transition-all duration-300" data-universe="eventos" data-category="eventos">
                     <div>
                         <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-rose-50/50 to-slate-100/90 border border-rose-200/50 mb-5 flex flex-col items-center justify-center">
@@ -1130,7 +1273,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/casamento.jpeg" 
                                          alt="Convite Interativo de Casamento" 
-                                         loading="lazy" decoding="async"
+                                         loading="eager" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -1142,35 +1285,148 @@
                         <!-- Tags e Conteúdo do Card -->
                         <div class="flex items-center gap-2 mb-2.5">
                             <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
-                                Convites & Eventos
+                                Convites &amp; Eventos
                             </span>
                             <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
                                 Casamento
                             </span>
                         </div>
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-rose-700 transition duration-200">
-                            Lucas & Isabella • Casamento
+                            Lucas &amp; Isabella • Casamento
                         </h3>
                         <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
-                            Convite interativo elegante com confirmação de presença (RSVP), trilha sonora com player, rota direta no Waze/Google Maps, lista de presentes e mural.
+                            Convite interativo com lacre 3D, trilha sonora, confirmação de presença, rota no Waze/Maps, lista de presentes e Save the Date.
                         </p>
                     </div>
 
                     <div>
-                        <a href="https://demo-convite-casamento.vercel.app" target="_blank" 
+                        <a href="https://demo-convite-casamento.vercel.app" target="_blank" rel="noopener noreferrer"
                            class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                            <span>Abrir Demonstração</span>
+                            <span>Abrir Convite</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
                         </a>
-                        <button type="button" onclick="simularModelo('convite', 'Lucas & Isabella')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
-                            <span>Simular projeto neste estilo</span>
-                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                        </button>
+                        <div class="mt-2.5 flex items-center justify-center gap-3 text-[11px] font-medium">
+                            <a href="https://demo-convite-casamento.vercel.app/save-the-date.html" target="_blank" rel="noopener noreferrer" class="text-deep-cobalt hover:underline">
+                                Ver Save the Date
+                            </a>
+                            <span class="text-slate-300" aria-hidden="true">·</span>
+                            <button type="button" onclick="simularModelo('convite', 'Lucas & Isabella')" class="touch-action text-slate-500 hover:text-deep-cobalt transition-colors cursor-pointer">
+                                Simular neste estilo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2B: CONVITE BODAS DE OURO (ANTÔNIO & CLARICE - 50 ANOS) -->
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-amber-400/50 transition-all duration-300" data-universe="eventos" data-category="eventos">
+                    <div>
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-amber-50/60 to-slate-100/90 border border-amber-200/60 mb-5 flex flex-col items-center justify-center">
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
+                                </div>
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-slate-950 relative ring-1 ring-white/10">
+                                    <div class="screen-glare"></div>
+                                    <img src="Assets/imagens/bodas-50.jpg" 
+                                         alt="Convite Interativo Bodas de Ouro 50 Anos" 
+                                         loading="eager" decoding="async"
+                                         class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
+                                </div>
+                            </div>
+                            <div class="device-drop-shadow"></div>
+                        </div>
+
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
+                                Convites &amp; Eventos
+                            </span>
+                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-amber-700">
+                                Bodas 50 Anos
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-amber-700 transition duration-200">
+                            Antônio &amp; Clarice • Bodas de Ouro
+                        </h3>
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
+                            Cartão clássico com monograma, linha do tempo da família, leitura confortável para todas as idades, agenda iPhone/Google e mural de homenagens.
+                        </p>
+                    </div>
+
+                    <div>
+                        <a href="https://demo-bodas-50.vercel.app" target="_blank" rel="noopener noreferrer"
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Convite</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <div class="mt-2.5 flex items-center justify-center gap-3 text-[11px] font-medium">
+                            <a href="https://demo-bodas-50.vercel.app/save-the-date.html" target="_blank" rel="noopener noreferrer" class="text-deep-cobalt hover:underline">
+                                Ver Save the Date
+                            </a>
+                            <span class="text-slate-300" aria-hidden="true">·</span>
+                            <button type="button" onclick="simularModelo('convite', 'Bodas de Ouro (50 Anos)')" class="touch-action text-slate-500 hover:text-deep-cobalt transition-colors cursor-pointer">
+                                Simular neste estilo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2C: CONVITE 15 ANOS (VALENTINA MORAES XV) -->
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-pink-400/50 transition-all duration-300" data-universe="eventos" data-category="eventos">
+                    <div>
+                        <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-pink-50/50 to-slate-100/90 border border-pink-200/50 mb-5 flex flex-col items-center justify-center">
+                            <div class="floating-device w-[208px] bg-gradient-to-b from-slate-800 via-slate-950 to-slate-900 p-[7px] rounded-[2.45rem] ring-1 ring-slate-400/40 relative z-10">
+                                <div class="w-12 h-[9px] bg-slate-950 rounded-full mx-auto mb-[5px] flex items-center justify-center gap-1.5 ring-1 ring-white/[0.06]">
+                                    <span class="w-4 h-[2px] rounded-full bg-slate-700/90"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-800 ring-1 ring-cyan-400/25"></span>
+                                </div>
+                                <div class="aspect-[9/18] rounded-[1.95rem] overflow-hidden bg-slate-950 relative ring-1 ring-white/10">
+                                    <div class="screen-glare"></div>
+                                    <img src="Assets/imagens/festa-15.jpg" 
+                                         alt="Convite Interativo Festa de 15 Anos" 
+                                         loading="eager" decoding="async"
+                                         class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
+                                </div>
+                            </div>
+                            <div class="device-drop-shadow"></div>
+                        </div>
+
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
+                                Convites &amp; Eventos
+                            </span>
+                            <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-pink-700">
+                                15 Anos
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-pink-700 transition duration-200">
+                            Valentina XV • Festa de 15 Anos
+                        </h3>
+                        <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
+                            Backstage Pass 3D holográfico, roteiro em Stories, Dress Code, dicas de mimo e Playlist colaborativa da pista integrada ao RSVP.
+                        </p>
+                    </div>
+
+                    <div>
+                        <a href="https://demo-festa-15.vercel.app" target="_blank" rel="noopener noreferrer"
+                           class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
+                            <span>Abrir Convite</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
+                        </a>
+                        <div class="mt-2.5 flex items-center justify-center gap-3 text-[11px] font-medium">
+                            <a href="https://demo-festa-15.vercel.app/save-the-date.html" target="_blank" rel="noopener noreferrer" class="text-deep-cobalt hover:underline">
+                                Ver Save the Date
+                            </a>
+                            <span class="text-slate-300" aria-hidden="true">·</span>
+                            <button type="button" onclick="simularModelo('convite', 'Valentina XV (15 Anos)')" class="touch-action text-slate-500 hover:text-deep-cobalt transition-colors cursor-pointer">
+                                Simular neste estilo
+                            </button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- CARD 3: CONVITE FESTA INFANTIL (LUCAS 5 ANOS) -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-blue-400/40 transition-all duration-300" data-category="eventos" data-desktop-hidden="true">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-blue-400/40 transition-all duration-300" data-universe="eventos" data-category="eventos">
                     <div>
                         <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-blue-50/50 to-slate-100/90 border border-blue-200/50 mb-5 flex flex-col items-center justify-center">
@@ -1185,7 +1441,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/festa-infantil.jpeg" 
                                          alt="Convite Interativo Festa Infantil" 
-                                         loading="lazy" decoding="async"
+                                         loading="eager" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -1197,30 +1453,35 @@
                         <!-- Tags e Conteúdo do Card -->
                         <div class="flex items-center gap-2 mb-2.5">
                             <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
-                                Convites & Eventos
+                                Convites &amp; Eventos
                             </span>
                             <span class="text-[11px] uppercase font-medium tracking-[0.14em] text-slate-500">
                                 Festa Infantil
                             </span>
                         </div>
                         <h3 class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 mb-2 group-hover:text-blue-700 transition duration-200">
-                            Lucas 5 Anos • Alerta do Aranha
+                            Lucas 5 Anos • Aranhaverso
                         </h3>
                         <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
-                            Experiência temática em estilo HQ com álbum de fotos interativo em cards, contagem regressiva, RSVP, rota no GPS, dicas de presentes e mural de recados.
+                            Abertura HQ com teia em tela cheia, álbum de fotos interativo em cards, contagem regressiva, RSVP, rota no GPS, dicas de presentes e mural.
                         </p>
                     </div>
 
                     <div>
-                        <a href="https://demo-festa-infantil.vercel.app" target="_blank" 
+                        <a href="https://demo-festa-infantil.vercel.app" target="_blank" rel="noopener noreferrer"
                            class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
-                            <span>Abrir Demonstração</span>
+                            <span>Abrir Convite</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
                         </a>
-                        <button type="button" onclick="simularModelo('convite', 'Lucas 5 Anos')" class="touch-action mt-2 w-full py-0.5 text-[11px] font-medium text-slate-500 hover:text-deep-cobalt transition-colors flex items-center justify-center gap-1 cursor-pointer">
-                            <span>Simular projeto neste estilo</span>
-                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                        </button>
+                        <div class="mt-2.5 flex items-center justify-center gap-3 text-[11px] font-medium">
+                            <a href="https://demo-festa-infantil.vercel.app/save-the-date.html" target="_blank" rel="noopener noreferrer" class="text-deep-cobalt hover:underline">
+                                Ver Save the Date
+                            </a>
+                            <span class="text-slate-300" aria-hidden="true">·</span>
+                            <button type="button" onclick="simularModelo('convite', 'Lucas 5 Anos')" class="touch-action text-slate-500 hover:text-deep-cobalt transition-colors cursor-pointer">
+                                Simular neste estilo
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1239,7 +1500,7 @@
                                     <div class="screen-glare"></div>
                                     <img src="Assets/imagens/Bio-site-nutri.jpeg" 
                                          alt="Projeto Dra. Mariana Nutrição & Bio Site" 
-                                         loading="lazy" decoding="async"
+                                         loading="eager" decoding="async"
                                          class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105">
                                 </div>
                             </div>
@@ -1899,7 +2160,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
             <!-- Logo Marca Discreta -->
             <div class="flex items-center">
-                <img src="Assets/imagens/logo-horiz-sw.webp" alt="Oppikofer Studio Web" loading="lazy" decoding="async" class="brand-logo-footer opacity-90" onerror="this.style.display='none'">
+                <img src="Assets/imagens/logo-horiz-sw.webp" alt="Oppikofer Studio Web" loading="eager" decoding="async" class="brand-logo-footer opacity-90" onerror="this.style.display='none'">
             </div>
 
             <!-- Link Limpo do Instagram Oficial (com margem direita no desktop para não colidir com a pílula da Maya IA) -->
@@ -1984,11 +2245,27 @@
 
         const DESKTOP_INITIAL_LIMIT = 6;
         let desktopExpanded = false;
+        let currentUniverse = 'negocios';
         let currentFilter = 'all';
         let currentDeviceMode = 'mobile';
         let firstExpandedCard = null;
+        let animateNextUniverseSwitch = false;
         const deviceModeBtns = document.querySelectorAll('.device-mode-btn');
         const filterPillAll = document.getElementById('filter-pill-all');
+        const universeSwitcher = document.getElementById('universe-switcher');
+        const universeIndicator = document.getElementById('universe-indicator');
+        const universeTabs = document.querySelectorAll('[data-universe-tab]');
+        const negociosControlsRow = document.getElementById('negocios-controls-row');
+        const eventosSubtitleBar = document.getElementById('eventos-subtitle-bar');
+        const devicePillIndicator = document.getElementById('device-pill-indicator');
+
+        function syncDeviceIndicator() {
+            if (!devicePillIndicator) return;
+            const activeBtn = Array.from(deviceModeBtns).find(b => b.getAttribute('data-device-mode') === currentDeviceMode);
+            if (!activeBtn || activeBtn.offsetWidth === 0) return;
+            devicePillIndicator.style.width = `${activeBtn.offsetWidth}px`;
+            devicePillIndicator.style.transform = `translate3d(${Math.max(0, activeBtn.offsetLeft - 3)}px, 0, 0)`;
+        }
 
         function ensureDesktopMockup(item) {
             const desktopSrc = item.getAttribute('data-desktop-src');
@@ -2036,15 +2313,19 @@
         }
 
         function syncDeviceMockups() {
+            const effectiveDeviceMode = currentUniverse === 'eventos' ? 'mobile' : currentDeviceMode;
             let totalEligibleAll = 0;
             portfolioItems.forEach((item) => {
+                const itemUniverse = item.getAttribute('data-universe') || (item.getAttribute('data-category') === 'eventos' ? 'eventos' : 'negocios');
+                if (itemUniverse !== currentUniverse) return;
+
                 const isHiddenInDesktop = item.getAttribute('data-desktop-hidden') === 'true';
-                if (!(currentDeviceMode === 'desktop' && isHiddenInDesktop)) {
+                if (!(effectiveDeviceMode === 'desktop' && isHiddenInDesktop)) {
                     totalEligibleAll++;
                 }
 
                 const mobileMock = item.querySelector('.floating-device');
-                if (currentDeviceMode === 'desktop' && item.getAttribute('data-desktop-src') && !isHiddenInDesktop) {
+                if (effectiveDeviceMode === 'desktop' && item.getAttribute('data-desktop-src') && !isHiddenInDesktop) {
                     const deskMock = ensureDesktopMockup(item);
                     if (mobileMock) mobileMock.classList.add('hidden');
                     if (deskMock) {
@@ -2061,8 +2342,53 @@
                 }
             });
 
-            if (filterPillAll) {
+            if (filterPillAll && currentUniverse === 'negocios') {
                 filterPillAll.textContent = `Todos (${totalEligibleAll})`;
+            }
+        }
+
+        function syncUniverseIndicator() {
+            if (!universeIndicator || !universeSwitcher) return;
+            const activeTab = Array.from(universeTabs).find(t => t.getAttribute('data-universe-tab') === currentUniverse);
+            if (!activeTab) return;
+            const leftOffset = activeTab.offsetLeft - 5;
+            universeIndicator.style.width = `${activeTab.offsetWidth}px`;
+            universeIndicator.style.transform = `translate3d(${Math.max(0, leftOffset)}px, 0, 0)`;
+        }
+
+        function setPortfolioUniverse(nextUniverse, shouldAnimate = true) {
+            if (!nextUniverse || (nextUniverse !== 'negocios' && nextUniverse !== 'eventos')) return;
+            currentUniverse = nextUniverse;
+            animateNextUniverseSwitch = shouldAnimate;
+
+            universeTabs.forEach(tab => {
+                const isActive = tab.getAttribute('data-universe-tab') === currentUniverse;
+                tab.classList.toggle('active', isActive);
+                tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+
+            if (negociosControlsRow) {
+                negociosControlsRow.classList.toggle('hidden', currentUniverse === 'eventos');
+            }
+            if (eventosSubtitleBar) {
+                eventosSubtitleBar.classList.toggle('hidden', currentUniverse !== 'eventos');
+                eventosSubtitleBar.classList.toggle('flex', currentUniverse === 'eventos');
+            }
+
+            if (currentUniverse === 'eventos') {
+                autoSwitchedMsg = '';
+                backToFilterAfterNotice = '';
+            } else {
+                requestAnimationFrame(() => {
+                    syncFilterScrollHints();
+                    syncDeviceIndicator();
+                });
+            }
+
+            requestAnimationFrame(syncUniverseIndicator);
+            updatePortfolioView();
+            if (portfolioCarousel) {
+                portfolioCarousel.scrollTo({ left: 0, behavior: 'smooth' });
             }
         }
 
@@ -2073,6 +2399,9 @@
 
         function updatePortfolioView() {
             const isDesktop = isDesktopEnvironment();
+            const effectiveDeviceMode = currentUniverse === 'eventos' ? 'mobile' : currentDeviceMode;
+            const shouldStagger = animateNextUniverseSwitch;
+            animateNextUniverseSwitch = false;
             let visibleCount = 0;
             let totalMatching = 0;
             firstExpandedCard = null;
@@ -2081,6 +2410,7 @@
 
             // Alternar estrutura entre Grade Centralizada (PC em qualquer largura) e Carrossel Touch (Celular)
             if (portfolioCarousel) {
+                portfolioCarousel.classList.toggle('is-eventos-grid', isDesktop && currentUniverse === 'eventos');
                 if (isDesktop) {
                     portfolioCarousel.classList.remove('flex-nowrap', 'overflow-x-auto', 'snap-x', 'snap-mandatory', 'pb-4');
                     portfolioCarousel.classList.add('flex-wrap', 'justify-center', 'overflow-visible', 'pb-0');
@@ -2095,9 +2425,11 @@
             }
 
             portfolioItems.forEach((item) => {
+                const itemUniverse = item.getAttribute('data-universe') || (item.getAttribute('data-category') === 'eventos' ? 'eventos' : 'negocios');
                 const category = item.getAttribute('data-category');
-                const hideInCurrentMode = (currentDeviceMode === 'desktop' && item.getAttribute('data-desktop-hidden') === 'true');
-                const matchesFilter = !hideInCurrentMode && (currentFilter === 'all' || category === currentFilter || category === 'all');
+                const hideInCurrentMode = (effectiveDeviceMode === 'desktop' && item.getAttribute('data-desktop-hidden') === 'true');
+                const matchesUniverse = itemUniverse === currentUniverse;
+                const matchesFilter = matchesUniverse && !hideInCurrentMode && (currentUniverse === 'eventos' || currentFilter === 'all' || category === currentFilter);
 
                 if (matchesFilter) {
                     const eligibleIdx = totalMatching;
@@ -2105,19 +2437,20 @@
                     if (eligibleIdx === DESKTOP_INITIAL_LIMIT) {
                         firstExpandedCard = item;
                     }
-                    if (isDesktop && currentFilter === 'all' && !desktopExpanded) {
-                        if (eligibleIdx < DESKTOP_INITIAL_LIMIT) {
-                            item.style.display = 'flex';
-                            item.style.opacity = '1';
-                            visibleCount++;
-                        } else {
-                            item.style.display = 'none';
-                            item.style.opacity = '0';
-                        }
-                    } else {
+                    const showCard = !(isDesktop && currentUniverse === 'negocios' && currentFilter === 'all' && !desktopExpanded && eligibleIdx >= DESKTOP_INITIAL_LIMIT);
+                    if (showCard) {
                         item.style.display = 'flex';
                         item.style.opacity = '1';
+                        if (shouldStagger) {
+                            item.style.setProperty('--stagger-i', String(visibleCount));
+                            item.classList.remove('portfolio-card-enter');
+                            void item.offsetWidth;
+                            item.classList.add('portfolio-card-enter');
+                        }
                         visibleCount++;
+                    } else {
+                        item.style.display = 'none';
+                        item.style.opacity = '0';
                     }
                 } else {
                     item.style.display = 'none';
@@ -2130,9 +2463,9 @@
                 mobileModelCount.textContent = totalMatching === 1 ? '1 Modelo' : `${totalMatching} Modelos`;
             }
 
-            // Controle do botão "Carregar Mais / Recolher" no desktop (inclusive meia-tela/janela reduzida)
+            // Controle do botão "Carregar Mais / Recolher" no desktop (apenas em Negócios)
             if (loadMoreContainer) {
-                if (isDesktop && currentFilter === 'all' && totalMatching > DESKTOP_INITIAL_LIMIT) {
+                if (isDesktop && currentUniverse === 'negocios' && currentFilter === 'all' && totalMatching > DESKTOP_INITIAL_LIMIT) {
                     loadMoreContainer.style.display = 'flex';
                     if (desktopExpanded) {
                         if (loadMoreText) loadMoreText.textContent = 'Recolher Modelos';
@@ -2165,6 +2498,7 @@
             if (!nextMode || nextMode === currentDeviceMode) return;
             currentDeviceMode = nextMode;
             deviceModeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-device-mode') === currentDeviceMode));
+            requestAnimationFrame(syncDeviceIndicator);
 
             // Se estava em Convites & Eventos e clicou em Computador, muda para Todos (7) com aviso claro (evita tela vazia)
             if (currentDeviceMode === 'desktop' && currentFilter === 'eventos') {
@@ -2182,30 +2516,14 @@
 
         function syncDesktopModeNotice() {
             if (!desktopModeNotice) return;
-            if (autoSwitchedMsg) {
+            if (currentUniverse === 'negocios' && currentDeviceMode === 'desktop') {
                 desktopModeNotice.classList.remove('hidden');
                 desktopModeNotice.classList.add('flex', 'flex-col', 'sm:flex-row');
                 if (desktopModeNoticeText) {
-                    desktopModeNoticeText.innerHTML = autoSwitchedMsg;
+                    desktopModeNoticeText.innerHTML = 'Exibindo <strong>7 projetos</strong> otimizados para tela larga. O <strong>Bio-Site</strong> foi projetado exclusivamente para a experiência no celular.';
                 }
                 if (desktopNoticeBackMobile) {
-                    if (currentDeviceMode === 'desktop') {
-                        desktopNoticeBackMobile.textContent = backToFilterAfterNotice === 'eventos'
-                            ? 'Voltar para Convites no Celular →'
-                            : 'Ver todos (10) no Celular →';
-                        desktopNoticeBackMobile.classList.remove('hidden');
-                    } else {
-                        desktopNoticeBackMobile.classList.add('hidden');
-                    }
-                }
-            } else if (currentDeviceMode === 'desktop') {
-                desktopModeNotice.classList.remove('hidden');
-                desktopModeNotice.classList.add('flex', 'flex-col', 'sm:flex-row');
-                if (desktopModeNoticeText) {
-                    desktopModeNoticeText.innerHTML = 'Exibindo <strong>7 projetos</strong> otimizados para tela larga. <strong>Convites Digitais</strong> e <strong>Bio-Sites</strong> foram projetados exclusivamente para a experiência no celular.';
-                }
-                if (desktopNoticeBackMobile) {
-                    desktopNoticeBackMobile.textContent = 'Ver todos (10) no Celular →';
+                    desktopNoticeBackMobile.textContent = 'Ver todos (8) no Celular →';
                     desktopNoticeBackMobile.classList.remove('hidden');
                 }
             } else {
@@ -2331,9 +2649,26 @@
             });
         });
 
-        // Inicializar a visualização na carga da página e no redimensionamento
-        updatePortfolioView();
+        universeTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetUni = tab.getAttribute('data-universe-tab');
+                if (targetUni && targetUni !== currentUniverse) {
+                    setPortfolioUniverse(targetUni, true);
+                }
+            });
+        });
+
+        // Inicializar a visualização na carga da página (suporte a ?vitrine=eventos) e no redimensionamento
+        (function initUniverseFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const v = (urlParams.get('vitrine') || urlParams.get('aba') || '').toLowerCase();
+            const hash = (window.location.hash || '').toLowerCase();
+            const initial = (v === 'eventos' || v === 'convites' || hash === '#eventos') ? 'eventos' : 'negocios';
+            setPortfolioUniverse(initial, false);
+        })();
         window.addEventListener('resize', () => {
+            syncUniverseIndicator();
+            syncDeviceIndicator();
             updatePortfolioView();
             syncFilterScrollHints();
         });
@@ -3971,27 +4306,42 @@
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;");
 
-            // 1. Links em Markdown [Texto](URL) ou [Texto](#simulador) -> Renderiza como botão/pílula elegante
-            escapeHtml = escapeHtml.replace(/\[([^\]]+)\]\(#simulador\)/gi, function(match, label) {
-                return '<div class="my-2"><a href="#simulador" onclick="irParaSimuladorViaChat(event)" class="inline-flex items-center gap-2 px-4 py-2.5 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 rounded-xl text-xs font-semibold shadow-lg shadow-cyan-950/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"><i class="fa-solid fa-sliders text-xs text-cyan-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-down text-[10px] opacity-75"></i></a></div>';
+            const tokens = [];
+            const hold = (html) => {
+                const idx = tokens.length;
+                tokens.push(html);
+                return `@@MAYA_TOK_${idx}@@`;
+            };
+
+            // 1. Links em Markdown para o Simulador (#simulador ou URL/#simulador) -> Botão elegante
+            escapeHtml = escapeHtml.replace(/\[([^\]]+)\]\((?:https?:\/\/[^\)]*?)?#simulador\)/gi, function(match, label) {
+                return hold('<div class="my-2"><a href="#simulador" onclick="irParaSimuladorViaChat(event)" class="inline-flex items-center gap-2 px-4 py-2.5 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 rounded-xl text-xs font-semibold shadow-lg shadow-cyan-950/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"><i class="fa-solid fa-sliders text-xs text-cyan-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-down text-[10px] opacity-75"></i></a></div>');
             });
 
+            // 2. Demais links em Markdown [Texto](URL)
             escapeHtml = escapeHtml.replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, function(match, label, url) {
                 const safeUrl = url.trim().replace(/ /g, '%20');
                 const isWhats = safeUrl.includes('wa.me') || safeUrl.includes('whatsapp.com');
                 if (isWhats) {
-                    return '<div class="my-2"><a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 rounded-xl text-xs font-semibold shadow-lg shadow-emerald-950/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"><i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>';
+                    return hold('<div class="my-2"><a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 rounded-xl text-xs font-semibold shadow-lg shadow-emerald-950/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"><i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>');
                 }
-                return '<div class="my-2"><a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-300 rounded-xl text-xs font-medium transition cursor-pointer"><i class="fa-solid fa-link text-xs text-cyan-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>';
+                return hold('<div class="my-2"><a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-300 rounded-xl text-xs font-medium transition cursor-pointer"><i class="fa-solid fa-link text-xs text-cyan-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>');
             });
 
-            // 2. URLs soltas de WhatsApp -> Converte em botão verde amigável
+            // 3. URLs soltas de WhatsApp -> Converte em botão verde amigável
             escapeHtml = escapeHtml.replace(/(^|[\s])(https?:\/\/(?:wa\.me|api\.whatsapp\.com)[^\s<]+)/g, function(match, prefix, url) {
-                return prefix + '<div class="my-2"><a href="' + url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 rounded-xl text-xs font-semibold shadow-lg shadow-emerald-950/30 transition-all hover:scale-[1.02] active:scale-[0.98]"><i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i><span>Falar no WhatsApp</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>';
+                return prefix + hold('<div class="my-2"><a href="' + url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 rounded-xl text-xs font-semibold shadow-lg shadow-emerald-950/30 transition-all hover:scale-[1.02] active:scale-[0.98]"><i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i><span>Falar no WhatsApp</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>');
             });
 
-            // 3. Outras URLs soltas
-            escapeHtml = escapeHtml.replace(/(^|[\s])(https?:\/\/(?!(?:wa\.me|api\.whatsapp\.com))[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline font-medium hover:text-cyan-200 break-all inline-flex items-center gap-1">$2 ↗</a>');
+            // 4. Outras URLs soltas (incluindo .../ #simulador solto)
+            escapeHtml = escapeHtml.replace(/(^|[\s])(https?:\/\/(?!(?:wa\.me|api\.whatsapp\.com))[^\s<]+)/g, function(match, prefix, url) {
+                return prefix + hold('<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline font-medium hover:text-cyan-200 break-all inline-flex items-center gap-1">' + url + ' ↗</a>');
+            });
+
+            // 5. Menção solta a #simulador no texto
+            escapeHtml = escapeHtml.replace(/#simulador/gi, function() {
+                return hold('<a href="#simulador" onclick="irParaSimuladorViaChat(event)" class="text-cyan-300 underline font-medium hover:text-cyan-200 inline-flex items-center gap-1">Simulador de Projetos ↗</a>');
+            });
 
             // Bold **texto**
             escapeHtml = escapeHtml.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-medium">$1</strong>');
@@ -4006,8 +4356,10 @@
             escapeHtml = escapeHtml.replace(/\n\n/g, '<div class="h-2.5"></div>');
             escapeHtml = escapeHtml.replace(/\n/g, '<br>');
 
-            // Link inteligente para o simulador
-            escapeHtml = escapeHtml.replace(/#simulador/gi, '<a href="#simulador" onclick="irParaSimuladorViaChat(event)" class="text-cyan-300 underline font-medium hover:text-cyan-200 inline-flex items-center gap-1">Simulador de Projetos ↗</a>');
+            // Restaurar links/botões protegidos sem risco de colisão
+            escapeHtml = escapeHtml.replace(/@@MAYA_TOK_(\d+)@@/g, function(m, i) {
+                return tokens[Number(i)] || '';
+            });
 
             return escapeHtml;
         }
