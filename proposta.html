@@ -143,7 +143,9 @@
             }
             header.bg-exec-navy .bg-white\/5,
             header.bg-exec-navy #prop-solucao-badge,
+            header.bg-exec-navy #prop-teste-badge,
             section.bg-exec-navy #prop-manutencao-box,
+            section.bg-exec-navy #prop-teste-ref-box,
             section.bg-exec-navy .print-only {
                 background: #f8fafc !important;
                 border: 1px solid #cbd5e1 !important;
@@ -212,8 +214,8 @@
                              class="print-only h-9 w-auto object-contain">
                     </a>
                     <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] font-medium text-cyan-300/90">
-                        <span class="w-5 h-px bg-cyan-400/70"></span>
-                        <span>Proposta Comercial Sob Medida</span>
+                        <span id="prop-eyebrow-line" class="w-5 h-px bg-cyan-400/70"></span>
+                        <span id="prop-eyebrow">Proposta Comercial Sob Medida</span>
                     </div>
                 </div>
 
@@ -227,6 +229,10 @@
                     </h1>
 
                     <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-300">
+                        <span id="prop-teste-badge" class="hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-200 font-semibold">
+                            <i class="fa-solid fa-flask text-teal-300 text-[11px]"></i>
+                            <span id="prop-teste-badge-txt">Fase de Teste · 30 dias gratuitos</span>
+                        </span>
                         <span id="prop-solucao-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-600/20 border border-blue-400/30 text-blue-200 font-medium">
                             <i class="fa-solid fa-layer-group text-cyan-400 text-[11px]"></i>
                             <span id="prop-solucao-nome">Site Profissional</span>
@@ -252,14 +258,14 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
                     <div>
                         <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-exec-cobalt block mb-1">01 · Escopo Técnico</span>
-                        <h2 class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">O que está incluso no <span class="font-editorial italic font-normal text-exec-cobalt">projeto</span></h2>
+                        <h2 id="prop-escopo-titulo" class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">O que está incluso no <span class="font-editorial italic font-normal text-exec-cobalt">projeto</span></h2>
                     </div>
 
                     <div class="no-print flex flex-wrap items-center gap-2 shrink-0">
                         <!-- Botão opcional para ver modelo demo de referência -->
                         <a id="prop-demo-link" href="#" target="_blank" rel="noopener noreferrer"
                            class="hidden touch-action inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-exec-cobalt text-white text-xs font-medium transition shrink-0">
-                            <span>Ver Modelo de Referência</span>
+                            <span id="prop-demo-link-txt">Ver Modelo de Referência</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
                         <button type="button" onclick="window.print()" title="Baixar ou imprimir proposta em PDF"
@@ -285,7 +291,7 @@
             <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9 fade-editorial fade-delay-2">
                 <div class="mb-6">
                     <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-exec-cobalt block mb-1">02 · Fluxo de Trabalho</span>
-                    <h2 class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">Como funciona após a <span class="font-editorial italic font-normal text-exec-cobalt">aprovação</span></h2>
+                    <h2 id="prop-fluxo-titulo" class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight">Como funciona após a <span class="font-editorial italic font-normal text-exec-cobalt">aprovação</span></h2>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -296,37 +302,37 @@
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
                         <span class="text-[11px] font-mono text-exec-cobalt block mb-1.5">02</span>
-                        <h3 class="font-semibold text-slate-900 text-sm mb-1">Ajustes de Material</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Validamos os últimos detalhes, fotos, textos ou informações complementares do que já alinhamos.</p>
+                        <h3 id="etapa2-titulo" class="font-semibold text-slate-900 text-sm mb-1">Ajustes de Material</h3>
+                        <p id="etapa2-desc" class="text-xs text-slate-500 leading-relaxed">Validamos os últimos detalhes, fotos, textos ou informações complementares do que já alinhamos.</p>
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
                         <span class="text-[11px] font-mono text-exec-cobalt block mb-1.5">03</span>
-                        <h3 class="font-semibold text-slate-900 text-sm mb-1">Desenvolvimento</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Construção sob medida com foco mobile-first e entrega do link de validação para você testar no celular.</p>
+                        <h3 id="etapa3-titulo" class="font-semibold text-slate-900 text-sm mb-1">Desenvolvimento</h3>
+                        <p id="etapa3-desc" class="text-xs text-slate-500 leading-relaxed">Construção sob medida com foco mobile-first e entrega do link de validação para você testar no celular.</p>
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
                         <span class="text-[11px] font-mono text-exec-cobalt block mb-1.5">04</span>
-                        <h3 class="font-semibold text-slate-900 text-sm mb-1">Revisão &amp; Publicação</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Aplicamos seus ajustes finais (até 2 rodadas inclusas) e entregamos o link oficial + Kit de Lançamento.</p>
+                        <h3 id="etapa4-titulo" class="font-semibold text-slate-900 text-sm mb-1">Revisão &amp; Publicação</h3>
+                        <p id="etapa4-desc" class="text-xs text-slate-500 leading-relaxed">Aplicamos seus ajustes finais (até 2 rodadas inclusas) e entregamos o link oficial + Kit de Lançamento.</p>
                     </div>
                 </div>
             </section>
 
             <!-- CARD 3: TRANSPARÊNCIA & GARANTIAS -->
             <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-9 fade-editorial fade-delay-3">
-                <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-exec-cobalt block mb-1">03 · Termos &amp; Transparência</span>
-                <h2 class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight mb-5">Limites claros para sua <span class="font-editorial italic font-normal text-exec-cobalt">tranquilidade</span></h2>
+                <span id="prop-termos-eyebrow" class="text-[11px] uppercase tracking-[0.16em] font-semibold text-exec-cobalt block mb-1">03 · Termos &amp; Transparência</span>
+                <h2 id="prop-termos-titulo" class="text-xl sm:text-2xl font-light text-slate-900 tracking-tight mb-5">Limites claros para sua <span class="font-editorial italic font-normal text-exec-cobalt">tranquilidade</span></h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50">
+                    <div id="termo1-box" class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50">
                         <strong class="text-slate-900 font-semibold block mb-1 text-sm"><i class="fa-solid fa-sliders text-exec-cobalt mr-1.5"></i>Revisões Inclusas</strong>
                         Inclui até <strong>2 rodadas completas de ajustes visuais e textuais</strong> durante a aprovação para deixar tudo do seu jeito.
                     </div>
-                    <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50">
+                    <div id="termo2-box" class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50">
                         <strong class="text-slate-900 font-semibold block mb-1 text-sm"><i class="fa-solid fa-server text-exec-cobalt mr-1.5"></i>Hospedagem &amp; Domínio</strong>
                         Publicação gratuita em infraestrutura rápida e segura (com HTTPS). Domínio próprio (<code>.com.br</code>) é opcional e adquirido à parte — <strong>auxiliamos você em toda a configuração</strong>.
                     </div>
-                    <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50">
+                    <div id="termo3-box" class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50">
                         <strong class="text-slate-900 font-semibold block mb-1 text-sm"><i class="fa-solid fa-shield-halved text-exec-cobalt mr-1.5"></i>Garantia Técnica</strong>
                         7 dias de garantia total pós-publicação contra qualquer falha técnica. Alterações futuras podem ser feitas de forma avulsa ou via plano mensal.
                     </div>
@@ -339,20 +345,31 @@
 
                 <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                     <div class="md:col-span-7 space-y-4">
-                        <span class="text-[11px] uppercase tracking-[0.16em] font-semibold text-cyan-300 block">04 · Investimento &amp; Prazo</span>
+                        <span id="prop-invest-eyebrow" class="text-[11px] uppercase tracking-[0.16em] font-semibold text-cyan-300 block">04 · Investimento &amp; Prazo</span>
                         <div class="flex flex-wrap items-baseline gap-3">
-                            <span class="text-slate-400 text-sm font-normal">Valor do Projeto:</span>
+                            <span id="prop-valor-label" class="text-slate-400 text-sm font-normal">Valor do Projeto:</span>
                             <span id="prop-valor" class="text-4xl sm:text-5xl font-light text-white tracking-tight">R$ 0,00</span>
                         </div>
 
                         <div class="space-y-2 text-xs sm:text-sm text-slate-300 pt-2">
                             <p class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-credit-card text-cyan-400 mt-1 shrink-0"></i>
-                                <span><strong class="text-white font-medium">Pagamento:</strong> <span id="prop-pagamento">50% na aprovação + 50% na entrega</span></span>
+                                <span><strong id="prop-pag-label" class="text-white font-medium">Pagamento:</strong> <span id="prop-pagamento">50% na aprovação + 50% na entrega</span></span>
                             </p>
                             <p class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-bolt text-cyan-400 mt-1 shrink-0"></i>
-                                <span><strong class="text-white font-medium">Prazo de Entrega:</strong> <span id="prop-prazo">48 horas úteis</span> <span class="text-slate-400 text-xs">(após alinhamento dos materiais)</span></span>
+                                <span><strong class="text-white font-medium">Prazo de Entrega:</strong> <span id="prop-prazo">48 horas úteis</span> <span id="prop-prazo-nota" class="text-slate-400 text-xs">(após alinhamento dos materiais)</span></span>
+                            </p>
+                        </div>
+
+                        <!-- Referência Pós-Teste (exibida apenas no modo Fase de Teste quando preenchida) -->
+                        <div id="prop-teste-ref-box" class="hidden mt-3 p-4 rounded-2xl bg-teal-500/10 border border-teal-400/30 text-xs text-teal-100">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <strong class="text-teal-300 uppercase tracking-wider text-[11px] font-medium"><i class="fa-solid fa-tag mr-1.5"></i>Valor de Referência Pós-Teste</strong>
+                                <span id="prop-teste-ref-valor" class="font-semibold text-white bg-teal-500/20 px-2.5 py-0.5 rounded-full border border-teal-400/35 whitespace-nowrap shrink-0">R$ 650,00</span>
+                            </div>
+                            <p class="text-slate-300 font-light leading-relaxed">
+                                Referência combinada apenas caso você decida oficializar o projeto ao final do período de teste (sem obrigação de contratação).
                             </p>
                         </div>
 
@@ -373,13 +390,13 @@
                         <a id="btn-aprovar-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
                            class="touch-action w-full py-4 px-6 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold rounded-full text-xs sm:text-sm transition flex items-center justify-center gap-2.5 text-center">
                             <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span>Aprovar Proposta no WhatsApp</span>
+                            <span id="btn-aprovar-txt">Aprovar Proposta no WhatsApp</span>
                         </a>
 
                         <a id="btn-duvida-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
                            class="touch-action w-full py-3 px-5 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white font-medium rounded-full text-xs transition border border-white/10 flex items-center justify-center gap-2 text-center">
                             <i class="fa-regular fa-comment-dots"></i>
-                            <span>Falar sobre algum ajuste antes</span>
+                            <span id="btn-duvida-txt">Falar sobre algum ajuste antes</span>
                         </a>
 
                         <button type="button" onclick="window.print()" class="text-[11px] text-slate-400 hover:text-cyan-300 transition mt-1 cursor-pointer">
@@ -391,7 +408,7 @@
                     <div class="print-only md:col-span-5 p-4 rounded-xl border border-cyan-500/30 bg-white/[0.06] text-xs text-slate-200 space-y-1.5">
                         <span class="text-[10px] uppercase tracking-widest text-cyan-300 font-semibold block">Aprovação &amp; Contato Direto</span>
                         <p class="text-white font-medium">WhatsApp: (11) 92683-4439</p>
-                        <p class="text-slate-300">Site: oppikoferstudioweb.vercel.app</p>
+                        <p class="text-slate-300">Site: oppikoferstudioweb.com.br</p>
                         <p class="text-[10px] text-slate-400 pt-1">Documento gerado pela plataforma Oppikofer • Studio Web.</p>
                     </div>
                 </div>
@@ -402,9 +419,9 @@
         <!-- RODAPÉ DISCRETO -->
         <footer class="py-6 border-t border-slate-200 bg-white text-center text-xs text-slate-500">
             <div class="max-w-4xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-2">
-                <span><strong class="text-slate-800">Oppikofer • Studio Web</strong> — Design Contemporâneo & Engenharia Frontend</span>
+                <span><strong class="text-slate-800">Oppikofer • Studio Web</strong> — Design Contemporâneo &amp; Engenharia Frontend</span>
                 <a href="https://oppikoferstudioweb.com.br" target="_blank" rel="noopener noreferrer" class="text-exec-cobalt font-semibold hover:underline">
-                    oppikoferstudioweb.vercel.app
+                    oppikoferstudioweb.com.br
                 </a>
             </div>
         </footer>
@@ -502,13 +519,14 @@
                 'https://demo-convite-casamento.vercel.app',
                 'https://demo-festa-infantil.vercel.app',
                 'https://demo-advocacia-institucional.vercel.app',
-                'https://demo-salao-beleza-lemon.vercel.app'
+                'https://demo-salao-beleza-lemon.vercel.app',
+                'https://demo-bodas-50.vercel.app',
+                'https://demo-festa-15.vercel.app'
             ];
 
             const EXTRAS = [
-                'Planilha automática de pedidos/agendamentos (Google Sheets + aviso por e-mail)',
-                'Entrega "Chave na Mão" (copy de vendas, SEO local e visuais iniciais)',
-                'Simulador / calculadora interativa de orçamento direto para o WhatsApp',
+                'Integração de formulário conectado ao Google Sheets',
+                'Geração de artes/imagens exclusivas sob medida para a página',
                 'Instalação de Pixel Meta Ads & Google Analytics',
                 'Configuração de domínio personalizado (.com.br)'
             ];
@@ -522,8 +540,13 @@
 
             const PRAZOS = [
                 '48 horas úteis',
+                '2 a 3 dias úteis',
+                '3 a 4 dias úteis',
                 '3 a 5 dias úteis',
-                '5 a 7 dias úteis'
+                '4 a 6 dias úteis',
+                '5 a 7 dias úteis',
+                '6 a 8 dias úteis',
+                '7 a 9 dias úteis'
             ];
 
             function decodeB64Url(str) {
@@ -582,7 +605,9 @@
                         pagamento: typeof raw.p === 'number' ? (PAGAMENTOS[raw.p] || PAGAMENTOS[0]) : (raw.p || PAGAMENTOS[0]),
                         manutencaoAtiva: Boolean(raw.mv),
                         manutencaoValor: raw.mv || '',
-                        obs: raw.o || ''
+                        obs: raw.o || '',
+                        testeDias: Number(raw.t || 0),
+                        valorRef: raw.vr || ''
                     };
                 } else {
                     const jsonStr = decodeURIComponent(escape(atob(legacyParam)));
@@ -593,18 +618,69 @@
                     throw new Error('Dados inválidos');
                 }
 
+                const testeDias = Number(data.testeDias || 0);
+                const isTeste = testeDias > 0;
+
                 document.getElementById('proposta-valida').classList.remove('hidden');
-                document.title = `Proposta para ${data.cliente} • Oppikofer Studio Web`;
+                document.title = isTeste
+                    ? `Fase de Teste (${testeDias}d) para ${data.cliente} • Oppikofer Studio Web`
+                    : `Proposta para ${data.cliente} • Oppikofer Studio Web`;
 
                 const valorBruto = (data.valor || '').trim();
                 const valorFormatado = valorBruto
                     ? (/^\d/.test(valorBruto) ? `R$ ${valorBruto}` : valorBruto)
-                    : 'A combinar';
+                    : (isTeste ? `Gratuito (${testeDias} dias)` : 'A combinar');
 
-                // Ajustar Etapa 01 automaticamente se for Cortesia / Case Especial
-                if (/cortesia|gratuit|sem custo|0,00/i.test(valorBruto)) {
+                const valorRefBruto = (data.valorRef || '').trim();
+                const valorRefFormatado = valorRefBruto
+                    ? (/^\d/.test(valorRefBruto) ? `R$ ${valorRefBruto}` : valorRefBruto)
+                    : '';
+
+                if (isTeste) {
+                    document.getElementById('prop-eyebrow').innerText = `Proposta de Fase de Teste • ${testeDias} Dias Gratuitos`;
+                    const testeBadge = document.getElementById('prop-teste-badge');
+                    const testeBadgeTxt = document.getElementById('prop-teste-badge-txt');
+                    if (testeBadgeTxt) testeBadgeTxt.innerText = `Fase de Teste · ${testeDias} dias gratuitos`;
+                    if (testeBadge) testeBadge.classList.remove('hidden');
+
+                    document.getElementById('prop-escopo-titulo').innerHTML = 'O que está incluso na <span class="font-editorial italic font-normal text-exec-cobalt">fase de teste</span>';
+                    document.getElementById('prop-demo-link-txt').innerText = 'Ver Página / Referência';
+                    document.getElementById('prop-fluxo-titulo').innerHTML = `Como funciona o teste de <span class="font-editorial italic font-normal text-exec-cobalt">${testeDias} dias</span>`;
+
+                    document.getElementById('etapa1-titulo').innerText = 'Aceite da Fase de Teste';
+                    document.getElementById('etapa1-desc').innerText = `Você confirma o aceite pelo WhatsApp para oficializarmos o início do período de teste gratuito de ${testeDias} dias.`;
+                    document.getElementById('etapa2-titulo').innerText = 'Produção & Publicação';
+                    document.getElementById('etapa2-desc').innerText = 'Finalizamos sua página com os materiais alinhados e publicamos o link para uso real no celular.';
+                    document.getElementById('etapa3-titulo').innerText = `${testeDias} Dias de Uso Real`;
+                    document.getElementById('etapa3-desc').innerText = 'Você divulga a página no Instagram, Google e WhatsApp para sentir na prática o retorno com seus clientes.';
+                    document.getElementById('etapa4-titulo').innerText = 'Decisão ao Final';
+                    document.getElementById('etapa4-desc').innerText = `No fim dos ${testeDias} dias, você decide sem pressão: oficializar com a proposta definitiva ou encerrar sem custo.`;
+
+                    document.getElementById('prop-termos-eyebrow').innerText = '03 · Regras da Fase de Teste';
+                    document.getElementById('prop-termos-titulo').innerHTML = 'Combinado transparente e <span class="font-editorial italic font-normal text-exec-cobalt">sem pressão</span>';
+                    document.getElementById('termo1-box').innerHTML = `<strong class="text-slate-900 font-semibold block mb-1 text-sm"><i class="fa-solid fa-flask text-exec-cobalt mr-1.5"></i>Zero Custo no Teste</strong>Durante os <strong>${testeDias} dias de teste</strong>, não há taxa de criação nem mensalidade. O objetivo é validar o resultado na prática.`;
+                    document.getElementById('termo2-box').innerHTML = `<strong class="text-slate-900 font-semibold block mb-1 text-sm"><i class="fa-solid fa-handshake-simple text-exec-cobalt mr-1.5"></i>Sem Obrigação de Fechar</strong>Se ao final do período você decidir não seguir com o projeto, basta avisar — encerramos o teste <strong>sem custo ou pendência</strong>.`;
+                    document.getElementById('termo3-box').innerHTML = `<strong class="text-slate-900 font-semibold block mb-1 text-sm"><i class="fa-solid fa-award text-exec-cobalt mr-1.5"></i>Oficialização Pós-Teste</strong>Decidindo ficar com a página, enviamos a <strong>proposta comercial definitiva</strong> com o valor combinado para permanência no ar, domínio próprio e Kit de Lançamento completo.`;
+
+                    document.getElementById('prop-invest-eyebrow').innerText = '04 · Condições da Fase de Teste';
+                    document.getElementById('prop-valor-label').innerText = 'Investimento na Fase de Teste:';
+                    document.getElementById('prop-pag-label').innerText = 'Condição:';
+                    document.getElementById('btn-aprovar-txt').innerText = `Aceitar Fase de Teste (${testeDias}d) no WhatsApp`;
+                    document.getElementById('btn-duvida-txt').innerText = 'Tirar uma dúvida antes de aceitar';
+
+                    if (valorRefFormatado) {
+                        document.getElementById('prop-teste-ref-valor').innerText = valorRefFormatado;
+                        document.getElementById('prop-teste-ref-box').classList.remove('hidden');
+                    }
+                } else if (/cortesia|gratuit|sem custo|0,00/i.test(valorBruto)) {
+                    // Ajustar Etapa 01 automaticamente se for Cortesia / Case Especial
                     document.getElementById('etapa1-titulo').innerText = 'Aprovação & Alinhamento';
                     document.getElementById('etapa1-desc').innerText = 'Você aprova esta proposta no WhatsApp para oficializarmos o início do projeto.';
+                }
+
+                if (/oficializa[çc][ãa]o|j[áa]\s+em\s+teste|j[áa]\s+no\s+ar/i.test(data.prazo || '')) {
+                    const prazoNota = document.getElementById('prop-prazo-nota');
+                    if (prazoNota) prazoNota.innerText = '(transição da fase de teste)';
                 }
 
                 document.getElementById('prop-cliente').innerText = data.cliente;
@@ -612,6 +688,12 @@
                 document.getElementById('prop-validade').innerText = data.validade || '7 dias';
                 document.getElementById('prop-data-emissao').innerText = data.emissao ? `Emitida em ${data.emissao}` : 'Emitida hoje';
                 document.getElementById('prop-valor').innerText = valorFormatado;
+                if (isTeste || valorFormatado.length > 14) {
+                    const valEl = document.getElementById('prop-valor');
+                    valEl.className = isTeste
+                        ? 'text-2xl sm:text-3xl font-medium text-teal-300 tracking-tight'
+                        : 'text-2xl sm:text-3xl font-light text-white tracking-tight';
+                }
                 document.getElementById('prop-pagamento').innerText = data.pagamento || '50% na aprovação + 50% na entrega';
                 document.getElementById('prop-prazo').innerText = data.prazo || '48 horas úteis';
 
@@ -647,19 +729,33 @@
                 }
 
                 // Links de WhatsApp com aceite estruturado
-                const msgAprovacao = [
-                    `✅ *PROPOSTA APROVADA • OPPIKOFER STUDIO WEB*`,
-                    `━━━━━━━━━━━━━━━━━━━━━━`,
-                    `👤 *Cliente:* ${data.cliente}`,
-                    `📌 *Projeto:* ${data.solucaoNome}`,
-                    `💰 *Investimento:* ${valorFormatado}`,
-                    `💳 *Pagamento:* ${data.pagamento}`,
-                    `⏱️ *Prazo:* ${data.prazo}`,
-                    `━━━━━━━━━━━━━━━━━━━━━━`,
-                    `Olá Wallace! Analisei a proposta comercial e gostaria de aprovar para darmos início ao projeto.`
-                ].join('\n');
+                const msgAprovacao = isTeste
+                    ? [
+                        `✅ *ACEITE DA FASE DE TESTE (${testeDias} DIAS) • OPPIKOFER STUDIO WEB*`,
+                        `━━━━━━━━━━━━━━━━━━━━━━`,
+                        `👤 *Cliente:* ${data.cliente}`,
+                        `📌 *Projeto:* ${data.solucaoNome}`,
+                        `🧪 *Período de Teste:* ${testeDias} dias gratuitos (sem compromisso)`,
+                        ...(valorRefFormatado ? [`💡 *Referência pós-teste:* ${valorRefFormatado}`] : []),
+                        `⏱️ *Prazo:* ${data.prazo}`,
+                        `━━━━━━━━━━━━━━━━━━━━━━`,
+                        `Olá Wallace! Li os detalhes da fase de teste de ${testeDias} dias e confirmo o aceite para seguirmos com o projeto em teste.`
+                    ].join('\n')
+                    : [
+                        `✅ *PROPOSTA APROVADA • OPPIKOFER STUDIO WEB*`,
+                        `━━━━━━━━━━━━━━━━━━━━━━`,
+                        `👤 *Cliente:* ${data.cliente}`,
+                        `📌 *Projeto:* ${data.solucaoNome}`,
+                        `💰 *Investimento:* ${valorFormatado}`,
+                        `💳 *Pagamento:* ${data.pagamento}`,
+                        `⏱️ *Prazo:* ${data.prazo}`,
+                        `━━━━━━━━━━━━━━━━━━━━━━`,
+                        `Olá Wallace! Analisei a proposta comercial e gostaria de aprovar para darmos início ao projeto.`
+                    ].join('\n');
 
-                const msgDuvida = `Olá Wallace! Recebi a proposta comercial para *${data.cliente}* (${data.solucaoNome}) e gostaria de tirar uma dúvida rápida antes de aprovar.`;
+                const msgDuvida = isTeste
+                    ? `Olá Wallace! Recebi a proposta da fase de teste (${testeDias} dias) para *${data.cliente}* (${data.solucaoNome}) e gostaria de tirar uma dúvida rápida antes de confirmar.`
+                    : `Olá Wallace! Recebi a proposta comercial para *${data.cliente}* (${data.solucaoNome}) e gostaria de tirar uma dúvida rápida antes de aprovar.`;
 
                 document.getElementById('btn-aprovar-whatsapp').href = `https://wa.me/5511926834439?text=${encodeURIComponent(msgAprovacao)}`;
                 document.getElementById('btn-duvida-whatsapp').href = `https://wa.me/5511926834439?text=${encodeURIComponent(msgDuvida)}`;
