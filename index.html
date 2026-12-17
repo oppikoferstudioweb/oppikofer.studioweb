@@ -40,6 +40,18 @@
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
+        (function () {
+            try {
+                if (localStorage.getItem('oppikofer_cookie_consent') === 'rejected') {
+                    gtag('consent', 'default', {
+                        analytics_storage: 'denied',
+                        ad_storage: 'denied',
+                        ad_user_data: 'denied',
+                        ad_personalization: 'denied'
+                    });
+                }
+            } catch (e) {}
+        })();
         gtag('js', new Date());
         gtag('config', 'G-185MPZP0X4');
 
@@ -446,9 +458,27 @@
             }
             .universe-tab {
                 flex: 1 1 0%;
-                padding: 9px 10px;
+                min-width: 0;
+                padding: 9px 8px;
                 font-size: 12px;
                 text-align: center;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+        @media (max-width: 380px) {
+            .universe-tab {
+                padding: 8px 6px;
+                font-size: 11px;
+                letter-spacing: -0.01em;
+            }
+        }
+        @media (max-width: 419px) {
+            #cookie-consent-banner {
+                left: 1rem;
+                right: 1rem;
+                width: auto;
+                bottom: 5.25rem;
             }
         }
 
@@ -614,8 +644,9 @@
 
             <!-- BLOCO DIREITO: CTA DISCRETO NO MOBILE + BOTÃO MENU HAMBÚRGUER LIMPO -->
             <div class="flex-1 flex items-center justify-end gap-2">
-                <a href="https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Acessei%20o%20site%20e%20gostaria%20de%20um%20orçamento." 
+                <a href="https://wa.me/5511926834439?text=Ol%C3%A1,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Acessei%20o%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." 
                    target="_blank" 
+                   rel="noopener noreferrer"
                    class="nav-cta-desktop touch-action bg-deep-cobalt/15 hover:bg-deep-cobalt/25 border border-blue-500/60 text-cyan-200 lg:border-transparent lg:bg-deep-cobalt lg:hover:bg-blue-600 lg:text-white font-medium px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs transition duration-300 items-center gap-1.5 sm:gap-2 shrink-0 active:scale-95">
                     <span>Iniciar Projeto</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -700,8 +731,9 @@
 
             <!-- RODAPÉ MINIMALISTA DO MENU -->
             <div class="flex flex-col gap-3 pt-1">
-                <a href="https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Acessei%20o%20site%20e%20gostaria%20de%20um%20orçamento." 
+                <a href="https://wa.me/5511926834439?text=Ol%C3%A1,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Acessei%20o%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." 
                    target="_blank" 
+                   rel="noopener noreferrer"
                    class="touch-action w-full py-3.5 px-5 bg-deep-cobalt hover:bg-blue-600 text-white font-medium rounded-full text-xs flex items-center justify-center gap-2 transition active:scale-[0.98]">
                     <i class="fa-brands fa-whatsapp text-sm text-green-300"></i>
                     <span>Conversar no WhatsApp</span>
@@ -887,17 +919,17 @@
             <div id="desktop-mode-notice" class="hidden items-center justify-between gap-3 px-3.5 py-2.5 mb-5 rounded-xl bg-blue-50/90 border border-blue-200/75 text-[11px] sm:text-xs text-slate-700">
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-mobile-screen-button text-deep-cobalt shrink-0"></i>
-                    <span id="desktop-mode-notice-text">Exibindo <strong>7 projetos</strong> otimizados para tela larga. <strong>Convites Digitais</strong> e <strong>Bio-Sites</strong> foram pensados exclusivamente para o celular.</span>
+                    <span id="desktop-mode-notice-text">Exibindo <strong>7 projetos</strong> otimizados para tela larga. O <strong>Bio-Site</strong> foi projetado exclusivamente para a experiência no celular.</span>
                 </div>
                 <button type="button" id="desktop-notice-back-mobile" class="touch-action shrink-0 font-semibold text-deep-cobalt hover:text-blue-800 whitespace-nowrap cursor-pointer">
-                    Ver todos (10) no Celular →
+                    Ver todos (8) no Celular →
                 </button>
             </div>
 
             <!-- DICA VISUAL PARA MOBILE: FILTRO + ARRASTE PARA O LADO -->
             <div id="mobile-swipe-hint" class="sm:hidden flex items-center justify-between text-[11px] text-slate-500 font-medium mb-3 px-1">
                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-sliders text-deep-cobalt"></i> Filtre por segmento acima ou deslize para o lado</span>
-                <span id="mobile-model-count" class="text-[10px] bg-slate-200/80 px-2 py-0.5 rounded-full font-bold">10 Modelos</span>
+                <span id="mobile-model-count" class="text-[10px] bg-slate-200/80 px-2 py-0.5 rounded-full font-bold">8 Modelos</span>
             </div>
 
             <!-- CARROSSEL TOUCH MOBILE / GRADE FLEX CENTRALIZADA DESKTOP -->
@@ -943,7 +975,7 @@
                     </div>
 
                     <div>
-                        <a href="https://demo-clinica-premium.vercel.app/" target="_blank" 
+                        <a href="https://demo-clinica-premium.vercel.app/" target="_blank" rel="noopener noreferrer" 
                            class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
                             <span>Abrir Demonstração</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
@@ -956,7 +988,7 @@
                 </div>
 
                 <!-- CARD 8: CATÁLOGO SEMIJOIAS -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="moda" data-desktop-src="Assets/imagens/desktop/catalogo-biju.jpg">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-universe="negocios" data-category="moda" data-desktop-src="Assets/imagens/desktop/catalogo-biju.jpg">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -993,7 +1025,7 @@
                     </div>
 
                     <div>
-                        <a href="https://demo-catalogo-digital.vercel.app" target="_blank" 
+                        <a href="https://demo-catalogo-digital.vercel.app" target="_blank" rel="noopener noreferrer" 
                            class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
                             <span>Abrir Demonstração</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
@@ -1006,7 +1038,7 @@
                 </div>
 
                 <!-- CARD 9: VIANA & ALENCAR ADVOCACIA (INSTITUCIONAL MULTIPÁGINAS) -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="institucional" data-desktop-src="Assets/imagens/desktop/advocacia-institucional.jpg">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-universe="negocios" data-category="institucional" data-desktop-src="Assets/imagens/desktop/advocacia-institucional.jpg">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -1043,7 +1075,7 @@
                     </div>
 
                     <div>
-                        <a href="https://demo-advocacia-institucional.vercel.app" target="_blank" 
+                        <a href="https://demo-advocacia-institucional.vercel.app" target="_blank" rel="noopener noreferrer" 
                            class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
                             <span>Abrir Demonstração</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
@@ -1056,7 +1088,7 @@
                 </div>
 
                 <!-- CARD 10: ATELIER LUMIÈRE SALÃO DE BELEZA -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos" data-desktop-src="Assets/imagens/desktop/salao-beleza.jpg">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-universe="negocios" data-category="servicos" data-desktop-src="Assets/imagens/desktop/salao-beleza.jpg">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -1093,7 +1125,7 @@
                     </div>
 
                     <div>
-                        <a href="https://demo-salao-beleza-lemon.vercel.app" target="_blank" 
+                        <a href="https://demo-salao-beleza-lemon.vercel.app" target="_blank" rel="noopener noreferrer" 
                            class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
                             <span>Abrir Demonstração</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
@@ -1106,7 +1138,7 @@
                 </div>
 
                 <!-- CARD 5: HAMBURGUERIA BULL & BUN -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="gastronomia" data-desktop-src="Assets/imagens/desktop/hamb-bull.jpg">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-universe="negocios" data-category="gastronomia" data-desktop-src="Assets/imagens/desktop/hamb-bull.jpg">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -1143,7 +1175,7 @@
                     </div>
 
                     <div>
-                        <a href="https://demo-hamburgueria-eight.vercel.app" target="_blank" 
+                        <a href="https://demo-hamburgueria-eight.vercel.app" target="_blank" rel="noopener noreferrer" 
                            class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
                             <span>Abrir Demonstração</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
@@ -1156,7 +1188,7 @@
                 </div>
 
                 <!-- CARD 6: ORIGEM CAFÉ -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="gastronomia" data-desktop-src="Assets/imagens/desktop/cafeteria.jpg">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-universe="negocios" data-category="gastronomia" data-desktop-src="Assets/imagens/desktop/cafeteria.jpg">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -1193,7 +1225,7 @@
                     </div>
 
                     <div>
-                        <a href="https://demo-cafeteria-origem.vercel.app" target="_blank" 
+                        <a href="https://demo-cafeteria-origem.vercel.app" target="_blank" rel="noopener noreferrer" 
                            class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
                             <span>Abrir Demonstração</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
@@ -1206,7 +1238,7 @@
                 </div>
 
                 <!-- CARD 4: BARBEARIA VIKING -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos" data-desktop-src="Assets/imagens/desktop/barbearia-viking.jpg">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-universe="negocios" data-category="servicos" data-desktop-src="Assets/imagens/desktop/barbearia-viking.jpg">
                     <div>
                         <!-- PALCO DO DISPOSITIVO COM EFEITO SUSPENSO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -1245,7 +1277,7 @@
                     </div>
 
                     <div>
-                        <a href="https://demo-barbearia-seven.vercel.app" target="_blank" 
+                        <a href="https://demo-barbearia-seven.vercel.app" target="_blank" rel="noopener noreferrer" 
                            class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
                             <span>Abrir Demonstração</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
@@ -1486,7 +1518,7 @@
                 </div>
 
                 <!-- CARD 7: DRA. MARIANA • NUTRIÇÃO & BIO SITE -->
-                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-category="servicos" data-desktop-hidden="true">
+                <div class="portfolio-item group w-full shrink-0 snap-center sm:shrink sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-deep-cobalt/30 transition-all duration-300" data-universe="negocios" data-category="servicos" data-desktop-hidden="true">
                     <div>
                         <!-- PALCO DO DISPOSITIVO -->
                         <div class="relative py-5 px-2 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/90 border border-slate-200/60 mb-5 flex flex-col items-center justify-center">
@@ -1523,7 +1555,7 @@
                     </div>
 
                     <div>
-                        <a href="https://demo-bio-site-nutri.netlify.app" target="_blank" 
+                        <a href="https://demo-bio-site-nutri.netlify.app" target="_blank" rel="noopener noreferrer" 
                            class="touch-action inline-flex items-center justify-center gap-2 w-full py-3 sm:py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 shadow-sm active:scale-95">
                             <span>Abrir Demonstração</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] sm:text-xs"></i>
@@ -1537,13 +1569,13 @@
 
             </div>
 
-            <!-- NAVEGADOR COMPACTO MOBILE (< 1 / 10 >) -->
+            <!-- NAVEGADOR COMPACTO MOBILE (< 1 / 8 >) -->
             <div id="mobile-carousel-nav" class="sm:hidden flex items-center justify-center gap-4 mt-5 mb-8">
                 <button type="button" id="carousel-prev" aria-label="Modelo anterior" class="touch-action w-10 h-10 rounded-full bg-white border border-slate-300 text-slate-800 flex items-center justify-center shadow-sm active:scale-95 disabled:opacity-35 transition cursor-pointer">
                     <i class="fa-solid fa-chevron-left text-xs"></i>
                 </button>
                 <span id="carousel-counter" class="px-4 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-slate-800 tracking-wide shadow-sm">
-                    1 / 10
+                    1 / 8
                 </span>
                 <button type="button" id="carousel-next" aria-label="Próximo modelo" class="touch-action w-10 h-10 rounded-full bg-white border border-slate-300 text-slate-800 flex items-center justify-center shadow-sm active:scale-95 disabled:opacity-35 transition cursor-pointer">
                     <i class="fa-solid fa-chevron-right text-xs"></i>
@@ -1554,7 +1586,7 @@
             <div id="load-more-container" class="hidden sm:flex justify-center mt-8 mb-4">
                 <button id="load-more-btn" class="touch-action group px-8 py-3.5 rounded-full bg-white border border-slate-300 hover:border-slate-900 text-slate-800 font-bold text-xs sm:text-sm shadow-md hover:bg-slate-900 hover:text-white transition-all duration-300 flex items-center gap-2.5 active:scale-95 cursor-pointer">
                     <span class="w-2 h-2 rounded-full bg-deep-cobalt group-hover:bg-cyan-400 transition-colors"></span>
-                    <span id="load-more-text">Ver Mais Modelos (+4)</span>
+                    <span id="load-more-text">Ver Mais Modelos (+2)</span>
                     <i id="load-more-icon" class="fa-solid fa-chevron-down text-xs transition-transform duration-300 group-hover:translate-y-0.5"></i>
                 </button>
             </div>
@@ -1574,8 +1606,9 @@
                     </p>
                 </div>
 
-                <a href="https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Gostaria%20de%20solicitar%20um%20briefing%20para%20um%20projeto%20sob%20medida." 
+                <a href="https://wa.me/5511926834439?text=Ol%C3%A1,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Gostaria%20de%20solicitar%20um%20briefing%20para%20um%20projeto%20sob%20medida." 
                    target="_blank" 
+                   rel="noopener noreferrer"
                    class="touch-action w-full md:w-auto px-7 py-3.5 bg-slate-900 hover:bg-deep-cobalt text-white font-medium rounded-full text-xs sm:text-sm transition duration-200 flex items-center justify-center gap-2.5 shrink-0 active:scale-95">
                     <span>Solicitar Briefing Rápido</span>
                     <i class="fa-solid fa-arrow-right text-[11px]"></i>
@@ -2146,8 +2179,9 @@
                     Solicite uma análise ou proposta sem compromisso. Respondemos rapidamente pelo WhatsApp com atendimento direto do desenvolvedor.
                 </p>
             </div>
-            <a href="https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Acessei%20o%20site%20e%20gostaria%20de%20um%20orçamento." 
+            <a href="https://wa.me/5511926834439?text=Ol%C3%A1,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Acessei%20o%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." 
                target="_blank" 
+               rel="noopener noreferrer"
                class="touch-action inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-deep-cobalt hover:bg-blue-600 text-white font-medium rounded-full text-sm transition active:scale-95 shrink-0">
                 <i class="fa-brands fa-whatsapp text-base text-green-300"></i> 
                 <span>Conversar pelo WhatsApp</span>
@@ -2182,13 +2216,28 @@
 
     <!-- JAVASCRIPT DE INTERATIVIDADE, CONTADORES E FILTROS -->
     <script>
-        // 0. CONTROLE DE SCROLL INICIAL (GARANTIR INÍCIO NO TOPO E EVITAR SALTO ACIDENTAL)
+        // 0. CONTROLE DE SCROLL INICIAL (PRESERVANDO DEEP-LINKS COMO ?vitrine=eventos#portfolio E #eventos)
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
         }
         window.addEventListener('DOMContentLoaded', () => {
-            if (!window.location.hash || window.location.hash === '#portfolio') {
+            const hash = (window.location.hash || '').toLowerCase();
+            if (!hash) {
                 window.scrollTo(0, 0);
+                return;
+            }
+            const targetSelector = hash === '#eventos' ? '#portfolio' : hash;
+            const targetEl = document.querySelector(targetSelector);
+            if (targetEl) {
+                requestAnimationFrame(() => {
+                    const headerEl = document.getElementById('main-header');
+                    const headerH = headerEl ? headerEl.offsetHeight : 80;
+                    const y = Math.max(0, Math.round(window.scrollY + targetEl.getBoundingClientRect().top - headerH));
+                    window.scrollTo(0, y);
+                    if (window.__lenis) {
+                        window.__lenis.scrollTo(y, { immediate: true });
+                    }
+                });
             }
         });
 
@@ -2375,10 +2424,7 @@
                 eventosSubtitleBar.classList.toggle('flex', currentUniverse === 'eventos');
             }
 
-            if (currentUniverse === 'eventos') {
-                autoSwitchedMsg = '';
-                backToFilterAfterNotice = '';
-            } else {
+            if (currentUniverse !== 'eventos') {
                 requestAnimationFrame(() => {
                     syncFilterScrollHints();
                     syncDeviceIndicator();
@@ -2484,15 +2530,13 @@
             if (mobileCarouselNav) {
                 mobileCarouselNav.style.display = (!isDesktop && visibleCount > 1) ? 'flex' : 'none';
             }
-            syncDesktopModeNotice();
+            syncDesktopModeNotice(totalMatching);
             syncMobileCounter(0, visibleCount);
         }
 
         const desktopModeNotice = document.getElementById('desktop-mode-notice');
         const desktopModeNoticeText = document.getElementById('desktop-mode-notice-text');
         const desktopNoticeBackMobile = document.getElementById('desktop-notice-back-mobile');
-        let autoSwitchedMsg = '';
-        let backToFilterAfterNotice = '';
 
         function setPortfolioDeviceMode(nextMode) {
             if (!nextMode || nextMode === currentDeviceMode) return;
@@ -2500,27 +2544,24 @@
             deviceModeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-device-mode') === currentDeviceMode));
             requestAnimationFrame(syncDeviceIndicator);
 
-            // Se estava em Convites & Eventos e clicou em Computador, muda para Todos (7) com aviso claro (evita tela vazia)
-            if (currentDeviceMode === 'desktop' && currentFilter === 'eventos') {
-                currentFilter = 'all';
-                filterPills.forEach(p => p.classList.toggle('active', p.getAttribute('data-filter') === 'all'));
-                autoSwitchedMsg = '<strong>Convites Digitais</strong> são exclusivos para celular — exibindo abaixo os <strong>7 projetos</strong> otimizados para Computador.';
-                backToFilterAfterNotice = 'eventos';
-            }
-
             updatePortfolioView();
             if (portfolioCarousel) {
                 portfolioCarousel.scrollTo({ left: 0, behavior: 'smooth' });
             }
         }
 
-        function syncDesktopModeNotice() {
+        function syncDesktopModeNotice(totalMatching) {
             if (!desktopModeNotice) return;
             if (currentUniverse === 'negocios' && currentDeviceMode === 'desktop') {
                 desktopModeNotice.classList.remove('hidden');
                 desktopModeNotice.classList.add('flex', 'flex-col', 'sm:flex-row');
                 if (desktopModeNoticeText) {
-                    desktopModeNoticeText.innerHTML = 'Exibindo <strong>7 projetos</strong> otimizados para tela larga. O <strong>Bio-Site</strong> foi projetado exclusivamente para a experiência no celular.';
+                    if (currentFilter === 'all') {
+                        desktopModeNoticeText.innerHTML = 'Exibindo <strong>7 projetos</strong> otimizados para tela larga. O <strong>Bio-Site</strong> foi projetado exclusivamente para a experiência no celular.';
+                    } else {
+                        const qtd = typeof totalMatching === 'number' ? totalMatching : 0;
+                        desktopModeNoticeText.innerHTML = `Modo <strong>Computador</strong>: exibindo <strong>${qtd} ${qtd === 1 ? 'projeto' : 'projetos'}</strong> nesta categoria. O <strong>Bio-Site</strong> foi projetado exclusivamente para o celular.`;
+                    }
                 }
                 if (desktopNoticeBackMobile) {
                     desktopNoticeBackMobile.textContent = 'Ver todos (8) no Celular →';
@@ -2534,21 +2575,12 @@
 
         if (desktopNoticeBackMobile) {
             desktopNoticeBackMobile.addEventListener('click', () => {
-                const targetFilter = backToFilterAfterNotice;
-                autoSwitchedMsg = '';
-                backToFilterAfterNotice = '';
-                if (targetFilter) {
-                    currentFilter = targetFilter;
-                    filterPills.forEach(p => p.classList.toggle('active', p.getAttribute('data-filter') === targetFilter));
-                }
                 setPortfolioDeviceMode('mobile');
             });
         }
 
         deviceModeBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                autoSwitchedMsg = '';
-                backToFilterAfterNotice = '';
                 setPortfolioDeviceMode(btn.getAttribute('data-device-mode'));
             });
         });
@@ -2628,15 +2660,7 @@
                 pill.classList.add('active');
 
                 currentFilter = pill.getAttribute('data-filter');
-                if (currentFilter === 'eventos' && currentDeviceMode === 'desktop') {
-                    autoSwitchedMsg = 'Alternado para <strong>Celular</strong> — nossos <strong>Convites Digitais</strong> são experiências pensadas para abrir direto no smartphone.';
-                    backToFilterAfterNotice = '';
-                    setPortfolioDeviceMode('mobile');
-                } else {
-                    autoSwitchedMsg = '';
-                    backToFilterAfterNotice = '';
-                    updatePortfolioView();
-                }
+                updatePortfolioView();
 
                 // No celular, centraliza suavemente a aba clicada na barra horizontal e reseta o carrossel para o 1º card
                 if (filtersScrollEl) {
@@ -2672,6 +2696,15 @@
             updatePortfolioView();
             syncFilterScrollHints();
         });
+        const resyncPortfolioIndicators = () => {
+            syncUniverseIndicator();
+            syncDeviceIndicator();
+            syncFilterScrollHints();
+        };
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(resyncPortfolioIndicators);
+        }
+        window.addEventListener('load', resyncPortfolioIndicators);
 
         function simularModelo(formato, nomeModelo) {
             modeloReferenciaAtual = String(nomeModelo || '').trim();
@@ -3400,9 +3433,16 @@
 
             if (tagsContainer) {
                 if (solucaoAtual === 'outro') {
-                    tagsContainer.innerHTML = outroTexto
-                        ? `<span class="text-xs text-cyan-200 bg-cyan-500/10 border border-cyan-400/20 rounded-xl p-2.5 w-full leading-relaxed">"${outroTexto}"</span>`
-                        : `<span class="text-[11px] text-slate-400 italic">Descreva sua ideia ao lado ou envie direto para conversarmos no WhatsApp.</span>`;
+                    tagsContainer.innerHTML = '';
+                    const spanOutro = document.createElement('span');
+                    if (outroTexto) {
+                        spanOutro.className = 'text-xs text-cyan-200 bg-cyan-500/10 border border-cyan-400/20 rounded-xl p-2.5 w-full leading-relaxed break-words';
+                        spanOutro.textContent = `"${outroTexto}"`;
+                    } else {
+                        spanOutro.className = 'text-[11px] text-slate-400 italic';
+                        spanOutro.textContent = 'Descreva sua ideia ao lado ou envie direto para conversarmos no WhatsApp.';
+                    }
+                    tagsContainer.appendChild(spanOutro);
                 } else if (listaArray.length === 0 && listaPlus.length === 0) {
                     tagsContainer.innerHTML = `<span class="text-[11px] text-slate-500 italic">Nenhum adicional selecionado (apenas estrutura base).</span>`;
                 } else {
@@ -3851,22 +3891,25 @@
                 });
             });
 
-            // B2. Cards do Portfólio (Stagger ágil no Desktop, bloco único no Carrossel Mobile)
+            // B2. Cards do Portfólio (Stagger ágil apenas nos cards visíveis no Desktop, bloco único no Carrossel Mobile)
             const mm = gsap.matchMedia();
             mm.add('(min-width: 640px)', () => {
-                gsap.from('.portfolio-item', {
-                    y: 14,
-                    opacity: 0,
-                    duration: 0.38,
-                    stagger: 0.045,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: '#portfolio-carousel',
-                        start: 'top 94%',
-                        once: true,
-                    }
-                });
+                const visibleCards = gsap.utils.toArray('.portfolio-item').filter((el) => el.style.display !== 'none');
+                if (visibleCards.length > 0) {
+                    gsap.from(visibleCards, {
+                        y: 14,
+                        opacity: 0,
+                        duration: 0.38,
+                        stagger: 0.045,
+                        ease: 'power3.out',
+                        clearProps: 'transform,opacity',
+                        scrollTrigger: {
+                            trigger: '#portfolio-carousel',
+                            start: 'top 94%',
+                            once: true,
+                        }
+                    });
+                }
             });
             mm.add('(max-width: 639px)', () => {
                 gsap.from('#portfolio-carousel', {
@@ -4069,9 +4112,20 @@
         })();
 
         function responderCookies(status) {
-            localStorage.setItem('oppikofer_cookie_consent', status);
+            try {
+                localStorage.setItem('oppikofer_cookie_consent', status);
+            } catch (e) {}
+            const granted = status === 'accepted';
             if (typeof window.fbq === 'function') {
-                window.fbq('consent', status === 'accepted' ? 'grant' : 'revoke');
+                window.fbq('consent', granted ? 'grant' : 'revoke');
+            }
+            if (typeof window.gtag === 'function') {
+                window.gtag('consent', 'update', {
+                    analytics_storage: granted ? 'granted' : 'denied',
+                    ad_storage: granted ? 'granted' : 'denied',
+                    ad_user_data: granted ? 'granted' : 'denied',
+                    ad_personalization: granted ? 'granted' : 'denied'
+                });
             }
             ocultarBannerCookies();
         }
@@ -4203,6 +4257,7 @@
                     <span>Fale com nossa equipe:</span>
                     <a href="https://wa.me/5511926834439?text=Ol%C3%A1,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Estava%20conversando%20com%20a%20Maya%20no%20site%20e%20gostaria%20de%20um%20atendimento%20personalizado." 
                        target="_blank" 
+                       rel="noopener noreferrer"
                        class="text-emerald-400 hover:text-emerald-300 font-medium inline-flex items-center gap-1 transition">
                         <i class="fa-brands fa-whatsapp text-xs text-green-300"></i>
                         <span>Conversar no WhatsApp ↗</span>
@@ -4300,11 +4355,32 @@
             } catch (e) {}
         }
 
+        function sanitizeChatHttpUrl(rawUrl) {
+            try {
+                const decoded = String(rawUrl || '')
+                    .trim()
+                    .replace(/&amp;/g, '&')
+                    .replace(/&quot;/g, '"')
+                    .replace(/&#39;/g, "'")
+                    .replace(/ /g, '%20');
+                const parsed = new URL(decoded);
+                if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+                return parsed.href
+                    .replace(/&/g, '&amp;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            } catch (e) {
+                return '';
+            }
+        }
+
         function formatarTextoMarkdown(texto) {
             let escapeHtml = String(texto || '')
                 .replace(/&/g, "&amp;")
                 .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;");
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
 
             const tokens = [];
             const hold = (html) => {
@@ -4314,13 +4390,14 @@
             };
 
             // 1. Links em Markdown para o Simulador (#simulador ou URL/#simulador) -> Botão elegante
-            escapeHtml = escapeHtml.replace(/\[([^\]]+)\]\((?:https?:\/\/[^\)]*?)?#simulador\)/gi, function(match, label) {
+            escapeHtml = escapeHtml.replace(/\[([^\]]+)\]\((?:https?:\/\/[^\s()]*?)?#simulador\)/gi, function(match, label) {
                 return hold('<div class="my-2"><a href="#simulador" onclick="irParaSimuladorViaChat(event)" class="inline-flex items-center gap-2 px-4 py-2.5 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-200 rounded-xl text-xs font-semibold shadow-lg shadow-cyan-950/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"><i class="fa-solid fa-sliders text-xs text-cyan-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-down text-[10px] opacity-75"></i></a></div>');
             });
 
-            // 2. Demais links em Markdown [Texto](URL)
-            escapeHtml = escapeHtml.replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, function(match, label, url) {
-                const safeUrl = url.trim().replace(/ /g, '%20');
+            // 2. Demais links em Markdown [Texto](URL) — suporta até 1 nível de parênteses na query (ex: Bodas (50 Anos))
+            escapeHtml = escapeHtml.replace(/\[([^\]]+)\]\((https?:\/\/(?:[^\s()]+|\([^\s()]*\))+)\)/g, function(match, label, url) {
+                const safeUrl = sanitizeChatHttpUrl(url);
+                if (!safeUrl) return label;
                 const isWhats = safeUrl.includes('wa.me') || safeUrl.includes('whatsapp.com');
                 if (isWhats) {
                     return hold('<div class="my-2"><a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 rounded-xl text-xs font-semibold shadow-lg shadow-emerald-950/30 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"><i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>');
@@ -4328,14 +4405,27 @@
                 return hold('<div class="my-2"><a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-300 rounded-xl text-xs font-medium transition cursor-pointer"><i class="fa-solid fa-link text-xs text-cyan-400"></i><span>' + label + '</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>');
             });
 
-            // 3. URLs soltas de WhatsApp -> Converte em botão verde amigável
-            escapeHtml = escapeHtml.replace(/(^|[\s])(https?:\/\/(?:wa\.me|api\.whatsapp\.com)[^\s<]+)/g, function(match, prefix, url) {
-                return prefix + hold('<div class="my-2"><a href="' + url + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 rounded-xl text-xs font-semibold shadow-lg shadow-emerald-950/30 transition-all hover:scale-[1.02] active:scale-[0.98]"><i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i><span>Falar no WhatsApp</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>');
+            // 3. URLs soltas de WhatsApp -> Converte em botão verde amigável preservando pontuação final
+            escapeHtml = escapeHtml.replace(/(^|[\s])(https?:\/\/(?:wa\.me|api\.whatsapp\.com)[^\s<]+)/g, function(match, prefix, rawUrl) {
+                const trailMatch = rawUrl.match(/([.,!?;:]+)$/);
+                const trail = trailMatch ? trailMatch[1] : '';
+                const cleanUrl = trail ? rawUrl.slice(0, -trail.length) : rawUrl;
+                const safeUrl = sanitizeChatHttpUrl(cleanUrl);
+                if (!safeUrl) return match;
+                return prefix + hold('<div class="my-2"><a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 rounded-xl text-xs font-semibold shadow-lg shadow-emerald-950/30 transition-all hover:scale-[1.02] active:scale-[0.98]"><i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i><span>Falar no WhatsApp</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a></div>') + trail;
             });
 
-            // 4. Outras URLs soltas (incluindo .../ #simulador solto)
-            escapeHtml = escapeHtml.replace(/(^|[\s])(https?:\/\/(?!(?:wa\.me|api\.whatsapp\.com))[^\s<]+)/g, function(match, prefix, url) {
-                return prefix + hold('<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline font-medium hover:text-cyan-200 break-all inline-flex items-center gap-1">' + url + ' ↗</a>');
+            // 4. Outras URLs soltas (URL com #simulador rola suavemente na página; demais abrem em nova aba preservando pontuação final)
+            escapeHtml = escapeHtml.replace(/(^|[\s])(https?:\/\/(?!(?:wa\.me|api\.whatsapp\.com))[^\s<]+)/g, function(match, prefix, rawUrl) {
+                const trailMatch = rawUrl.match(/([.,!?;:]+)$/);
+                const trail = trailMatch ? trailMatch[1] : '';
+                const cleanUrl = trail ? rawUrl.slice(0, -trail.length) : rawUrl;
+                if (/#simulador$/i.test(cleanUrl)) {
+                    return prefix + hold('<a href="#simulador" onclick="irParaSimuladorViaChat(event)" class="text-cyan-300 underline font-medium hover:text-cyan-200 inline-flex items-center gap-1">Simulador de Projetos ↗</a>') + trail;
+                }
+                const safeUrl = sanitizeChatHttpUrl(cleanUrl);
+                if (!safeUrl) return match;
+                return prefix + hold('<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline font-medium hover:text-cyan-200 break-all inline-flex items-center gap-1">' + cleanUrl + ' ↗</a>') + trail;
             });
 
             // 5. Menção solta a #simulador no texto
@@ -4344,10 +4434,10 @@
             });
 
             // Bold **texto**
-            escapeHtml = escapeHtml.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-medium">$1</strong>');
+            escapeHtml = escapeHtml.replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-medium">$1</strong>');
             
-            // Italic *texto*
-            escapeHtml = escapeHtml.replace(/\*(.*?)\*/g, '<em class="italic text-cyan-200">$1</em>');
+            // Italic *texto* (protegido contra asteriscos soltos como "48h*")
+            escapeHtml = escapeHtml.replace(/(^|[^\w*])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?!\w)/g, '$1<em class="italic text-cyan-200">$2</em>');
 
             // Bullets: - item
             escapeHtml = escapeHtml.replace(/^\s*[-•]\s+(.*)$/gm, '<div class="flex items-start gap-2 my-1"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-1.5 shrink-0"></span><span class="text-slate-200 leading-relaxed">$1</span></div>');
@@ -4614,10 +4704,13 @@
             fecharChatIA();
             const simuladorEl = document.getElementById('simulador');
             if (simuladorEl) {
-                if (window.__lenis) {
-                    window.__lenis.scrollTo('#simulador', { offset: -60, duration: 1.2 });
+                const headerEl = document.getElementById('main-header');
+                const headerH = headerEl ? headerEl.offsetHeight : 80;
+                const targetY = Math.max(0, Math.round(window.scrollY + simuladorEl.getBoundingClientRect().top - headerH));
+                if (typeof window.__irParaY === 'function') {
+                    window.__irParaY(targetY, 1.0);
                 } else {
-                    simuladorEl.scrollIntoView({ behavior: 'smooth' });
+                    window.scrollTo({ top: targetY, behavior: 'smooth' });
                 }
             }
         }
@@ -4659,11 +4752,18 @@
                     }));
 
                 const tentarRequisicaoChat = async () => {
-                    return await fetch('/api/chat', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ messages: payloadMessages })
-                    });
+                    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                    const timeoutId = controller ? setTimeout(() => controller.abort(), 12000) : null;
+                    try {
+                        return await fetch('/api/chat', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ messages: payloadMessages }),
+                            signal: controller ? controller.signal : undefined
+                        });
+                    } finally {
+                        if (timeoutId) clearTimeout(timeoutId);
+                    }
                 };
 
                 let res;
@@ -4672,23 +4772,28 @@
                 } catch (firstNetErr) {
                     res = null;
                 }
-                if (!res || !res.ok) {
+                if (!res || res.status >= 500 || res.status === 429) {
                     await new Promise(r => setTimeout(r, 450));
                     res = await tentarRequisicaoChat();
                 }
 
+                const waFallbackLink = '[Falar no WhatsApp agora](https://wa.me/5511926834439?text=Ol%C3%A1,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Gostaria%20de%20conversar%20sobre%20um%20projeto.)';
+
                 if (!res.ok) {
                     const erroJson = await res.json().catch(() => ({}));
-                    const mensagemErro = (erroJson.error || 'Não foi possível conectar ao assistente no momento.') + '\n\n[Falar no WhatsApp agora](https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Gostaria%20de%20conversar%20sobre%20um%20projeto.)';
+                    const mensagemErro = (erroJson.error || 'Não foi possível conectar ao assistente no momento.') + '\n\n' + waFallbackLink;
                     historicoConversaIA.push({ role: 'model', content: mensagemErro });
                 } else {
-                    const data = await res.json();
-                    historicoConversaIA.push({ role: 'model', content: data.reply });
+                    const data = await res.json().catch(() => ({}));
+                    const replyText = (data && typeof data.reply === 'string' && data.reply.trim())
+                        ? data.reply.trim()
+                        : 'Houve uma instabilidade momentânea na resposta. Você pode falar diretamente com nossa equipe agora mesmo:\n\n' + waFallbackLink;
+                    historicoConversaIA.push({ role: 'model', content: replyText });
                 }
             } catch (err) {
                 historicoConversaIA.push({ 
                     role: 'model', 
-                    content: 'Houve uma instabilidade momentânea na conexão. Você pode falar diretamente com nossa equipe agora mesmo:\n\n[Falar no WhatsApp agora](https://wa.me/5511926834439?text=Olá,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Gostaria%20de%20conversar%20sobre%20um%20projeto.)' 
+                    content: 'Houve uma instabilidade momentânea na conexão. Você pode falar diretamente com nossa equipe agora mesmo:\n\n[Falar no WhatsApp agora](https://wa.me/5511926834439?text=Ol%C3%A1,%20equipe%20da%20Oppikofer%20Studio%20Web!%20Gostaria%20de%20conversar%20sobre%20um%20projeto.)' 
                 });
             } finally {
                 aguardandoRespostaIA = false;
@@ -4759,7 +4864,7 @@
                 let origem = 'outro';
                 if (waLink.id === 'btn-enviar-simulacao-whatsapp') origem = 'simulador';
                 else if (waLink.closest('#ai-chat-window')) origem = 'maya_chat';
-                else if (waLink.closest('#mobile-menu')) origem = 'menu_mobile';
+                else if (waLink.closest('#mobile-menu-panel')) origem = 'menu_mobile';
                 else if (waLink.closest('#main-header')) origem = 'header_topo';
                 else if (waLink.closest('#portfolio')) origem = 'cta_portfolio';
                 else if (waLink.closest('section')) origem = 'banner_final';

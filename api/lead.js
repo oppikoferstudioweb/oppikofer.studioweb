@@ -11,6 +11,7 @@
 
 const ORIGINS_PERMITIDAS = new Set([
     'https://oppikoferstudioweb.com.br',
+    'https://www.oppikoferstudioweb.com.br',
     'http://localhost:3000',
     'http://127.0.0.1:3000',
     'http://localhost:5500',
@@ -37,7 +38,7 @@ const PLUS_PRECIFICACAO = [
         tier: 'leve'
     },
     {
-        match: 'Planilha Automática',
+        match: ['Planilha Automática', 'Registro Automático'],
         nome: 'Planilha Automática (Google Sheets + E-mail)',
         preco: 150,
         tier: 'leve'
@@ -242,9 +243,12 @@ function calcularEstimativaInterna({ solucaoKey, modeloReferencia, adicionais, p
     const plusIdentificados = [];
     const chavesVistas = new Set();
     listaPlus.forEach(txt => {
-        const found = PLUS_PRECIFICACAO.find(p => txt.includes(p.match));
-        if (found && !chavesVistas.has(found.match)) {
-            chavesVistas.add(found.match);
+        const found = PLUS_PRECIFICACAO.find(p =>
+            Array.isArray(p.match) ? p.match.some(m => txt.includes(m)) : txt.includes(p.match)
+        );
+        const chaveUnica = found ? (Array.isArray(found.match) ? found.match[0] : found.match) : '';
+        if (found && !chavesVistas.has(chaveUnica)) {
+            chavesVistas.add(chaveUnica);
             plusIdentificados.push(found);
             if (found.obsPacote) notasContexto.push(found.obsPacote);
         }

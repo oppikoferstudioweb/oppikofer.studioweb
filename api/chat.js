@@ -121,6 +121,49 @@ let cachedModelsAt = 0;
 const MODELS_CACHE_TTL_MS = 15 * 60 * 1000;
 const noThinkingModels = new Set();
 
+const ORIGINS_PERMITIDAS = new Set([
+    'https://oppikoferstudioweb.com.br',
+    'https://www.oppikoferstudioweb.com.br',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+    'http://localhost:5500',
+    'http://127.0.0.1:5500'
+]);
+
+// Rate limit leve em memória por instância (30 req/min por IP; compatível com healthcheck)
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX_REQ = 30;
+const ipHits = new Map();
+
+function checkRateLimit(req) {
+    const fwd = String(req.headers?.['x-forwarded-for'] || req.headers?.['x-real-ip'] || '').split(',')[0].trim();
+    const ip = fwd || req.socket?.remoteAddress || 'unknown';
+    const now = Date.now();
+    if (ipHits.size > 500) {
+        for (const [k, v] of ipHits.entries()) {
+            if (now - v.start > RATE_LIMIT_WINDOW_MS) ipHits.delete(k);
+        }
+    }
+    const entry = ipHits.get(ip);
+    if (!entry || (now - entry.start) > RATE_LIMIT_WINDOW_MS) {
+        ipHits.set(ip, { count: 1, start: now });
+        return true;
+    }
+    entry.count++;
+    return entry.count <= RATE_LIMIT_MAX_REQ;
+}
+
+function parseRequestBody(req) {
+    if (!req.body) return {};
+    if (typeof req.body === 'string') {
+        try { return JSON.parse(req.body); } catch (e) { return {}; }
+    }
+    if (Buffer.isBuffer(req.body)) {
+        try { return JSON.parse(req.body.toString('utf8')); } catch (e) { return {}; }
+    }
+    return req.body;
+}
+
 function buildGracefulFallback(contents, isFirstTurn = false) {
     const userMsgs = contents.filter(c => c.role === 'user').map(c => c.parts?.[0]?.text || '').filter(Boolean);
     const modelMsgs = contents.filter(c => c.role === 'model').map(c => c.parts?.[0]?.text || '').filter(Boolean);
@@ -292,14 +335,28 @@ async function getActiveFlashModels(apiKey, forceRefresh = false) {
 }
 
 module.exports = async (req, res) => {
-    // Configuração de CORS
-    res.setHeader('Access-Control-Allow-Credentials', 'true');
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
-    res.setHeader('Access-Control-Allow-Headers', 'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version');
+    // Configuração de CORS (permite domínio oficial com/sem www, localhost e requisições sem Origin como healthcheck)
+    const origin = String(req.headers?.origin || '').trim();
+    if (origin && ORIGINS_PERMITIDAS.has(origin)) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+    } else {
+        res.setHeader('Access-Control-Allow-Origin', 'https://oppikoferstudioweb.com.br');
+    }
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
     if (req.method === 'OPTIONS') {
+        if (origin && !ORIGINS_PERMITIDAS.has(origin)) {
+            res.status(403).end();
+            return;
+        }
         res.status(200).end();
+        return;
+    }
+
+    if (origin && !ORIGINS_PERMITIDAS.has(origin)) {
+        res.status(403).json({ error: 'Origem não autorizada.' });
         return;
     }
 
@@ -308,16 +365,15 @@ module.exports = async (req, res) => {
         return;
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-        res.status(500).json({ 
-            error: 'Chave GEMINI_API_KEY não configurada no ambiente da Vercel. Por favor, adicione a variável nas configurações do projeto.' 
-        });
+    if (!checkRateLimit(req)) {
+        res.status(429).json({ error: 'Muitas mensagens enviadas em pouco tempo. Aguarde um instante e tente novamente.' });
         return;
     }
 
+    const apiKey = String(process.env.GEMINI_API_KEY || '').trim();
+
     try {
-        const { messages } = req.body || {};
+        const { messages } = parseRequestBody(req);
 
         if (!messages || !Array.isArray(messages) || messages.length === 0) {
             res.status(400).json({ error: 'Formato inválido. O campo "messages" deve ser um array não vazio.' });
@@ -362,11 +418,14 @@ module.exports = async (req, res) => {
         );
         const GEMINI_BUDGET_MS = hasBackupProvider ? 3600 : VERCEL_BUDGET_MS;
 
-        // Descobre dinamicamente os modelos ativos na conta (evita desperdício de tempo em 404 de modelos aposentados)
-        const candidateModels = await getActiveFlashModels(apiKey);
+        // Descobre dinamicamente os modelos ativos na conta apenas se GEMINI_API_KEY estiver configurada
+        const candidateModels = apiKey ? await getActiveFlashModels(apiKey) : [];
         let finalReplyText = '';
         let lastStatus = 503;
         const attemptLogs = [];
+        if (!apiKey) {
+            attemptLogs.push('gemini:NO_KEY');
+        }
 
         const buildPayload = (useMinimalThinking) => {
             const genConfig = {
@@ -405,18 +464,21 @@ module.exports = async (req, res) => {
             };
 
             let res = await execFetch(defaultMinimal);
+            let preReadErrBody = null;
             if (res.status === 400 && defaultMinimal) {
                 const err400 = await res.text();
                 attemptLogs.push(`${model}:400-retry`);
                 if (/thinking/i.test(err400)) {
                     noThinkingModels.add(model);
                     res = await execFetch(false);
+                } else {
+                    preReadErrBody = err400;
                 }
             }
 
             if (!res.ok) {
                 lastStatus = res.status;
-                const errBody = await res.text();
+                const errBody = preReadErrBody !== null ? preReadErrBody : await res.text();
                 attemptLogs.push(`${model}:${res.status}`);
                 console.error(`Falha no modelo ${model}:`, res.status, errBody);
                 if (res.status === 404) {
@@ -627,19 +689,27 @@ module.exports = async (req, res) => {
         });
 
         // Última tentativa em modelos secundários do Gemini caso todos os backups também tenham falhado
-        if (!finalReplyText && hasBackupProvider && timeLeft() >= 1200) {
+        if (!finalReplyText && apiKey && hasBackupProvider && timeLeft() >= 1200) {
             for (let i = 2; i < queue.length && !finalReplyText && timeLeft() >= 1000; i++) {
                 try {
                     const remLast = timeLeft();
+                    const useMinimalLast = /^gemini-3/.test(queue[i]) && !noThinkingModels.has(queue[i]);
                     const resLast = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${queue[i]}:generateContent?key=${apiKey}`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(buildPayload(true)),
+                        body: JSON.stringify(buildPayload(useMinimalLast)),
                         signal: AbortSignal.timeout(remLast)
                     });
                     if (resLast.ok) {
                         const dLast = await resLast.json();
-                        const tLast = String(dLast.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+                        const partsLast = Array.isArray(dLast.candidates?.[0]?.content?.parts)
+                            ? dLast.candidates[0].content.parts
+                            : [];
+                        const tLast = partsLast
+                            .filter(p => !p.thought && typeof p.text === 'string')
+                            .map(p => p.text)
+                            .join('')
+                            .trim();
                         if (tLast.length >= 15) finalReplyText = tLast;
                     }
                 } catch (eLast) {}
@@ -668,8 +738,7 @@ module.exports = async (req, res) => {
     } catch (err) {
         console.error('Exceção capturada em /api/chat:', err);
         res.status(500).json({ 
-            error: 'Erro interno no processamento da mensagem.',
-            details: String(err && err.stack ? err.stack : err)
+            error: 'Erro interno no processamento da mensagem.'
         });
     }
 };
